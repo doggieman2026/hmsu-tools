@@ -20,9 +20,12 @@ GameDistribution（ゲームサイトにゲームを配って、広告収入を�
 - 「広告を見て続ける」：リワード広告（最後まで見たときだけ続行）
 - 広告中はゲームを止めて音を消す
 
-## ゲーム一覧（43本）
+## ゲーム一覧（46本）
 | zip | タイトル | ジャンル | 説明（日本語。英語は itch/README.md） | カバー |
 | --- | --- | --- | --- | --- |
+| solitaire.zip | Cozy Solitaire | カード / Solitaire | おなじみのクロンダイク・ソリティア。カードをタップするだけで置ける場所へ自動で動く。もどす・ヒント・自動完成つき。 | itch/solitaire-cover.png |
+| jet-dash.zip | Jet Dash | アクション / Jetpack | おしているあいだジェットで上昇！ハムスターが研究所を飛びまわる。ビリビリ電撃とミサイルをよけてコインを集めよう。 | itch/jet-dash-cover.png |
+| tiny-tactics.zip | Tiny Tactics | RPG / Tactics | 騎士・弓使い・僧侶の3人を動かすターン制の作戦バトル。地形を使ってゴブリンやオークをたおし、10ステージ目のオーガ王を目指せ！ | itch/tiny-tactics-cover.png |
 | ai-game-studio.zip | AI Game Studio | プログラミング / AI | ゲームの種類（アクション・シューティング・迷路・ランナー・ブロックくずし）をえらんで、相棒AI「コディ」にことばで指示。バネ、ボス、鍵、おばけなどを組み合わせて、お客さんの注文どおりに作ろう！ | itch/ai-game-studio-cover.png |
 | goal-flick.zip | Goal Flick | サッカー / Free kick | スワイプでフリーキック！曲げてスワイプすると曲がるシュート。ネコのキーパーと壁をかわしてゴールを決めよう。 | itch/goal-flick-cover.png |
 | spike-bounce.zip | Spike Bounce | アクション / One-tap | タップではばたいて、かべにタッチで1点。反対のかべにトゲが出るから、すきまをねらって飛ぼう！ | itch/spike-bounce-cover.png |

@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 50本）
+# itch.io アップロードのしかた（hmsu Games 53本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -67,5 +67,8 @@
 | spike-bounce.zip | Spike Bounce | Tap to flap, bounce wall to wall and slip through the gaps as new spikes pop up. | Action / one-tap, arcade, hard | 480×800 |
 | goal-flick.zip | Goal Flick | Swipe to take free kicks — curve the ball around the wall and past the cat keeper. | Sports / soccer, swipe, casual | 480×800 |
 | ai-game-studio.zip | AI Game Studio | Pick a game type (platformer, shooter, maze, runner, brick breaker) and tell your AI partner Cody what to build — springs, bosses, keys, ghosts, multi-ball... Fill 10 client orders, playtest and ship! | Programming / AI, sandbox, creative | 480×800 |
+| tiny-tactics.zip | Tiny Tactics | Turn-based grid tactics: move your knight, archer and cleric, use the terrain and defeat goblins and orcs across 10 stages to the Ogre King. | RPG / tactics, turn-based, strategy | 480×800 |
+| jet-dash.zip | Jet Dash | Hold to fly! A rocket hamster zooms through the lab dodging zappers and missiles while grabbing coins. | Action / endless, one-touch, arcade | 480×800 |
+| solitaire.zip | Cozy Solitaire | Classic Klondike solitaire with one-tap moves, undo, hints and auto-finish. | Card / solitaire, classic, relaxing | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
