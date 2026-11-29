@@ -20,9 +20,12 @@ GameDistribution（ゲームサイトにゲームを配って、広告収入を�
 - 「広告を見て続ける」：リワード広告（最後まで見たときだけ続行）
 - 広告中はゲームを止めて音を消す
 
-## ゲーム一覧（46本）
+## ゲーム一覧（49本）
 | zip | タイトル | ジャンル | 説明（日本語。英語は itch/README.md） | カバー |
 | --- | --- | --- | --- | --- |
+| tiny-arena.zip | Tiny Arena | RPG / オートバトラー | ショップで仲間をやとって盤面にならべると、戦いは自動。同じ仲間3体で★アップ。15ラウンド目のドラゴンをたおせ！ | itch/tiny-arena-cover.png |
+| melody-tiles.zip | Melody Tiles | 音楽 / ピアノタイル | 落ちてくる黒いタイルをタップして名曲をえんそう。きらきら星・よろこびの歌・ジングルベル・エリーゼのために。 | itch/melody-tiles-cover.png |
+| tile-temple.zip | Tile Temple | パズル / 上海（麻雀牌） | 重なったタイルから、あいている同じ絵のペアを消していく上海パズル。早く・続けて消すほど高スコア。 | itch/tile-temple-cover.png |
 | solitaire.zip | Cozy Solitaire | カード / Solitaire | おなじみのクロンダイク・ソリティア。カードをタップするだけで置ける場所へ自動で動く。もどす・ヒント・自動完成つき。 | itch/solitaire-cover.png |
 | jet-dash.zip | Jet Dash | アクション / Jetpack | おしているあいだジェットで上昇！ハムスターが研究所を飛びまわる。ビリビリ電撃とミサイルをよけてコインを集めよう。 | itch/jet-dash-cover.png |
 | tiny-tactics.zip | Tiny Tactics | RPG / Tactics | 騎士・弓使い・僧侶の3人を動かすターン制の作戦バトル。地形を使ってゴブリンやオークをたおし、10ステージ目のオーガ王を目指せ！ | itch/tiny-tactics-cover.png |

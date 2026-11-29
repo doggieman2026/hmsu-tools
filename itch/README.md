@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 53本）
+# itch.io アップロードのしかた（hmsu Games 56本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -70,5 +70,8 @@
 | tiny-tactics.zip | Tiny Tactics | Turn-based grid tactics: move your knight, archer and cleric, use the terrain and defeat goblins and orcs across 10 stages to the Ogre King. | RPG / tactics, turn-based, strategy | 480×800 |
 | jet-dash.zip | Jet Dash | Hold to fly! A rocket hamster zooms through the lab dodging zappers and missiles while grabbing coins. | Action / endless, one-touch, arcade | 480×800 |
 | solitaire.zip | Cozy Solitaire | Classic Klondike solitaire with one-tap moves, undo, hints and auto-finish. | Card / solitaire, classic, relaxing | 480×800 |
+| tiny-arena.zip | Tiny Arena | Auto-battler: hire heroes in the shop, place them on the board and watch them fight. Merge 3 copies for a star upgrade and beat the dragon in round 15. | RPG / auto battler, strategy, chess | 480×800 |
+| melody-tiles.zip | Melody Tiles | Tap the black tiles to play classic melodies — Twinkle Twinkle, Ode to Joy, Jingle Bells, Für Elise. Miss one and it's over! | Music / piano tiles, rhythm, tap | 480×800 |
+| tile-temple.zip | Tile Temple | Mahjong-style tile matching: clear free pairs from the layered temple. Combos and speed boost your score. | Puzzle / mahjong solitaire, matching, relaxing | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
