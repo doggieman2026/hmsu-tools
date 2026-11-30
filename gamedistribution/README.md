@@ -20,9 +20,12 @@ GameDistribution（ゲームサイトにゲームを配って、広告収入を�
 - 「広告を見て続ける」：リワード広告（最後まで見たときだけ続行）
 - 広告中はゲームを止めて音を消す
 
-## ゲーム一覧（49本）
+## ゲーム一覧（52本）
 | zip | タイトル | ジャンル | 説明（日本語。英語は itch/README.md） | カバー |
 | --- | --- | --- | --- | --- |
+| gem-quest.zip | Gem Quest | RPG / パズルRPG | ジェムをスワイプして3つそろえると、同じ色の勇者がこうげき。♥で回復、ゲージがたまったら必殺技。ステージのボスをたおそう。 | itch/gem-quest-cover.png |
+| crowd-rush.zip | Crowd Rush | アクション / 群衆ランナー | 左右にドラッグして、人数がふえるゲートをくぐろう。赤い軍団やのこぎりに注意して、ゴールの巨人より多ければ勝ち！ | itch/crowd-rush-cover.png |
+| pocket-pool.zip | Pocket Pool | スポーツ / ビリヤード | コンピューターと対戦する8ボール。引っぱってはなすとショット。自分の組を落としてから8番を落とせば勝ち。何連勝できるかな？ | itch/pocket-pool-cover.png |
 | tiny-arena.zip | Tiny Arena | RPG / オートバトラー | ショップで仲間をやとって盤面にならべると、戦いは自動。同じ仲間3体で★アップ。15ラウンド目のドラゴンをたおせ！ | itch/tiny-arena-cover.png |
 | melody-tiles.zip | Melody Tiles | 音楽 / ピアノタイル | 落ちてくる黒いタイルをタップして名曲をえんそう。きらきら星・よろこびの歌・ジングルベル・エリーゼのために。 | itch/melody-tiles-cover.png |
 | tile-temple.zip | Tile Temple | パズル / 上海（麻雀牌） | 重なったタイルから、あいている同じ絵のペアを消していく上海パズル。早く・続けて消すほど高スコア。 | itch/tile-temple-cover.png |
