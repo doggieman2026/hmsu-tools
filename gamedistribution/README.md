@@ -20,9 +20,12 @@ GameDistribution（ゲームサイトにゲームを配って、広告収入を�
 - 「広告を見て続ける」：リワード広告（最後まで見たときだけ続行）
 - 広告中はゲームを止めて音を消す
 
-## ゲーム一覧（52本）
+## ゲーム一覧（55本）
 | zip | タイトル | ジャンル | 説明（日本語。英語は itch/README.md） | カバー |
 | --- | --- | --- | --- | --- |
+| critter-camp.zip | Critter Camp | RPG / モンスター育成 | 野生のクリッターと戦って、カプセルでつかまえてなかまに。🔥🌿💧の相性を考えて、5つのエリアのボスをたおそう。 | itch/critter-camp-cover.png |
+| bumper-brawl.zip | Bumper Brawl | アクション / バンパーカー | バンパーカーで体当たり！ちぢんでいく島から相手をおし出して、最後の1台になれば優勝。 | itch/bumper-brawl-cover.png |
+| cozy-mines.zip | Cozy Mines | パズル / マインスイーパー | 数字をヒントに爆弾をさけてマスをひらく、定番のマインスイーパー。3つのむずかしさでベストタイムをねらおう。 | itch/cozy-mines-cover.png |
 | gem-quest.zip | Gem Quest | RPG / パズルRPG | ジェムをスワイプして3つそろえると、同じ色の勇者がこうげき。♥で回復、ゲージがたまったら必殺技。ステージのボスをたおそう。 | itch/gem-quest-cover.png |
 | crowd-rush.zip | Crowd Rush | アクション / 群衆ランナー | 左右にドラッグして、人数がふえるゲートをくぐろう。赤い軍団やのこぎりに注意して、ゴールの巨人より多ければ勝ち！ | itch/crowd-rush-cover.png |
 | pocket-pool.zip | Pocket Pool | スポーツ / ビリヤード | コンピューターと対戦する8ボール。引っぱってはなすとショット。自分の組を落としてから8番を落とせば勝ち。何連勝できるかな？ | itch/pocket-pool-cover.png |

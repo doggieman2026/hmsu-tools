@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 59本）
+# itch.io アップロードのしかた（hmsu Games 62本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -76,5 +76,8 @@
 | gem-quest.zip | Gem Quest | Match-3 RPG: swipe gems to match and five elemental heroes attack. Match hearts to heal, fire off specials and beat each stage's boss. | RPG / match-3, puzzle, battle | 480×800 |
 | crowd-rush.zip | Crowd Rush | Drag through the gates that multiply your crowd, dodge saws, crush red crowds and outnumber the giant at the finish. | Action / crowd runner, math gates, casual | 480×800 |
 | pocket-pool.zip | Pocket Pool | 8-ball pool against the CPU: pull back and release to shoot, sink your group and then the 8 ball. How long can your win streak go? | Sports / billiards, 8 ball, physics | 480×800 |
+| critter-camp.zip | Critter Camp | Monster-taming RPG: battle wild critters, catch them with capsules, build a team of three and beat the bosses of five areas. | RPG / monster taming, turn-based, collecting | 480×800 |
+| bumper-brawl.zip | Bumper Brawl | Bumper-car battle royale: ram 7 rivals off a shrinking island and be the last car standing. | Action / io, bumper cars, battle royale | 480×800 |
+| cozy-mines.zip | Cozy Mines | Classic minesweeper in a cozy garden: three sizes, flags, chording and best times. | Puzzle / minesweeper, logic, classic | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
