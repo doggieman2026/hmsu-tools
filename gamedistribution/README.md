@@ -20,9 +20,12 @@ GameDistribution（ゲームサイトにゲームを配って、広告収入を�
 - 「広告を見て続ける」：リワード広告（最後まで見たときだけ続行）
 - 広告中はゲームを止めて音を消す
 
-## ゲーム一覧（55本）
+## ゲーム一覧（58本）
 | zip | タイトル | ジャンル | 説明（日本語。英語は itch/README.md） | カバー |
 | --- | --- | --- | --- | --- |
+| tiny-merchant.zip | Tiny Merchant | RPG / お店経営 | 材料を買って剣や薬を作り、やってくる冒険者に売る道具屋さん。高く売るかおまけするか考えて、20日間でどれだけかせげるかな？ | itch/tiny-merchant-cover.png |
+| pocket-punch.zip | Pocket Punch | アクション / ボクシング | タップでパンチ、上スワイプでアッパー。赤く光ったらよけてカウンター！8匹の動物ボクサーに勝ってチャンピオンへ。 | itch/pocket-punch-cover.png |
+| cozy-reversi.zip | Cozy Reversi | ボードゲーム / リバーシ | ねこ・ふくろう・ドラゴンと対戦するリバーシ（オセロ）。置けるマスが光るので初めてでも遊べる。 | itch/cozy-reversi-cover.png |
 | critter-camp.zip | Critter Camp | RPG / モンスター育成 | 野生のクリッターと戦って、カプセルでつかまえてなかまに。🔥🌿💧の相性を考えて、5つのエリアのボスをたおそう。 | itch/critter-camp-cover.png |
 | bumper-brawl.zip | Bumper Brawl | アクション / バンパーカー | バンパーカーで体当たり！ちぢんでいく島から相手をおし出して、最後の1台になれば優勝。 | itch/bumper-brawl-cover.png |
 | cozy-mines.zip | Cozy Mines | パズル / マインスイーパー | 数字をヒントに爆弾をさけてマスをひらく、定番のマインスイーパー。3つのむずかしさでベストタイムをねらおう。 | itch/cozy-mines-cover.png |
