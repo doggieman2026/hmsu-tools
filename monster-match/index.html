@@ -157,7 +157,7 @@ function draw(){g.setTransform(DPR,0,0,DPR,0,0);if(!BG)buildBG();g.setTransform(
   g.save();g.globalCompositeOperation='lighter';FX.forEach(function(f){var k=f.l/(f.L||0.6);if(f.ring){g.strokeStyle=f.c;g.globalAlpha=k;g.lineWidth=5*k;g.beginPath();g.arc(f.x,f.y,f.R-(f.R-f.r)*k,0,7);g.stroke();return;}g.globalAlpha=Math.min(1,f.l*2);g.fillStyle=f.c;if(f.conf){g.save();g.translate(f.x,f.y);g.rotate(t*8+f.x);g.fillRect(-f.s,-f.s/2,f.s*2,f.s);g.restore();}else{g.beginPath();g.arc(f.x,f.y,f.s,0,7);g.fill();}});g.restore();g.globalAlpha=1;
   g.restore();}
 function tick(dt){t+=dt;FX.forEach(function(f){f.l-=dt;if(f.vx!==undefined){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=600*dt;}});FX=FX.filter(function(f){return f.l>0;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 layout();requestAnimationFrame(frame);
 </script>
 </body>

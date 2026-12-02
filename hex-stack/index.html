@@ -109,7 +109,7 @@ function tick(dt){t+=dt;shown+=(score-shown)*Math.min(1,dt*10);FX.forEach(functi
   if(anim.type==='move'){while(anim.tt>=0.06&&anim.done<anim.total){anim.tt-=0.06;board[anim.from].pop();board[anim.to].push(anim.col);anim.done++;tone(500+anim.done*40,0.04,'triangle',0.03,1.3);}if(anim.done>=anim.total){anim=null;step();}}
   else if(anim.type==='clear'){while(anim.tt>=0.045&&anim.done<anim.total){anim.tt-=0.045;var c=anim.cell;board[c].pop();anim.done++;score+=combo;var n=board[c].length;for(var k=0;k<3;k++){var a=Math.random()*6.283;FX.push({x:cx(c),y:cy(c)-n*TH,vx:Math.cos(a)*200,vy:Math.sin(a)*120-220,l:0.6,c:COLS[anim.col],s:6});}tone(700+anim.done*30,0.05,'square',0.03,1.4);}
     if(anim.done>=anim.total){var c2=anim.cell;FX.push({x:cx(c2),y:cy(c2)-S,vx:0,vy:-60,l:0.9,txt:'+'+anim.total*combo+(combo>1?' x'+combo:'')});anim=null;step();}}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();NB=cells.map(function(c,i){return nb(i);});board=cells.map(function(){return [];});[3,8,13,16,6].forEach(function(i,k){board[i]=[k%4,k%4,(k+1)%4,(k+1)%4,(k+1)%4];});requestAnimationFrame(frame);
 </script>
 </body>

@@ -107,7 +107,7 @@ function render(){var sk=shake>0?(Math.random()-0.5)*shake*24:0;g.setTransform(D
   if(state!=='dead'&&(inv<=0||Math.floor(t*20)%2))hamster(X(pl.x),Y(pl.y),S);
   FX.forEach(function(f){g.globalAlpha=Math.min(1,f.l*3);C(X(f.x),Y(f.y),3*S,f.c);});g.globalAlpha=1;
   g.fillStyle='#fff';g.font='900 26px Rubik';g.textAlign='left';g.fillText(Math.floor(dist)+'m',14,Y(CEIL)-8>24?Y(CEIL)-8:36);g.textAlign='right';g.font='900 18px Rubik';g.fillStyle='#ffd84a';g.fillText('🪙 '+coins,W-14,Y(CEIL)-8>24?Y(CEIL)-8:34);g.font='800 12px Rubik';g.fillStyle='rgba(255,255,255,.8)';g.textAlign='center';g.fillText(TX.best+' '+best+'m',W/2,H-10);}
-var last=performance.now();function frame(now){var dt=Math.min(0.033,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

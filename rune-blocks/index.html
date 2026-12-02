@@ -149,7 +149,7 @@ function draw(){g.setTransform(DPR,0,0,DPR,0,0);if(!BG)buildBG();g.setTransform(
   g.restore();}
 function tick(dt){t+=dt;FX.forEach(function(f){f.l-=dt;if(f.vx!==undefined){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=600*dt;}});FX=FX.filter(function(f){return f.l>0;});TXT.forEach(function(o){o.l-=dt;o.y-=26*dt;});TXT=TXT.filter(function(o){return o.l>0;});
   placeAnim.forEach(function(a){a.l-=dt;});placeAnim=placeAnim.filter(function(a){return a.l>0;});clearAnim.forEach(function(a){if(a.d>0)a.d-=dt;else a.l-=dt;});clearAnim=clearAnim.filter(function(a){return a.l>0;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);if(grid)draw();else{g.setTransform(DPR,0,0,DPR,0,0);if(!BG)buildBG();g.setTransform(1,0,0,1,0,0);g.drawImage(BG,0,0);}cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);if(grid)draw();else{g.setTransform(DPR,0,0,DPR,0,0);if(!BG)buildBG();g.setTransform(1,0,0,1,0,0);g.drawImage(BG,0,0);}cgSync();requestAnimationFrame(frame);}
 fit();reset();state='title';requestAnimationFrame(frame);
 </script>
 </body>

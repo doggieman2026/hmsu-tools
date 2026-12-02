@@ -136,7 +136,7 @@ function update(dt){t+=dt;FX.forEach(function(f){f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*
   if(state==='play'){var steps=spd,alive=1;for(var i=0;i<steps;i++){alive=stepSim(1/60);if(!alive)break;}
     var lead=0;bots.forEach(function(b){if(b.alive&&b.dist>lead)lead=b.dist;});if(lead>0)camX+=(lead-W*0.12/SC-camX)*Math.min(1,dt*6);if(!alive)endGen();}
   else if(state==='pick'){pickT-=dt;if(pickT<=0)breed(null);}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

@@ -125,7 +125,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#d8d2c4';g.fillRe
   // minimap
   var ms=Math.min(96,W*0.24),mx=W-ms-10,my=10,cs=ms/N;g.fillStyle='rgba(255,255,255,.85)';g.fillRect(mx-3,my-3,ms+6,ms+6);for(var k=0;k<N*N;k++){var o2=own[k];if(o2){g.fillStyle=COLS[o2-1].c;g.fillRect(mx+(k%N)*cs,my+Math.floor(k/N)*cs,cs+0.3,cs+0.3);}}
   P.forEach(function(p){if(p&&p.alive){C(mx+(p.x+0.5)*cs,my+(p.y+0.5)*cs,p.i===0?3.5:2.5,p.i===0?'#1a1a2a':COLS[p.i].d);}});}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

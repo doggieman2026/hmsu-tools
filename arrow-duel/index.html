@@ -131,7 +131,7 @@ function render(){var sh=shake>0?(Math.random()-0.5)*shake*24:0;g.setTransform(D
   if(wind){g.font="800 13px Rubik,'M PLUS Rounded 1c'";g.fillText(TX.wind+' '+(wind>0?'→':'←')+' '+Math.abs(Math.round(wind/10)),W/2,82);}
   if(state==='play'&&!arrows.length&&waitT<=0){g.font="800 14px Rubik,'M PLUS Rounded 1c'";g.fillStyle=turn==='me'?'#2a7a3a':'#a83a2a';g.fillText(turn==='me'?TX.turn:TX.foe,W/2,104);}
   if(banner>0){g.globalAlpha=Math.min(1,banner*2);g.font="900 34px Rubik,'M PLUS Rounded 1c'";g.lineWidth=6;g.strokeStyle='#fff';g.strokeText(bannerTxt,W/2,H*0.36);g.fillStyle='#e0502a';g.fillText(bannerTxt,W/2,H*0.36);g.globalAlpha=1;}}
-var last=performance.now();function frame(now){var dt=Math.min(0.033,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

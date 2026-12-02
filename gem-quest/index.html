@@ -190,7 +190,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);var gr=g.createLinearGradient(
     if(f.flash){g.fillStyle='rgba(255,255,255,'+f.l+')';g.fillRect(0,0,W,H);}});
   if(bannerT>0&&banner){g.globalAlpha=Math.min(1,bannerT*2);g.fillStyle='rgba(0,0,0,.5)';g.fillRect(0,EH*0.3,W,54);g.font="900 30px Rubik,'M PLUS Rounded 1c'";g.textAlign='center';g.fillStyle='#ffd84a';g.fillText(banner,W/2,EH*0.3+38);g.globalAlpha=1;}
   g.setTransform(DPR,0,0,DPR,0,0);}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

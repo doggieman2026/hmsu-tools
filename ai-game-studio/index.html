@@ -417,7 +417,7 @@ function convNode(n){if(n.nodeType===3){var o=ORIG.has(n)?ORIG.get(n):n.nodeValu
 var MO=new MutationObserver(function(list){list.forEach(function(m){if(m.type==='characterData')convNode(m.target);else m.addedNodes.forEach(convNode);});});
 MO.observe(document.body,{childList:true,subtree:true,characterData:true});
 function setHira(on){HIRA=on;try{localStorage.setItem('ags2-hira',on?'1':'0');}catch(e){}convNode(document.body);$('hira').textContent=on?'あ ✓':'あ';$('hiraT').textContent=on?'ひらがなモード：オン':'ひらがなモード：オフ';}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 $('hira').onclick=function(){setHira(!HIRA);};$('hiraT').onclick=function(){setHira(!HIRA);};if(!JA){$('hira').hidden=true;$('hiraT').hidden=true;}setHira(HIRA);
 fit();requestAnimationFrame(frame);
 </script>

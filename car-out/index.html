@@ -110,7 +110,7 @@ function tick(dt){t+=dt;shake=Math.max(0,shake-dt);banner=Math.max(0,banner-dt);
     if(m.type==='out'){m.v+=dt*30;c.off+=m.v*dt;if(c.off>Math.max(NX,NY)+c.len+2){c.gone=true;c.mv=null;if(Math.random()<0.6)tone(880,0.06,'square',0.025,1.2);if(state==='play'&&cars.every(function(k){return k.gone;}))win();}}
     else{if(m.ph===0){c.off+=dt*14;if(c.off>=m.to+0.15){c.off=m.to+0.15;m.ph=1;onBump(c);}}else{c.off-=dt*7;if(c.off<=0){c.off=0;c.mv=null;}}}});
   if(clearT>0){clearT-=dt;if(clearT<=0&&state==='play'){startLevel();}}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();gen();requestAnimationFrame(frame);
 </script>
 </body>

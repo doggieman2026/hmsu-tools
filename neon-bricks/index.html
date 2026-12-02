@@ -112,7 +112,7 @@ function tick(dt){t+=dt;if(state==='fire'){var steps=4,sdt=dt*speed/steps;turnT+
     for(var s=0;s<steps;s++)balls.forEach(function(o){if(!o.done)stepBall(o,sdt);});
     if(toFire===0&&balls.length&&balls.every(function(o){return o.done;})){balls=[];endTurn();}}
   FX.forEach(function(f){f.l-=dt;if(f.vx!==undefined){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=0.95;f.vy*=0.95;}});FX=FX.filter(function(f){return f.l>0;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.033,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

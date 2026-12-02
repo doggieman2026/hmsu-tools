@@ -108,7 +108,7 @@ function tick(dt){t+=dt;shake=Math.max(0,shake-dt);flash=Math.max(0,flash-dt);FX
   check();
   while(nextY<camY+H/U+400)addObstacle();
   obs=obs.filter(function(o){return o.y>camY-400;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.033,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();reset();state='title';requestAnimationFrame(frame);
 </script>
 </body>

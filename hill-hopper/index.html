@@ -127,7 +127,7 @@ function render(){var sh=shake>0?(Math.random()-0.5)*shake*20:0;g.setTransform(D
   // pedals
   var ph=Math.min(110,H*0.16),pw=Math.min(120,W*0.28),py2=H-ph-16;[[16,TX.brake,brk||keys.l,'#e84a4a'],[W-16-pw,TX.gas,gas||keys.r,'#3ac85a']].forEach(function(p){g.fillStyle=p[2]?p[3]:'rgba(0,0,0,.28)';rr(p[0],py2,pw,ph,18);g.fill();g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=3;g.stroke();g.fillStyle='#fff';g.textAlign='center';g.font="900 18px Rubik,'M PLUS Rounded 1c'";g.fillText(p[1],p[0]+pw/2,py2+ph/2+7);});
   if(banner>0){g.globalAlpha=Math.min(1,banner*2);g.textAlign='center';g.font="900 30px Rubik,'M PLUS Rounded 1c'";g.lineWidth=6;g.strokeStyle='#fff';g.strokeText(bannerTxt,W/2,H*0.3);g.fillStyle='#ff7a2a';g.fillText(bannerTxt,W/2,H*0.3);g.globalAlpha=1;}}
-var last=performance.now();function frame(now){var dt=Math.min(0.033,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

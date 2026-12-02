@@ -90,7 +90,7 @@ function draw(){g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#2f6a2f';g.fillRect
   if(state!=='title'){g.textAlign='left';g.font='900 '+Math.round(Math.min(40,W*0.1))+'px Rubik,sans-serif';g.fillStyle='#fff';g.fillText('🍎 '+score,16,Math.max(44,OY-28));g.textAlign='right';g.font='800 15px Rubik,sans-serif';g.fillStyle='rgba(255,255,255,.85)';g.fillText(TX.best+' '+best,W-16,Math.max(40,OY-32));}}
 function tick(dt){t+=dt;FX.forEach(function(f){f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;});FX=FX.filter(function(f){return f.l>0;});if(gold){gold.l-=dt;if(gold.l<=0)gold=null;}
   if(state==='dead'){dieT+=dt;return;}if(state!=='play')return;acc+=dt;while(acc>=step&&state==='play'){acc-=step;move();}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

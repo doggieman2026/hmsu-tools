@@ -133,7 +133,7 @@ function tick(dt){t+=dt;flash=Math.max(0,flash-dt);shake=Math.max(0,shake-dt);hi
   if(clearT>0){clearT-=dt;if(clearT<=0){stage++;setupStage();}return;}
   tt+=dt;rot+=speedNow()*dt;
   if(fly){fly.y-=Math.max(1800,H*2.6)*dt;if(fly.y<=CY+R*0.88+0){fly=null;stick();}}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();stage=1;setupStage();banner=0;requestAnimationFrame(frame);
 </script>
 </body>

@@ -92,7 +92,7 @@ function tick(dt){t+=dt;if(cur&&state==='play'){cur[cur.ax]+=cur.dir*cur.sp*dt;i
   var ty=topb()?topb().y-60:0;camY+=(ty-camY)*Math.min(1,dt*4);
   falls.forEach(function(f){f.t=(f.t||0)+dt;f.vy+=600*dt;f.b.y-=f.vy*dt;if(f.ax)f.b[f.ax]+=f.dir*20*dt;});falls=falls.filter(function(f){return f.t<1.4;});
   FX.forEach(function(f){f.l-=dt;});FX=FX.filter(function(f){return f.l>0;});TXT.forEach(function(o){o.l-=dt;});TXT=TXT.filter(function(o){return o.l>0;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();reset();state='title';cur=null;requestAnimationFrame(frame);
 </script>
 </body>

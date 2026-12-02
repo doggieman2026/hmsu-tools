@@ -126,7 +126,7 @@ function tick(dt){t+=dt;shown+=(score-shown)*Math.min(1,dt*8);FX.forEach(functio
   if(shot){var n=6;for(var i=0;i<n;i++){shot.x+=shot.vx*dt/n;shot.y+=shot.vy*dt/n;var minX=OX+D/2,maxX=OX+NC*D-D/2;if(shot.x<minX){shot.x=minX;shot.vx=-shot.vx;tone(300,0.03,'square',0.02,1);}if(shot.x>maxX){shot.x=maxX;shot.vx=-shot.vx;tone(300,0.03,'square',0.02,1);}
       var hit=shot.y<=OY+D/2+pushY;if(!hit){for(var r=0;r<grid.length&&!hit;r++){if(Math.abs(cy(r)-shot.y)>D)continue;for(var c=0;c<ncols(r);c++){if(grid[r][c]>=0&&Math.hypot(cx(r,c)-shot.x,cy(r)-shot.y)<D*0.85){hit=true;break;}}}}
       if(hit){var s=snap(shot.x,shot.y),col=shot.c;shot=null;if(s[0]>=0)place(s[0],s[1],col);break;}}}}
-var last=performance.now();function frame(now){var dt=Math.min(0.033,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();setupStage();requestAnimationFrame(frame);
 </script>
 </body>

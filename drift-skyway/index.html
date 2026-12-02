@@ -95,7 +95,7 @@ function tick(dt){t+=dt;FX.forEach(function(f){f.l-=dt;f.y+=(f.vy||0)*dt;});FX=F
   coins.forEach(function(cn){if(!cn.got&&Math.hypot(cn.x-car.x,cn.y-car.y)<26*U){cn.got=true;runCoins++;tone(1100,0.06,'square',0.035,1.4);FX.push({x:cn.x,y:cn.y-20*U,vy:-50,l:0.6,txt:'+1'});}});
   var tx=car.x-W/2,ty=car.y-H*0.68;cam.x+=(tx*0.6-cam.x)*Math.min(1,dt*3);cam.y+=(ty-cam.y)*Math.min(1,dt*5);
   extend();while(pts.length>4&&pts[1].y>cam.y+H+200){pts.shift();car.seg=Math.max(0,car.seg-1);}coins=coins.filter(function(c){return c.y<cam.y+H+100;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.033,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

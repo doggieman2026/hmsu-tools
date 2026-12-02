@@ -146,7 +146,7 @@ function drawBattle(){var m=battle.m;g.fillStyle='rgba(10,6,16,.88)';g.fillRect(
 function tick(dt){t+=dt;shake=Math.max(0,shake-dt);FX.forEach(function(f){f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;});FX=FX.filter(function(f){return f.l>0;});msgs.forEach(function(m){m.l-=dt*0.5;});msgs=msgs.filter(function(m){return m.l>0;});
   if(hero&&hero.bob>0)hero.bob=Math.max(0,hero.bob-dt*7);
   if(battle){battle.busy=Math.max(0,battle.busy-dt);battle.hit=Math.max(0,battle.hit-dt);battle.heroHit=Math.max(0,battle.heroHit-dt*2);if(battle.fire)battle.fire=Math.max(0,battle.fire-dt);battle.nums.forEach(function(n){n.l-=dt;});battle.nums=battle.nums.filter(function(n){return n.l>0;});}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

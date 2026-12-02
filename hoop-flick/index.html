@@ -94,7 +94,7 @@ function tick(dt){t+=dt;shake=Math.max(0,shake-dt);net=Math.max(0,net-dt*2);if(m
     if(b.z>0.95&&b.above&&b.y<hoop.y-12*U&&b.y>hoop.y-110*U&&Math.abs(b.x-hoop.x)<75*U&&b.vy<0&&b.tf>0.5&&!b.bb){b.bb=true;b.vy*=0.3;b.vx*=0.6;tone(140,0.05,'square',0.04,0.9);}
     if(b.x<BR||b.x>W-BR){b.vx=-b.vx*0.6;b.x=Math.max(BR,Math.min(W-BR,b.x));}}
   if(b.y>H+80||(b.tf>3)){if(b.scored){if(score%3===0||score>6)placeHoop();newBall();}else miss();}}
-var last=performance.now();function frame(now){var dt=Math.min(0.033,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

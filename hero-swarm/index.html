@@ -128,7 +128,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#6a8a4a';g.fillRe
   if(drag&&drag.on&&state==='play'){g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=3;g.beginPath();g.arc(drag.sx,drag.sy,40,0,7);g.stroke();var dx=drag.x-drag.sx,dy=drag.y-drag.sy,dl=Math.hypot(dx,dy),mm=Math.min(dl,40);C(drag.sx+(dl?dx/dl*mm:0),drag.sy+(dl?dy/dl*mm:0),16,'rgba(255,255,255,.45)');}
   if(state==='pick'&&choices){g.fillStyle='rgba(20,15,10,.8)';g.fillRect(0,0,W,H);g.textAlign='center';g.fillStyle='#ffd84a';g.font="900 24px Rubik,'M PLUS Rounded 1c'";g.fillText(TX.pick,W/2,H*0.32,W-20);
     cardRects().forEach(function(r,i){var k=choices[i],S=SK[k];g.fillStyle='#8a4a2a';rr(r.x,r.y+4,r.w,r.h,14);g.fill();g.fillStyle='#fff6e0';rr(r.x,r.y,r.w,r.h,14);g.fill();g.font='36px sans-serif';g.fillText(S.i,r.x+r.w/2,r.y+50);g.fillStyle='#4a2a1a';g.font="900 13px Rubik,'M PLUS Rounded 1c'";g.fillText((JA?S.ja:S.en),r.x+r.w/2,r.y+80,r.w-10);g.font="800 12px Rubik";g.fillStyle='#c8701a';g.fillText(TX.lv+' '+((lv[k]||0)+1),r.x+r.w/2,r.y+100);g.fillStyle='#7a5a4a';g.font="700 11px Rubik,'M PLUS Rounded 1c'";g.fillText(JA?S.d.ja:S.d.en,r.x+r.w/2,r.y+124,r.w-10);});}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

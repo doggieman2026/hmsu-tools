@@ -187,7 +187,7 @@ function tick(dt){t+=dt;shake=Math.max(0,shake-dt);FX.forEach(function(f){f.l-=d
   if(cur.type==='road'&&pl.hop<0.5){for(var i=0;i<cur.objs.length;i++){var ob=cur.objs[i];if(pl.x>ob.x-0.5-0.28&&pl.x<ob.x-0.5+ob.w+0.28-0.56+0.28){die('car');return;}}}
   if(cur.type==='rail'&&pl.hop<0.5&&cur.tr.on){if(pl.x>cur.tr.x-0.8&&pl.x<cur.tr.x-0.5+cur.tr.w+0.3){die('train');return;}}
   var target=pl.r-1;camRow+=(Math.max(target,camRow)-camRow)*Math.min(1,dt*4);camRow+=dt*Math.min(0.5,0.22+score/400);if(pl.r<camRow-3.3){die('eagle');}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();showCoins();reset();state='title';requestAnimationFrame(frame);
 </script>
 </body>

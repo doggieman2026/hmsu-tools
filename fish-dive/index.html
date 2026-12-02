@@ -121,7 +121,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);var u=U();
   // HUD
   if(state!=='title'){g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.roundRect?g.roundRect(10,12,W-20,36,18):g.rect(10,12,W-20,36);g.fill();g.fillStyle='#fff';g.font='900 17px Rubik';g.textAlign='left';g.fillText('🪙 '+SV.coins,22,37);g.textAlign='center';g.fillText(hook?Math.max(0,Math.floor(hook.y/10))+'m / '+lineLen()/10+'m':'',W/2,37);g.textAlign='right';g.fillText('🐟 '+caught.length+'/'+capN(),W-22,37);}
   if(banner>0){g.globalAlpha=Math.min(1,banner*2);g.textAlign='center';g.font="900 26px Rubik,'M PLUS Rounded 1c'";g.lineWidth=5;g.strokeStyle='rgba(0,0,0,.5)';g.strokeText(bannerTxt,W/2,H*0.2);g.fillStyle='#ffe04a';g.fillText(bannerTxt,W/2,H*0.2);g.globalAlpha=1;}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

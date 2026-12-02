@@ -141,7 +141,7 @@ function draw(){g.setTransform(DPR,0,0,DPR,0,0);if(!BG)buildBG();g.setTransform(
   if(NEWB){var kk=NEWB.k,p=1-NEWB.l/NEWB.L,al=Math.min(1,NEWB.l*2,p*6),cx=W/2,cy=H*0.44,u=Math.min(W,H);g.globalAlpha=al*0.65;g.fillStyle='#08040f';g.fillRect(0,0,W,H);g.globalAlpha=al;var pop=1+0.3*Math.max(0,1-p*5),sp2=spr(kk,u*0.42*pop);if(sp2)g.drawImage(sp2,cx-u*0.21*pop,cy-u*0.21*pop,u*0.42*pop,u*0.42*pop);
     txt(TX.newe,cx,cy-u*0.27,Math.round(u*0.06),'#ffd27a');txt(JA?T[kk][3]:T[kk][2],cx,cy+u*0.3,Math.round(u*0.085),'#fff');g.globalAlpha=1;}}
 function tick(dt){t+=dt;if(anim>0)anim=Math.max(0,anim-dt);if(NEWB){NEWB.l-=dt;if(NEWB.l<=0)NEWB=null;}FX.forEach(function(f){f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=0.92;f.vy*=0.92;});FX=FX.filter(function(f){return f.l>0;});TXT.forEach(function(o){o.l-=dt;});TXT=TXT.filter(function(o){return o.l>0;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

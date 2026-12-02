@@ -119,7 +119,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);var sk=g.createLinearGradient(
   // HUD
   g.fillStyle='rgba(0,0,0,.3)';rr(W/2-110,12,220,14,7);g.fill();g.fillStyle='#ffd84a';rr(W/2-110,12,220*Math.min(1,dist/L),14,7);g.fill();
   g.font="900 16px Rubik,'M PLUS Rounded 1c'";g.fillStyle='#fff';g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=4;g.textAlign='left';g.strokeText(TX.lv+' '+level,12,52);g.fillText(TX.lv+' '+level,12,52);}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

@@ -134,7 +134,7 @@ function draw(){g.setTransform(DPR,0,0,DPR,0,0);if(!BG)buildBG();g.setTransform(
   var hz=Math.round(Math.min(22,W*0.05));txt('❤ '+lives,OX+4,OY-14,hz,'#ff7a8a','left');txt('● '+gold+'G',OX+CS*GC/2,OY-14,hz,'#ffe14a');txt(TX.wave+' '+wave+'/20',OX+CS*GC-4,OY-14,hz,'#e8f4dc','right');}
 function tick(dt){t+=dt;if(state==='play'){var n=speed>1?2:1;for(var i=0;i<n;i++)step(dt*(speed>1?1.1:1));}
   FX.forEach(function(f){f.l-=dt;if(f.vx!==undefined){f.x+=f.vx*dt;f.y+=f.vy*dt;}});FX=FX.filter(function(f){return f.l>0;});TXT.forEach(function(o){o.l-=dt;o.y-=0.6*dt;});TXT=TXT.filter(function(o){return o.l>0;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();buildPath();requestAnimationFrame(frame);
 </script>
 </body>

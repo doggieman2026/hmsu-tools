@@ -125,7 +125,7 @@ function render(){var sh=shake>0?(Math.random()-0.5)*shake*16:0;g.setTransform(D
   if(!shot&&state==='play'){g.textAlign='center';g.globalAlpha=0.5+Math.sin(t*4)*0.3;g.font="900 18px Rubik,'M PLUS Rounded 1c'";g.fillText('⬆ '+TX.swipe,W/2,H-30);g.globalAlpha=1;}
   if(msgT>0){g.globalAlpha=Math.min(1,msgT*2);g.textAlign='center';g.font="900 40px Rubik,'M PLUS Rounded 1c'";g.lineWidth=7;g.strokeStyle='rgba(0,0,0,.4)';g.strokeText(msg,W/2,H*0.2);g.fillStyle=msgC;g.fillText(msg,W/2,H*0.2);g.globalAlpha=1;}}
 function drawKeeper(arms){var tilt=keeper.dive?Math.min(0.9,Math.abs(keeper.tx-keeper.x)>0.2?0.6:0.3)*keeper.diveDir:0;var b=P(keeper.x,0,GZ+0.1);g.save();g.translate(b.x,b.y);g.rotate(tilt);g.translate(-b.x,-b.y);cat(keeper.x,GZ+0.1,'#ffb02a',2,arms,0);g.restore();}
-var last=performance.now();function frame(now){var dt=Math.min(0.033,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

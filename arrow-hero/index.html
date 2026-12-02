@@ -137,7 +137,7 @@ function render(){var sh=shake>0?(Math.random()-0.5)*shake*30:0;g.setTransform(D
   if(drag&&drag.on&&state==='play'){g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=3;g.beginPath();g.arc(drag.sx,drag.sy,40,0,7);g.stroke();var dx=drag.x-drag.sx,dy=drag.y-drag.sy,dl=Math.hypot(dx,dy),m=Math.min(dl,40);C(drag.sx+(dl?dx/dl*m:0),drag.sy+(dl?dy/dl*m:0),16,'rgba(255,255,255,.5)');}
   if(state==='skill'&&skills){g.fillStyle='rgba(10,30,10,.82)';g.fillRect(0,0,W,H);g.textAlign='center';g.font='900 28px Rubik,\'M PLUS Rounded 1c\'';g.fillStyle='#ffe04a';g.fillText(TX.pick,W/2,H*0.34);
     skillRects().forEach(function(r,i){var sk=skills[i];g.fillStyle='#1a5a2a';rr(r.x,r.y+4,r.w,r.h,14);g.fill();g.fillStyle='#fff8e0';rr(r.x,r.y,r.w,r.h,14);g.fill();g.strokeStyle='#ffd84a';g.lineWidth=3;g.stroke();g.font=Math.round(r.w*0.38)+'px sans-serif';g.textBaseline='middle';g.fillText(sk.i,r.x+r.w/2,r.y+r.h*0.38);g.textBaseline='alphabetic';g.fillStyle='#2a4a2a';g.font='900 '+Math.round(Math.min(14,r.w*0.13))+'px Rubik,\'M PLUS Rounded 1c\'';g.fillText(JA?sk.ja:sk.en,r.x+r.w/2,r.y+r.h*0.82);});}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

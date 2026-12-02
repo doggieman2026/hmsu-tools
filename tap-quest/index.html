@@ -120,7 +120,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);var gr=g.createLinearGradient(
   coinsFx.forEach(function(c){C(c.x,c.y,7,'#ffd84a');C(c.x,c.y,4,'#e8a01a');});
   nums.forEach(function(n){g.globalAlpha=Math.min(1,n.l*2);g.font='900 24px Rubik';g.textAlign='center';g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.5)';g.strokeText(n.v,n.x,n.y);g.fillStyle=n.c;g.fillText(n.v,n.x,n.y);});g.globalAlpha=1;
   if(banner>0){g.globalAlpha=Math.min(1,banner*2);g.textAlign='center';g.font="900 38px Rubik,'M PLUS Rounded 1c'";g.lineWidth=6;g.strokeStyle='rgba(0,0,0,.4)';g.strokeText(bannerTxt,W/2,my-10);g.fillStyle='#ffd84a';g.fillText(bannerTxt,W/2,my-10);g.globalAlpha=1;}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 addEventListener('pagehide',persist);
 fit();requestAnimationFrame(frame);
 </script>

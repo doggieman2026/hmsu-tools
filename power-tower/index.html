@@ -130,7 +130,7 @@ function render(){var sh=shake>0?(Math.random()-0.5)*shake*24:0;g.setTransform(D
 function update(dt){t+=dt;shake=Math.max(0,shake-dt);nums.forEach(function(n){n.l-=dt*0.9;});nums=nums.filter(function(n){return n.l>0;});FX.forEach(function(f){f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=300*dt;});FX=FX.filter(function(f){return f.l>0;});
   if(anim&&state==='play'){anim.t+=dt;if(anim.t>=0.45&&!anim.done){anim.done=1;resolve();}if(anim&&anim.t>=0.85&&state==='play')anim=null;}
   if(state==='clear'){clearT-=dt;if(clearT<=0){load(lv+1);state='play';}}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

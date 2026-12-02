@@ -139,7 +139,7 @@ function draw2(){var sh=shake>0?(Math.random()-0.5)*shake*24:0;g.setTransform(DP
   if(msgT>0){g.globalAlpha=Math.min(1,msgT*2);g.font='800 15px Rubik,\'M PLUS Rounded 1c\'';g.fillStyle='#ff9a9a';g.textAlign='center';g.fillText(msg,W/2,H*0.6);g.globalAlpha=1;}
   if(state==='reward'&&reward){g.fillStyle='rgba(10,6,20,.85)';g.fillRect(0,0,W,H);g.textAlign='center';g.font='900 '+Math.round(26*U)+'px Rubik,\'M PLUS Rounded 1c\'';g.fillStyle='#ffd84a';g.fillText(TX.pick,W/2,H*0.3);var r2=rewardRects();reward.opts.forEach(function(id,i){drawCard(id,r2[i],false);});g.font='800 16px Rubik,\'M PLUS Rounded 1c\'';g.fillStyle='rgba(255,255,255,.75)';g.fillText(TX.skip,W/2,r2[0].y+r2[0].h+48);}}
 function tick(dt){t+=dt;shake=Math.max(0,shake-dt);busy=Math.max(0,busy-dt);msgT=Math.max(0,msgT-dt);if(foe)foe.hit=Math.max(0,foe.hit-dt);nums.forEach(function(n){n.l-=dt;});nums=nums.filter(function(n){return n.l>0;});FX.forEach(function(f){f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;});FX=FX.filter(function(f){return f.l>0;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw2();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw2();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

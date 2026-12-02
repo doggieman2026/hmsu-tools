@@ -109,7 +109,7 @@ function tick(dt){t+=dt;FX.forEach(function(f){f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt
   trail.push([P.x,P.y]);if(trail.length>14)trail.shift();
   var targetCam=P.x-W/S*0.35;camX+=(targetCam-camX)*Math.min(1,dt*5);
   gen(camX+W/S+800);anchors=anchors.filter(function(a){return a.x>camX-400;});coins=coins.filter(function(c){return c.x>camX-200;});pads=pads.filter(function(p){return p.x>camX-300;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.033,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();reset();state='title';requestAnimationFrame(frame);
 </script>
 </body>

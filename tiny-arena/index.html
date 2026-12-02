@@ -198,7 +198,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);var gr=g.createLinearGradient(
   g.setTransform(DPR,0,0,DPR,0,0);}
 var _pe=null,_pr=0;function prevEnemies(){if(_pr!==round||!_pe){_pr=round;_pe=enemyTeam();}return _pe;}
 function drawDeco(){var s=Math.min(W,H)*0.16;['knight','archer','mage','rogue'].forEach(function(k,i){hero(k,1,W*(0.2+i*0.2),H*0.82+Math.sin(t*2+i)*4,s,0,0);});hero('dragon',1,W*0.5,H*0.14+Math.sin(t*1.5)*5,s*1.1,1,0);}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

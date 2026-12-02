@@ -104,7 +104,7 @@ function draw(){g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#fbf3e4';g.fillRect
   var labels=[TX.undo,TX.erase,TX.memo+(memo?' ON':''),hints>0?TX.hint+' ×'+hints:(CG?TX.adhint:TX.hint+' ×0')];var icons=['↶','⌫','✎','💡'];
   for(var k3=0;k3<4;k3++){var tx=p.tx+k3*p.tw;g.fillStyle=(k3===2&&memo)?'#5a8a6a':'#e8704a';g.font='900 22px Rubik,sans-serif';g.textAlign='center';g.fillText(icons[k3],tx+p.tw/2,p.ty+24);g.font='800 12px Rubik,sans-serif';g.fillStyle='#6a5040';g.fillText(labels[k3],tx+p.tw/2,p.ty+44);}}
 function tick(dt){t+=dt;if(flash){flash.l-=dt;if(flash.l<=0)flash=null;}FX.forEach(function(f){f.l-=dt;if(!f.ring){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=700*dt;}});FX=FX.filter(function(f){return f.l>0;});if(state==='play')time+=dt;}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

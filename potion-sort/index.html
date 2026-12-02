@@ -145,7 +145,7 @@ function draw(){g.setTransform(DPR,0,0,DPR,0,0);if(!BG)buildBG();g.setTransform(
   FX.forEach(function(f){g.globalAlpha=Math.min(1,f.l);g.fillStyle=f.c;g.save();g.translate(f.x,f.y);g.rotate(f.rot+t*6);g.fillRect(-f.s,-f.s*0.5,f.s*2,f.s);g.restore();});g.globalAlpha=1;}
 function tick(dt){t+=dt;if(anim){anim.t+=dt;if(anim.t>=anim.T){var b=anim.b;anim=null;upd();if(isDone(F[b])){tone(880,0.2,'triangle',0.08,1.1);for(var i=0;i<24;i++){var a=Math.random()*6.283;FX.push({x:POS[b].x,y:POS[b].y-FH*0.6,vx:Math.cos(a)*180,vy:Math.sin(a)*180-120,l:0.8,c:'#fff6c8',s:2,rot:0});}}checkWin();}}
   FX.forEach(function(f){f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=700*dt;});FX=FX.filter(function(f){return f.l>0;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

@@ -149,7 +149,7 @@ function draw(){g.setTransform(DPR,0,0,DPR,0,0);if(!BG)buildBG();g.setTransform(
 function tick(dt){t+=dt;if(state==='play'||state==='won')physics(dt);
   for(var i=fly.length-1;i>=0;i--){var f=fly[i];f.t+=dt/0.4;if(f.t>=1){fly.splice(i,1);landed(f);}}
   FX.forEach(function(f){f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=600*dt;});FX=FX.filter(function(f){return f.l>0;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;tick(dt);draw();cgSync();requestAnimationFrame(frame);}
 layout();requestAnimationFrame(frame);
 </script>
 </body>

@@ -92,7 +92,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);var gr=g.createLinearGradient(
   g.fillStyle='rgba(26,21,48,.55)';rr(W/2-70,18,140,78,18);g.fill();g.textAlign='center';g.fillStyle='#ff5a8a';g.font='900 46px Rubik';g.lineWidth=5;g.strokeStyle='#fff';g.strokeText(score,W/2,64);g.fillText(score,W/2,64);
   g.font="800 13px Rubik,'M PLUS Rounded 1c'";g.fillStyle='#fff';g.fillText((JA?song.ja:song.en)+'  ·  '+(JA?lap+TX.lap:'LAP '+lap),W/2,86);
   FX.forEach(function(f){if(!f.banner)return;g.globalAlpha=Math.min(1,f.l*2);g.font="900 30px Rubik,'M PLUS Rounded 1c'";g.fillStyle='#b07aff';g.fillText('SPEED UP!',W/2,H*0.4);g.globalAlpha=1;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

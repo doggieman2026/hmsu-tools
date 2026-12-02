@@ -117,7 +117,7 @@ function render(){var sk=shakeT>0?(Math.random()-0.5)*shakeT*14:0;g.setTransform
 function update(dt){t+=dt;shakeT=Math.max(0,shakeT-dt);hintT=Math.max(0,hintT-dt);if(hintT<=0)hintCard=null;msgT=Math.max(0,msgT-dt);if(state==='play')elapsed+=dt;
   var all=[].concat(waste,stock);found.forEach(function(p){all=all.concat(p);});tab.forEach(function(p){all=all.concat(p);});all.forEach(function(cd){if(cd.at!==undefined&&cd.at<1)cd.at=Math.min(1,cd.at+dt*6);});
   winFx.forEach(function(w){w.vy+=700*dt;w.x+=w.vx*dt;w.y+=w.vy*dt;w.a+=w.va*dt;if(w.y>H-CH/2&&w.vy>0){w.vy*=-0.6;w.y=H-CH/2;}w.l-=dt;});winFx=winFx.filter(function(w){return w.l>0;});}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

@@ -113,7 +113,7 @@ function render(){g.setTransform(DPR,0,0,DPR,0,0);var gr=g.createLinearGradient(
   g.textAlign='right';g.fillText('⏱ '+secs,W-24,41);g.textAlign='center';g.font="800 13px Rubik,'M PLUS Rounded 1c'";g.fillStyle='#3a5a2a';g.fillText(TX.lv[lv]+(bests[lv]?'  ·  '+TX.best+' '+bests[lv]+TX.sec:''),W/2,40);
   // mode button
   g.fillStyle=flagMode?'#ff6a5a':'#8a5a2a';rr(W/2-110,H-64,220,48,16);g.fill();g.fillStyle='rgba(0,0,0,.2)';g.fillRect(W/2-110,H-22,220,6);g.fillStyle='#fff';g.font="900 18px Rubik,'M PLUS Rounded 1c'";g.fillText((flagMode?'🚩 '+TX.flag:'⛏ '+TX.dig),W/2,H-33);}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

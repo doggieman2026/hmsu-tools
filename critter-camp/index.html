@@ -159,7 +159,7 @@ function render(){BTN=[];g.setTransform(DPR,0,0,DPR,0,0);var A=AREAS[Math.min(ar
     else{button(16,by0,bw,bh,TI[me2.t]+' '+TX.fight,TC[me2.t],function(){playerMove('fight');},busy);button(24+bw,by0,bw,bh,'✨ '+TX.special+' '+me2.sp2,'#b07aff',function(){playerMove('special');},busy||me2.sp2<=0);
       button(16,by0+bh+8,bw,bh,'🔴 '+TX.catchB+' '+caps,'#e04a5a',function(){playerMove('catch');},busy||caps<=0||isBoss);button(24+bw,by0+bh+8,bw,bh,'🔁 '+TX.swap,'#4a9aff',function(){playerMove('swap');},busy||party.filter(function(c){return c.hp>0;}).length<2);
       button(16,by0+bh*2+16,W-32,bh*0.7,TX.run,'#6a6a7a',function(){playerMove('run');},busy||isBoss);}}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>

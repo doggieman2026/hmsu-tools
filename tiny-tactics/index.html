@@ -126,7 +126,7 @@ function render(){var sk=shake>0?(Math.random()-0.5)*shake*20:0;g.setTransform(D
 function update(dt){t+=dt;shake=Math.max(0,shake-dt);banner=Math.max(0,banner-dt);nums.forEach(function(n){n.l-=dt;});nums=nums.filter(function(n){return n.l>0;});FX.forEach(function(f){f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;});FX=FX.filter(function(f){return f.l>0;});
   units.forEach(function(u){u.hit=Math.max(0,u.hit-dt);if(u.mt!==undefined){u.mt+=dt*5;if(u.mt>=1){delete u.mt;var cb=u.mcb;u.mcb=null;if(cb)cb();}}});
   if(anim){anim.t+=dt;if(anim.t>=0.35&&!anim.done){anim.done=1;resolveStrike();}if(anim.t>=0.6){var cb2=anim.cb;anim=null;if(cb2)cb2();}}}
-var last=performance.now();function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;update(dt);render();cgSync();requestAnimationFrame(frame);}
 fit();requestAnimationFrame(frame);
 </script>
 </body>
