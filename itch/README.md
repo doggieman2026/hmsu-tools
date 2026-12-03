@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 65本）
+# itch.io アップロードのしかた（hmsu Games 68本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -82,5 +82,8 @@
 | tiny-merchant.zip | Tiny Merchant | Shopkeeper RPG: buy materials, craft swords, potions and crowns, and sell to visiting heroes. Charge more or give discounts and pay the rent for 20 days. | RPG / shop sim, crafting, tycoon | 480×800 |
 | pocket-punch.zip | Pocket Punch | Cartoon boxing: tap to punch, swipe up to uppercut, dodge the telegraphed blows and counter. Beat eight animal boxers to become champion. | Action / boxing, fighting, timing | 480×800 |
 | cozy-reversi.zip | Cozy Reversi | Classic reversi (Othello) against three CPU rivals — a cat, an owl and a dragon — with move hints and undo. | Board / reversi, othello, strategy | 480×800 |
+| brave-party.zip | Brave Party | Classic turn-based RPG: lead a hero, mage and priest through five lands, rest at inns, upgrade gear and defeat the Demon King. Auto-battle available. | RPG / turn-based, party, classic JRPG | 480×800 |
+| star-pinball.zip | Star Pinball | Neon pinball: flip with the left and right halves of the screen, hit star bumpers and light S-T-A-R to raise your multiplier. | Action / pinball, arcade, physics | 480×800 |
+| color-links.zip | Color Links | Connect matching colored dots with lines that never cross and fill the whole grid. Endless levels from 5×5 to 9×9. | Puzzle / connect dots, flow, logic | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
