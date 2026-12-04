@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 68本）
+# itch.io アップロードのしかた（hmsu Games 71本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -85,5 +85,8 @@
 | brave-party.zip | Brave Party | Classic turn-based RPG: lead a hero, mage and priest through five lands, rest at inns, upgrade gear and defeat the Demon King. Auto-battle available. | RPG / turn-based, party, classic JRPG | 480×800 |
 | star-pinball.zip | Star Pinball | Neon pinball: flip with the left and right halves of the screen, hit star bumpers and light S-T-A-R to raise your multiplier. | Action / pinball, arcade, physics | 480×800 |
 | color-links.zip | Color Links | Connect matching colored dots with lines that never cross and fill the whole grid. Endless levels from 5×5 to 9×9. | Puzzle / connect dots, flow, logic | 480×800 |
+| peg-quest.zip | Peg Quest | Pachinko RPG: aim and drop your orb through a field of pegs to power up attacks. Pegs matching the enemy's color deal triple damage; collect new orbs and relics on the way to the dragon. | RPG / pachinko roguelike, peggle, strategy | 480×800 |
+| beat-dash.zip | Beat Dash | Rhythm runner: tap to jump over spikes to the beat. Jump pads, air rings, gravity portals and color gates that change which floors are solid. 10 levels with 3 stars each. | Action / rhythm platformer, one-tap, music | 480×800 |
+| screw-pop.zip | Screw Pop | Unscrew colorful screws into matching boxes and watch the wooden plates drop. Plan ahead — if the tray fills up, you lose! | Puzzle / screw jam, sorting, brain | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
