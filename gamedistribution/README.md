@@ -23,10 +23,10 @@ GameDistribution（ゲームサイトにゲームを配って、広告収入を�
 ## ゲーム一覧（61本）
 | zip | タイトル | ジャンル | 説明（日本語。英語は itch/README.md） | カバー |
 | --- | --- | --- | --- | --- |
-| brave-party.zip | Brave Party | RPG / ターン制バトル | ゆうしゃ・まほうつかい・そうりょの3人で魔王をたおす旅へ。コマンドをえらんで戦い、町でやどやと武器屋を使おう。AUTOバトルもあるよ。 | itch/brave-party-cover.png |
-| star-pinball.zip | Star Pinball | アクション / ピンボール | 画面の左右をタッチしてフリッパー！星のバンパーに当てて、S・T・A・Rを光らせると点数が倍に。ハイスコアをめざそう。 | itch/star-pinball-cover.png |
+| brave-party.zip | Brave Party | RPG / ターン制バトル | 3人パーティで魔王をたおす旅へ。分かれ道でたからばこ・いずみ・強敵をえらび、ブレイブアタックやかいしんの一撃で戦おう。AUTOもあるよ。 | itch/brave-party-cover.png |
+| star-pinball.zip | Star Pinball | アクション / ピンボール | 左右タッチでフリッパー！S・T・A・Rやターゲットで★をためるとマルチボール。ミッションやジャックポットもあるネオンピンボール。 | itch/star-pinball-cover.png |
 | color-links.zip | Color Links | パズル / 線つなぎ | 同じ色の点を線でつないで、全部のマスをうめるパズル。線は交差できないよ。5×5から9×9まで無限にあそべる。 | itch/color-links-cover.png |
-| tiny-merchant.zip | Tiny Merchant | RPG / お店経営 | 材料を買って剣や薬を作り、やってくる冒険者に売る道具屋さん。高く売るかおまけするか考えて、20日間でどれだけかせげるかな？ | itch/tiny-merchant-cover.png |
+| tiny-merchant.zip | Tiny Merchant | RPG / お店経営 | 材料を買って剣や薬を作り、冒険者に売る道具屋さん。お金持ちやいそぎの客、今日の注文、ドラゴン出現などのイベントも。20日間でどれだけかせげる？ | itch/tiny-merchant-cover.png |
 | pocket-punch.zip | Pocket Punch | アクション / ボクシング | タップでパンチ、上スワイプでアッパー。赤く光ったらよけてカウンター！8匹の動物ボクサーに勝ってチャンピオンへ。 | itch/pocket-punch-cover.png |
 | cozy-reversi.zip | Cozy Reversi | ボードゲーム / リバーシ | ねこ・ふくろう・ドラゴンと対戦するリバーシ（オセロ）。置けるマスが光るので初めてでも遊べる。 | itch/cozy-reversi-cover.png |
 | critter-camp.zip | Critter Camp | RPG / モンスター育成 | 野生のクリッターと戦って、カプセルでつかまえてなかまに。🔥🌿💧の相性を考えて、5つのエリアのボスをたおそう。 | itch/critter-camp-cover.png |

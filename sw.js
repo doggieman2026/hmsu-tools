@@ -1,5 +1,5 @@
 // 自動生成（tools/build-offline.py）。手で書きかえない。
-const CACHE = 'hmsu-183c2e7d33';
+const CACHE = 'hmsu-f2c2d8dd3b';
 const FILES = [
 "./games/",
 "./games/index.html",
