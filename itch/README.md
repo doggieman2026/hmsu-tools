@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 71本）
+# itch.io アップロードのしかた（hmsu Games 74本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -88,5 +88,8 @@
 | peg-quest.zip | Peg Quest | Pachinko RPG: aim and drop your orb through a field of pegs to power up attacks. Pegs matching the enemy's color deal triple damage; collect new orbs and relics on the way to the dragon. | RPG / pachinko roguelike, peggle, strategy | 480×800 |
 | beat-dash.zip | Beat Dash | Rhythm runner: tap to jump over spikes to the beat. Jump pads, air rings, gravity portals and color gates that change which floors are solid. 10 levels with 3 stars each. | Action / rhythm platformer, one-tap, music | 480×800 |
 | screw-pop.zip | Screw Pop | Unscrew colorful screws into matching boxes and watch the wooden plates drop. Plan ahead — if the tray fills up, you lose! | Puzzle / screw jam, sorting, brain | 480×800 |
+| loop-knight.zip | Loop Knight | Your knight walks the loop on his own — you build the world with cards. Groves, nests and graves spawn enemies and loot; matching cards side by side get upgraded. Beat the boss! | RPG / loop builder, cards, auto battle | 480×800 |
+| neon-hockey.zip | Neon Hockey | Neon air hockey against six CPU rivals. Knock the puck into power orbs for multi-puck, a giant mallet, a wider goal or a freeze. | Action / air hockey, sports, arcade | 480×800 |
+| pixel-logic.zip | Pixel Logic | Picture-logic puzzles (nonograms): use the number clues to fill the grid and reveal colorful pixel art. Drag to fill, 3 hearts, hints. | Puzzle / nonogram, picross, logic | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。

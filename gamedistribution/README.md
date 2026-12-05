@@ -20,9 +20,12 @@ GameDistribution（ゲームサイトにゲームを配って、広告収入を�
 - 「広告を見て続ける」：リワード広告（最後まで見たときだけ続行）
 - 広告中はゲームを止めて音を消す
 
-## ゲーム一覧（64本）
+## ゲーム一覧（67本）
 | zip | タイトル | ジャンル | 説明（日本語。英語は itch/README.md） | カバー |
 | --- | --- | --- | --- | --- |
+| loop-knight.zip | Loop Knight | RPG / ループ（カード） | 騎士は道を自動でぐるぐる。あなたはカードを置いて世界を作る！森や墓地で敵を出し、同じカードをとなりに置くと強化。ボスをたおそう。 | itch/loop-knight-cover.png |
+| neon-hockey.zip | Neon Hockey | アクション / エアホッケー | 光るエアホッケーで6人のライバルと対戦。パワーオーブに当てると、パック2つ・巨大マレット・ゴール拡大・フリーズ！ | itch/neon-hockey-cover.png |
+| pixel-logic.zip | Pixel Logic | パズル / お絵かきロジック | 数字のヒントでマスをぬると、かわいいドット絵が完成するお絵かきロジック。なぞってまとめてぬれる。ハート3つ・ヒントつき。 | itch/pixel-logic-cover.png |
 | peg-quest.zip | Peg Quest | RPG / パチンコRPG | ねらって玉を落とし、ピンに当てるほどダメージアップ。敵と同じ色のピンは3倍！新しい玉やアイテムを集めてドラゴンをたおそう。 | itch/peg-quest-cover.png |
 | beat-dash.zip | Beat Dash | アクション / リズムラン | 音楽に合わせてタップでジャンプ！ジャンプパッド、空中リング、重力ポータル、色で乗れる床が変わる色ゲート。全10ステージ★3つをめざそう。 | itch/beat-dash-cover.png |
 | screw-pop.zip | Screw Pop | パズル / ネジはずし | ネジを外して同じ色の箱へ。板が落ちて下のネジが見えてくる。トレイがいっぱいになる前に全部外せるかな？ | itch/screw-pop-cover.png |
