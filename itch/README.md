@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 74本）
+# itch.io アップロードのしかた（hmsu Games 77本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -91,5 +91,8 @@
 | loop-knight.zip | Loop Knight | Your knight walks the loop on his own — you build the world with cards. Groves, nests and graves spawn enemies and loot; matching cards side by side get upgraded. Beat the boss! | RPG / loop builder, cards, auto battle | 480×800 |
 | neon-hockey.zip | Neon Hockey | Neon air hockey against six CPU rivals. Knock the puck into power orbs for multi-puck, a giant mallet, a wider goal or a freeze. | Action / air hockey, sports, arcade | 480×800 |
 | pixel-logic.zip | Pixel Logic | Picture-logic puzzles (nonograms): use the number clues to fill the grid and reveal colorful pixel art. Drag to fill, 3 hearts, hints. | Puzzle / nonogram, picross, logic | 480×800 |
+| bounce-tanks.zip | Bounce Tanks | Toy tank battles with ricochet bullets. Every bounce makes your bullet bigger and stronger — after 2 bounces it pierces! Bank-shot kills multiply your score. 20 stages with bosses. | Action / tanks, ricochet, shooter | 480×800 |
+| deep-digger.zip | Deep Digger | Mining RPG: dig down, collect ore, sell it on the surface and upgrade your pickaxe, lamp and bag. Rocks fall when you dig under them — drop them on monsters and bosses! Reach the Core at depth 100. | RPG / mining, digging, upgrade | 480×800 |
+| arrow-away.zip | Arrow Away | Tap arrows to send them flying off the board — but not if the path is blocked! Time your taps on spinning arrows, crack ice arrows, use bombs. Heart and circle boards, 60 levels. | Puzzle / tap away, arrows, logic | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。

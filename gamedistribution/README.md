@@ -20,9 +20,12 @@ GameDistribution（ゲームサイトにゲームを配って、広告収入を�
 - 「広告を見て続ける」：リワード広告（最後まで見たときだけ続行）
 - 広告中はゲームを止めて音を消す
 
-## ゲーム一覧（67本）
+## ゲーム一覧（70本）
 | zip | タイトル | ジャンル | 説明（日本語。英語は itch/README.md） | カバー |
 | --- | --- | --- | --- | --- |
+| bounce-tanks.zip | Bounce Tanks | アクション / 戦車バトル | 跳ね返る弾で戦うおもちゃの戦車バトル。弾は壁で跳ねるたびに大きく強くなり、2回跳ねると貫通！跳ね返りで倒すとスコア倍増。20ステージ・ボス戦つき。 | itch/bounce-tanks-cover.png |
+| deep-digger.zip | Deep Digger | RPG / 採掘 | 地面をどんどん掘って鉱石を集め、地上で売ってツルハシやランプを強化。下を掘ると岩が落ちてくる！岩をモンスターやボスに落とせば大ダメージ。深さ100のコアを目指そう。 | itch/deep-digger-cover.png |
+| arrow-away.zip | Arrow Away | パズル / 矢印はずし | 矢印をタップして盤面から飛ばすパズル。前がふさがっているとミス！くるくる回る矢印は出口を向いた瞬間にタップ。氷・ばくだん矢印、ハートや丸の盤面、60ステージ。 | itch/arrow-away-cover.png |
 | loop-knight.zip | Loop Knight | RPG / ループ（カード） | 騎士は道を自動でぐるぐる。あなたはカードを置いて世界を作る！森や墓地で敵を出し、同じカードをとなりに置くと強化。ボスをたおそう。 | itch/loop-knight-cover.png |
 | neon-hockey.zip | Neon Hockey | アクション / エアホッケー | 光るエアホッケーで6人のライバルと対戦。パワーオーブに当てると、パック2つ・巨大マレット・ゴール拡大・フリーズ！ | itch/neon-hockey-cover.png |
 | pixel-logic.zip | Pixel Logic | パズル / お絵かきロジック | 数字のヒントでマスをぬると、かわいいドット絵が完成するお絵かきロジック。なぞってまとめてぬれる。ハート3つ・ヒントつき。 | itch/pixel-logic-cover.png |
