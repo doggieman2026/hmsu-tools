@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 77本）
+# itch.io アップロードのしかた（hmsu Games 80本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -94,5 +94,8 @@
 | bounce-tanks.zip | Bounce Tanks | Toy tank battles with ricochet bullets. Every bounce makes your bullet bigger and stronger — after 2 bounces it pierces! Bank-shot kills multiply your score. 20 stages with bosses. | Action / tanks, ricochet, shooter | 480×800 |
 | deep-digger.zip | Deep Digger | Mining RPG: dig down, collect ore, sell it on the surface and upgrade your pickaxe, lamp and bag. Rocks fall when you dig under them — drop them on monsters and bosses! Reach the Core at depth 100. | RPG / mining, digging, upgrade | 480×800 |
 | arrow-away.zip | Arrow Away | Tap arrows to send them flying off the board — but not if the path is blocked! Time your taps on spinning arrows, crack ice arrows, use bombs. Heart and circle boards, 60 levels. | Puzzle / tap away, arrows, logic | 480×800 |
+| slot-knight.zip | Slot Knight | Slot-machine roguelike RPG: spin the reels and attack with the symbols you land. Add new symbols to your bag after each win, combo neighboring symbols, re-roll one cell per spin. Defeat the Demon Lord on floor 15! | RPG / roguelike, slot, deckbuilder | 480×800 |
+| snowball-rush.zip | Snowball Rush | Roll downhill and your snowball grows! Smash anything smaller than you, but bigger obstacles chip your ball away. Outrun avalanches through five zones. | Action / snow, rolling, endless | 480×800 |
+| pipe-rush.zip | Pipe Rush | Rotate pipes to connect the water — but the water starts flowing on its own after a countdown! Stay ahead of it so nothing leaks. 50 levels with boss stages. | Puzzle / pipes, plumber, connect | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
