@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 80本）
+# itch.io アップロードのしかた（hmsu Games 83本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -97,5 +97,8 @@
 | slot-knight.zip | Slot Knight | Slot-machine roguelike RPG: spin the reels and attack with the symbols you land. Add new symbols to your bag after each win, combo neighboring symbols, re-roll one cell per spin. Defeat the Demon Lord on floor 15! | RPG / roguelike, slot, deckbuilder | 480×800 |
 | snowball-rush.zip | Snowball Rush | Roll downhill and your snowball grows! Smash anything smaller than you, but bigger obstacles chip your ball away. Outrun avalanches through five zones. | Action / snow, rolling, endless | 480×800 |
 | pipe-rush.zip | Pipe Rush | Rotate pipes to connect the water — but the water starts flowing on its own after a countdown! Stay ahead of it so nothing leaks. 50 levels with boss stages. | Puzzle / pipes, plumber, connect | 480×800 |
+| rune-wizard.zip | Rune Wizard | Trace the symbols on monsters' bubbles to pop them — every front bubble with that symbol pops at once! Pop 5+ for a meteor. Level up between waves and defend the castle for 20 waves. | RPG / gesture, drawing, defense | 480×800 |
+| turbo-karts.zip | Turbo Karts | Hold left or right to steer. Drift through curves for boosts and bump rivals to steal their coins — more coins, more speed! 6 tracks with items. | Action / kart racing, drift | 480×800 |
+| tangle-pop.zip | Tangle Pop | Drag the knots so no rubber bands cross — but stretch a band too far and it snaps! Pinned knots and boss stages. 40 levels. | Puzzle / untangle, planarity | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
