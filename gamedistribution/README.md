@@ -20,9 +20,12 @@ GameDistribution（ゲームサイトにゲームを配って、広告収入を�
 - 「広告を見て続ける」：リワード広告（最後まで見たときだけ続行）
 - 広告中はゲームを止めて音を消す
 
-## ゲーム一覧（76本）
+## ゲーム一覧（79本）
 | zip | タイトル | ジャンル | 説明（日本語。英語は itch/README.md） | カバー |
 | --- | --- | --- | --- | --- |
+| tiny-legions.zip | Tiny Legions | RPG / 召喚バトル | カードで兵を出して敵の城をこわすバトル。同じ兵が3体くっつくと合体して★2に！勝ってゴールドを集め、兵舎で兵を強化。15ステージ・ボスつき。 | itch/tiny-legions-cover.png |
+| bomb-brawl.zip | Bomb Brawl | アクション / ボム対戦 | 爆弾で木箱をこわし、ライバル3人をふきとばす対戦アクション。爆風が別の爆弾に当たると誘爆し、そのたびに火力が伸びる！連鎖をしかけて一気に勝て。12ステージ。 | itch/bomb-brawl-cover.png |
+| living-jigsaw.zip | Living Jigsaw | パズル / ジグソー | はめたピースから絵が動き出すジグソーパズル。夕焼けの海、夜の街、水族館など8つの動く絵。完成させると動くポストカードがギャラリーにかざられる。24パズル。 | itch/living-jigsaw-cover.png |
 | rune-wizard.zip | Rune Wizard | RPG / 描いて魔法 | モンスターの泡の記号を指でなぞって割る魔法使いRPG。同じ記号の泡は画面中まとめて割れる！5個以上で流れ星。ウェーブごとにレベルアップして20ウェーブを守りぬけ。 | itch/rune-wizard-cover.png |
 | turbo-karts.zip | Turbo Karts | アクション / カートレース | 画面の左右を押すだけのカートレース。カーブでドリフトしてブースト！ライバルにぶつかるとコインを奪えて、コインが多いほど速くなる。6コース・アイテムつき。 | itch/turbo-karts-cover.png |
 | tangle-pop.zip | Tangle Pop | パズル / からまりほどき | 玉を動かしてゴムひもの交差をなくすパズル。でもゴムは伸ばしすぎるとプチッと切れる！ピン付きの玉やボス面も。40ステージ。 | itch/tangle-pop-cover.png |

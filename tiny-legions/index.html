@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Tiny Legions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;900&family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#3a6a3a;color:#fff;font-family:"Rubik","M PLUS Rounded 1c",system-ui,sans-serif;overflow:hidden;touch-action:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.over{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;background:rgba(24,34,28,.92);text-align:center;padding:20px;overflow-y:auto}
+.over[hidden]{display:none}
+.over h1{margin:0;font-size:clamp(56px,15vw,88px);line-height:.88;font-weight:900;color:#ffd24a;text-shadow:0 5px 0 #a8641a,0 10px 18px rgba(0,0,0,.5)}
+.over h1 small{display:block;font-size:.8em;color:#7ad0ff;text-shadow:0 5px 0 #2a6aa8,0 10px 18px rgba(0,0,0,.5)}
+.over h2{margin:0;font-size:26px;color:#ffd24a}
+.over p{margin:0;max-width:350px;line-height:1.55;font-size:15px}
+.btn{font:inherit;font-weight:900;font-size:21px;letter-spacing:1px;border:3px solid #fff;border-radius:18px;padding:11px 28px;background:linear-gradient(#ffd24a,#f08a1a);color:#fff;text-shadow:0 2px 0 #9a4a0a;box-shadow:0 6px 0 #9a4a0a;cursor:pointer;min-width:230px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9a4a0a}
+.btn.sub{font-size:16px;background:linear-gradient(#7ad0ff,#2a8ad8);text-shadow:0 2px 0 #1a4a8a;box-shadow:0 5px 0 #1a4a8a}
+.btn:disabled{opacity:.5}
+.ups{display:flex;flex-direction:column;gap:7px;width:min(340px,92vw)}
+.ups button{font:inherit;display:flex;align-items:center;gap:10px;border:2px solid #ffd24a;border-radius:13px;padding:7px 12px;background:rgba(255,255,255,.07);color:#fff;cursor:pointer;text-align:left}
+.ups button:disabled{opacity:.4}
+.ups canvas{flex:none}.ups span{flex:1;font-weight:800;font-size:15px;line-height:1.25}.ups small{display:block;font-size:11px;opacity:.8;font-weight:700}.ups b{color:#ffd24a;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="over" id="title"><h1>TINY<small>LEGIONS</small></h1><p id="howto"></p><p id="rec" style="font-size:13px;opacity:.8"></p><button class="btn" id="play" type="button"></button><button class="btn sub" id="camp" type="button"></button></div>
+<div class="over" id="shopO" hidden><h2 id="shT"></h2><p id="shP"></p><div class="ups" id="ups"></div><button class="btn" id="go" type="button"></button></div>
+<div class="over" id="end" hidden><h1 id="endT" style="font-size:clamp(40px,11vw,62px)"></h1><p id="endP"></p><button class="btn sub" id="cont" type="button" hidden></button><button class="btn" id="again" type="button"></button></div>
+<script>
+"use strict";
+var JA=(navigator.language||'').slice(0,2)==='ja';
+var TX=JA?{how:'下のカードを選んで、自分の陣地（下半分）をタップすると兵が出る。マナを使って敵の城をこわせ！<br><b>同じ兵が3体くっつくと合体して★2に！</b>（さらに3体で★3）。まとめて出すか、ばらして出すか。',play:'たたかう',camp:'兵舎（強化）',shop:'兵舎',shopP:'勝って集めたゴールドで兵を強化',go:'▶ ステージ',win:'しょうり！',lose:'城が落ちた…',again:'つぎへ',retry:'もういちど',cont:'▶ 広告を見て 城を回復して続ける',na:'広告を読み込めませんでした',stage:'ステージ',merge:'合体！',boss:'ボス',locked:'ステージ{n}で解放',lv:'Lv',best:'最高',time:'のこり',fire:'ファイア',noMana:'マナ不足',units:{soldier:['剣士','近くの敵をきる'],archer:['弓兵','遠くからうつ'],knight:['騎士','かたくて強い'],healer:['僧侶','仲間を回復'],giant:['巨人','城だけをねらう'],wizard:['魔法使い','まとめて攻撃'],fireball:['ファイア','その場所に大ダメージ']}}
+ :{how:'Pick a card below and tap your half (bottom) of the field to deploy. Spend mana and smash the enemy castle!<br><b>3 identical units touching merge into a ★2!</b> (3 more for ★3). Deploy together, or spread out?',play:'BATTLE',camp:'BARRACKS',shop:'Barracks',shopP:'Upgrade units with gold from victories',go:'▶ STAGE',win:'Victory!',lose:'Your castle fell…',again:'NEXT',retry:'RETRY',cont:'▶ Watch ad: repair castle & continue',na:'Ad not available',stage:'Stage',merge:'MERGE!',boss:'BOSS',locked:'Unlocks at stage {n}',lv:'Lv',best:'Best',time:'Time',fire:'Fire',noMana:'Need mana',units:{soldier:['Swordsman','Slashes nearby foes'],archer:['Archer','Shoots from range'],knight:['Knight','Tough and strong'],healer:['Cleric','Heals allies'],giant:['Giant','Only targets castles'],wizard:['Wizard','Splash damage'],fireball:['Fireball','Big damage where you tap']}};
+var $=function(i){return document.getElementById(i);};
+$('howto').innerHTML=TX.how;$('play').textContent=TX.play;$('camp').textContent=TX.camp;
+var store={get:function(k,f){try{var v=localStorage.getItem('tl-'+k);return v==null?f:JSON.parse(v);}catch(e){return f;}},set:function(k,v){try{localStorage.setItem('tl-'+k,JSON.stringify(v));}catch(e){}}};
+var S=store.get('save',{stage:1,gold:0,lv:{soldier:1,archer:1,knight:1,healer:1,giant:1,wizard:1,fireball:1},best:0});
+var U={soldier:{c:2,hp:70,dmg:11,rng:18,rate:0.8,sp:42,un:1,col:'#c8d4e8'},archer:{c:3,hp:45,dmg:10,rng:105,rate:1.0,sp:36,un:2,col:'#7ad05a'},knight:{c:4,hp:200,dmg:18,rng:20,rate:1.0,sp:30,un:3,col:'#5a8ae8'},healer:{c:3,hp:55,heal:9,rng:80,rate:1.0,sp:33,un:5,col:'#ffe0f0'},giant:{c:6,hp:560,dmg:42,rng:22,rate:1.5,sp:20,un:7,col:'#c8955a',castle:1},wizard:{c:5,hp:75,dmg:20,rng:95,rate:1.3,sp:32,splash:38,un:9,col:'#c86aff'},fireball:{c:4,dmg:90,r:55,un:4,spell:1,col:'#ff6a2a'}};
+var ORDER=['soldier','archer','knight','fireball','healer','giant','wizard'];
+var FW=360,FH=600,NST=15;
+var cv=$('cv'),g=cv.getContext('2d'),W,H,DPR,SC,OX,OY,CARDY;
+function fit(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;SC=Math.min(W/FW,(H-150)/FH);OX=(W-FW*SC)/2;OY=40;CARDY=OY+FH*SC+8;}
+addEventListener('resize',fit);
+var bossT=-1,state='title',t=0,stage=1,units=[],shots=[],FX=[],POPS=[],shake=0,flash=0,banner='',bannerT=0,mana=0,eMana=0,castles,sel=0,hand=[],eDeck=[],eT=0,timeLeft=0,plays=0,used=false,mergeN=0;
+function avail(){return ORDER.filter(function(k){return stage>=U[k].un||S.stage>U[k].un;});}
+function stat(k,side){var b=U[k],L=side===0?S.lv[k]:1+Math.floor((stage-1)/2)*0.5+(stage%5===0?0.5:0);var m=1+(L-1)*0.12;return {hp:b.hp*m,dmg:(b.dmg||0)*m,heal:(b.heal||0)*m};}
+function startStage(n){stage=n;units=[];shots=[];FX=[];POPS=[];mana=5;eMana=4;castles=[{hp:1500,max:1500,y:FH-34,side:0,cd:0,hit:0},{hp:1300+n*160,max:1300+n*160,y:34,side:1,cd:0,hit:0}];
+  hand=avail();sel=0;eDeck=ORDER.filter(function(k){return !U[k].spell&&U[k].un<=n+1;});eT=2;timeLeft=180;used=false;mergeN=0;state='play';['title','shopO','end'].forEach(function(i){$(i).hidden=true;});
+  bossT=n%5===0?15:-1;if(n%5===0){castles[1].hp=castles[1].max=castles[1].max*1.2;}banner=(n%5===0?TX.boss+'! ':'')+TX.stage+' '+n;bannerT=1.5;tone(330,0.2,'triangle',0.05,1.6);}
+function spawn(k,side,x,y,star){var st=stat(k,side),s=star||1,m=s===1?1:s===2?2.6:6;var u={k:k,side:side,x:x,y:y,hp:st.hp*m,max:st.hp*m,dmg:st.dmg*m,heal:st.heal*m,star:s,cd:0.3,tgt:null,hit:0,walk:Math.random()*7,dead:false,r:8+s*3+(k==='giant'?6:0)};units.push(u);return u;}
+function tryMerge(u){var same=units.filter(function(o){return !o.dead&&o!==u&&o.side===u.side&&o.k===u.k&&o.star===u.star&&Math.hypot(o.x-u.x,o.y-u.y)<44;});if(same.length>=2&&u.star<3){var grp=[u,same[0],same[1]],cx=0,cy=0;grp.forEach(function(o){cx+=o.x/3;cy+=o.y/3;o.dead=true;o.merged=1;});var nu=spawn(u.k,u.side,cx,cy,u.star+1);
+    if(u.side===0){mergeN++;POPS.push({x:cx,y:cy-24,txt:TX.merge+' ★'+nu.star,c:'#ffd24a',l:1.2,s:1.2});tone(660,0.12,'triangle',0.06,1.5);setTimeout(function(){tone(990,0.2,'triangle',0.06,1.4);},90);flash=0.15;}
+    for(var i=0;i<24;i++){var a=Math.random()*7;FX.push({x:cx,y:cy,vx:Math.cos(a)*120,vy:Math.sin(a)*120,l:0.6,c:'#ffd24a',s:4});}tryMerge(nu);}}
+function deploy(k,x,y){var b=U[k];if(mana<b.c){POPS.push({x:x,y:y,txt:TX.noMana,c:'#ff8a8a',l:0.7,s:0.9});tone(140,0.08,'square',0.03);return false;}mana-=b.c;
+  if(b.spell){fireball(x,y,0);return true;}var u=spawn(k,0,x,y,1);tone(500,0.08,'triangle',0.05,1.3);for(var i=0;i<8;i++)FX.push({x:x,y:y+6,vx:(Math.random()-0.5)*80,vy:-Math.random()*60,l:0.4,c:'#fff',s:3});tryMerge(u);return true;}
+function fireball(x,y,side){var st=side===0?1+(S.lv.fireball-1)*0.12:1+stage*0.05,d=U.fireball.dmg*st;FX.push({x:x,y:y,ring:1,r:5,maxR:U.fireball.r,l:0.4,c:'#ffb02a'});units.forEach(function(u){if(!u.dead&&u.side!==side&&Math.hypot(u.x-x,u.y-y)<U.fireball.r)hurt(u,d);});
+  castles.forEach(function(c){if(c.side!==side&&Math.abs(c.y-y)<U.fireball.r+20){c.hp-=d*0.4;c.hit=0.2;}});shake=0.3;tone(90,0.4,'sawtooth',0.07,0.4);for(var i=0;i<30;i++){var a=Math.random()*7,v=60+Math.random()*200;FX.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0.6,c:i%2?'#ffd24a':'#ff5a1a',s:4});}}
+function hurt(u,d){u.hp-=d;u.hit=0.12;if(d>=12)POPS.push({x:u.x+(Math.random()-0.5)*10,y:u.y-u.r-4,txt:Math.round(d),c:u.side?'#fff':'#ff9a9a',l:0.6,s:0.7});if(u.hp<=0&&!u.dead){u.dead=true;for(var i=0;i<12;i++){var a=Math.random()*7;FX.push({x:u.x,y:u.y,vx:Math.cos(a)*90,vy:Math.sin(a)*90,l:0.5,c:U[u.k].col,s:3});}if(u.side===1){mana=Math.min(10,mana+0.3);}tone(u.side?260:180,0.08,'square',0.03,0.6);}}
+// input
+cv.addEventListener('pointerdown',function(e){e.preventDefault();if(state!=='play')return;var x=e.clientX,y=e.clientY;
+  if(y>=CARDY){var cw=Math.min(84,(W-12)/Math.min(4,hand.length)),n=Math.min(4,hand.length),pages=hand.length>4;var cx0=(W-cw*n)/2;var i=Math.floor((x-cx0)/cw);if(i>=0&&i<n){sel=(cardOff+i)%hand.length;tone(700,0.04,'triangle',0.03);}if(pages&&x>W-30){cardOff=(cardOff+4)%hand.length;}return;}
+  var wx=(x-OX)/SC,wy=(y-OY)/SC;if(wx<10||wx>FW-10)return;var k=hand[sel];if(!U[k].spell&&wy<FH*0.55){POPS.push({x:wx,y:wy,txt:'✖',c:'#ff8a8a',l:0.5,s:1});return;}if(wy<20||wy>FH-60)return;deploy(k,wx,wy);});
+var cardOff=0,BOT=null;
+addEventListener('keydown',function(e){var n=parseInt(e.key,10);if(n>=1&&n<=hand.length)sel=n-1;});
+// enemy AI
+function enemyAI(dt){eMana=Math.min(10,eMana+dt*(0.42+stage*0.025));eT-=dt;if(eT>0)return;eT=0.6+Math.random()*1.2;var aff=eDeck.filter(function(k){return U[k].c<=eMana;});if(!aff.length)return;
+  // counter push: if my units close to enemy castle, deploy near them
+  var threat=units.filter(function(u){return !u.dead&&u.side===0&&u.y<FH*0.5;});var k=aff[Math.floor(Math.random()*aff.length)];if(Math.random()<0.4&&eMana<7&&!threat.length)return;
+  var x=threat.length&&Math.random()<0.7?Math.max(20,Math.min(FW-20,threat[0].x+(Math.random()-0.5)*40)):30+Math.random()*(FW-60),y=60+Math.random()*FH*0.3;eMana-=U[k].c;var u=spawn(k,1,x,y,1);if(stage>=6)tryMerge(u);}
+// update
+function update(dt){t+=dt;shake=Math.max(0,shake-dt);flash=Math.max(0,flash-dt);bannerT=Math.max(0,bannerT-dt);
+  FX.forEach(function(f){f.l-=dt;if(f.ring)f.r+=(f.maxR-f.r)*Math.min(1,dt*10);else{f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=0.92;f.vy*=0.92;}});FX=FX.filter(function(f){return f.l>0;});POPS.forEach(function(p){p.l-=dt;p.y-=30*dt;});POPS=POPS.filter(function(p){return p.l>0;});
+  if(state!=='play')return;if(BOT)BOT(dt);timeLeft-=dt;if(bossT>0){bossT-=dt;if(bossT<=0){var bg=spawn('giant',1,FW/2,90,2);bg.boss=1;banner=TX.boss+'!';bannerT=1.2;shake=0.4;tone(60,0.6,'sawtooth',0.08,0.5);}}mana=Math.min(10,mana+dt*0.5*(timeLeft<60?2:1));enemyAI(dt*(timeLeft<60?1.6:1));
+  units.forEach(function(u){if(u.dead)return;u.hit=Math.max(0,u.hit-dt);u.cd-=dt;var B=U[u.k],dir=u.side===0?-1:1,ec=castles[1-u.side];
+    // target
+    var best=null,bd=1e9;if(!B.castle){units.forEach(function(o){if(o.dead)return;if(B.heal){if(o.side===u.side&&o!==u&&o.hp<o.max){var d=Math.hypot(o.x-u.x,o.y-u.y);if(d<bd){bd=d;best=o;}}}else if(o.side!==u.side){var d2=Math.hypot(o.x-u.x,o.y-u.y);if(d2<bd){bd=d2;best=o;}}});}
+    var aggro=B.heal?120:Math.max(110,B.rng+40);var castD=Math.abs(ec.y-u.y)-20;
+    if(best&&bd<aggro&&!(castD<B.rng)){if(bd>B.rng+u.r*0.5){var dx=best.x-u.x,dy=best.y-u.y,l=Math.hypot(dx,dy);u.x+=dx/l*B.sp*dt;u.y+=dy/l*B.sp*dt;u.walk+=dt*8;}else if(u.cd<=0){u.cd=B.rate;attack(u,best);}}
+    else if(castD<=B.rng){if(B.heal){u.walk=0;}else if(u.cd<=0){u.cd=B.rate;attackCastle(u,ec);}}
+    else{u.y+=dir*B.sp*dt;u.walk+=dt*8;}u.x=Math.max(12,Math.min(FW-12,u.x));});
+  // separation
+  for(var i=0;i<units.length;i++)for(var j=i+1;j<units.length;j++){var a=units[i],b=units[j];if(a.dead||b.dead)continue;var dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||0.1,m=(a.r+b.r)*0.7;if(d<m){var p=(m-d)/2;a.x-=dx/d*p;a.y-=dy/d*p;b.x+=dx/d*p;b.y+=dy/d*p;}}
+  units=units.filter(function(u){return !u.dead;});
+  // castle towers
+  castles.forEach(function(c){c.hit=Math.max(0,c.hit-dt);c.cd-=dt;if(c.cd<=0){var tg=null,bd=150;units.forEach(function(u){if(u.side!==c.side){var d=Math.hypot(u.x-FW/2,u.y-c.y);if(d<bd){bd=d;tg=u;}}});if(tg){c.cd=0.9;shots.push({x:FW/2,y:c.y,tg:tg,dmg:13+(c.side?stage*1.2:S.stage*0.6),sp:340,c:'#ffe08a'});}}});
+  shots.forEach(function(s){if(s.cx==null&&(!s.tg||s.tg.dead)){s.done=1;return;}var tx=s.cx!=null?s.cx:s.tg.x,ty=s.cy!=null?s.cy:s.tg.y,dx=tx-s.x,dy=ty-s.y,l=Math.hypot(dx,dy);if(l<8){s.done=1;if(s.castle){s.castle.hp-=s.dmg;s.castle.hit=0.15;}else if(s.splash){units.forEach(function(o){if(o.side!==s.side&&Math.hypot(o.x-tx,o.y-ty)<s.splash)hurt(o,s.dmg);});FX.push({x:tx,y:ty,ring:1,r:4,maxR:s.splash,l:0.3,c:'#c86aff'});}else hurt(s.tg,s.dmg);return;}s.x+=dx/l*s.sp*dt;s.y+=dy/l*s.sp*dt;});shots=shots.filter(function(s){return !s.done;});
+  // end conditions
+  if(castles[1].hp<=0)finish(true);else if(castles[0].hp<=0)finish(false);else if(timeLeft<=0)finish(castles[1].hp/castles[1].max<castles[0].hp/castles[0].max);}
+function attack(u,o){var B=U[u.k];if(B.heal){o.hp=Math.min(o.max,o.hp+u.heal);POPS.push({x:o.x,y:o.y-o.r-4,txt:'+'+Math.round(u.heal),c:'#7aff8a',l:0.6,s:0.7});return;}
+  if(B.rng>40){shots.push({x:u.x,y:u.y,tg:o,dmg:u.dmg,sp:300,c:B.splash?'#c86aff':'#fff',splash:B.splash,side:u.side});if(u.side===0)tone(800,0.03,'triangle',0.015,0.8);}else{hurt(o,u.dmg);u.lunge=0.12;if(u.side===0&&Math.random()<0.3)tone(300,0.04,'square',0.02,0.7);}}
+function attackCastle(u,c){var B=U[u.k];if(B.rng>40)shots.push({x:u.x,y:u.y,cx:FW/2+(Math.random()-0.5)*80,cy:c.y,castle:c,dmg:u.dmg,sp:300,c:'#fff'});else{c.hp-=u.dmg;c.hit=0.15;u.lunge=0.12;if(u.dmg>30)shake=Math.max(shake,0.12);}
+  if(c.side===1&&Math.random()<0.25)POPS.push({x:u.x,y:c.y+24,txt:Math.round(u.dmg),c:'#ffd24a',l:0.6,s:0.8});}
+function finish(won){if(state!=='play')return;state='done';var c=castles[won?1:0];for(var i=0;i<70;i++){var a=Math.random()*7,v=60+Math.random()*300;FX.push({x:FW/2,y:c.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:['#ffd24a','#fff','#8a7a6a'][i%3],s:4+Math.random()*4});}shake=0.8;flash=0.4;tone(70,0.8,'sawtooth',0.08,0.4);banner=won?TX.win:TX.lose;bannerT=1.8;
+  if(won)[523,659,784,1046].forEach(function(f,i){setTimeout(function(){tone(f,0.2,'triangle',0.06,1.1);},400+i*110);});setTimeout(function(){endStage(won);},1800);}
+function endStage(won){state='over';plays++;var gold=won?0:10+stage*4,st=0;if(!won){S.gold+=gold;store.set('save',S);}if(won){st=1+(castles[0].hp/castles[0].max>0.6?1:0)+(mergeN>=1?1:0);gold=30+stage*12+st*10;S.gold+=gold;if(stage>=S.stage)S.stage=Math.min(NST+1,stage+1);S.best=Math.max(S.best,stage);store.set('save',S);}
+  var show=function(){$('endT').textContent=won?(stage===NST?(JA?'全ステージ制覇！':'All stages cleared!'):TX.win):TX.lose;$('endP').innerHTML=TX.stage+' '+stage+(won?'<br><span style="font-size:38px;color:#ffd24a">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</span><br><span style="font-size:13px">'+(castles[0].hp/castles[0].max>0.6?'✔':'✘')+(JA?' 城HP60%以上　':' Castle 60%+　')+(mergeN?'✔':'✘')+(JA?' 合体を使う':' Use a merge')+'</span><br>🪙 +'+gold:'<br>🪙 +'+gold);
+    $('cont').hidden=won||!(CG&&!used);$('cont').disabled=false;$('cont').textContent=TX.cont;$('again').textContent=won?TX.camp:TX.retry;$('again').onclick=function(){if(won)openShop();else startStage(stage);};$('end').hidden=false;};
+  if(plays%2===0)cgAd('midgame',show,show);else show();}
+$('cont').onclick=function(){var b=this;b.disabled=true;cgAd('rewarded',function(){used=true;castles[0].hp=castles[0].max*0.6;units=units.filter(function(u){return u.side===0||u.y<FH*0.4;});state='play';$('end').hidden=true;},function(){b.textContent=TX.na;});};
+function cardCanvas(k){var c=document.createElement('canvas');c.width=40;c.height=40;var cg=c.getContext('2d');drawUnit(cg,{k:k,side:0,star:1,walk:0,r:12,hit:0},20,22,1.3);return c;}
+function openShop(){state='shop';$('end').hidden=true;$('title').hidden=true;$('shT').textContent=TX.shop;$('shP').innerHTML=TX.shopP+'<br>🪙 <b>'+S.gold+'</b>';var box=$('ups');box.innerHTML='';
+  ORDER.forEach(function(k){var b=document.createElement('button');b.type='button';var un=S.stage>=U[k].un,cost=Math.round(40*Math.pow(1.6,S.lv[k]-1));b.appendChild(cardCanvas(k));var sp=document.createElement('span');sp.innerHTML=TX.units[k][0]+(un?' '+TX.lv+S.lv[k]:'')+'<small>'+(un?TX.units[k][1]+'　💧'+U[k].c:TX.locked.replace('{n}',U[k].un))+'</small>';b.appendChild(sp);var pb=document.createElement('b');pb.textContent=un?(S.lv[k]>=10?'MAX':'🪙'+cost):'🔒';b.appendChild(pb);
+    b.disabled=!un||S.lv[k]>=10||S.gold<cost;b.onclick=function(){S.gold-=cost;S.lv[k]++;store.set('save',S);tone(880,0.12,'triangle',0.05,1.4);openShop();};box.appendChild(b);});
+  var nx=Math.min(NST,S.stage);$('go').textContent=TX.go+' '+nx;$('go').onclick=function(){startStage(nx);};$('shopO').hidden=false;}
+$('play').onclick=function(){startStage(Math.min(NST,S.stage));};$('camp').onclick=openShop;$('again').onclick=function(){};
+$('rec').textContent=TX.best+' '+TX.stage+' '+S.best+'　🪙 '+S.gold;
+// ---- audio ----
+var AC=null,MUTED=false;function tone(f,d,type,vol,slide){if(MUTED)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),v=AC.createGain(),s=AC.currentTime;o.type=type||'square';o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(Math.max(20,f*(slide||1.4)),s+d);v.gain.setValueAtTime(vol||0.04,s);v.gain.exponentialRampToValueAtTime(0.0001,s+d);o.connect(v);v.connect(AC.destination);o.start(s);o.stop(s+d);}catch(e){}}
+// ---- CrazyGames SDK ----
+var CG=null,cgOn=null;
+(function(){var h=location.hostname,q=location.search;if(!/crazygames/.test(h)&&q.indexOf('cg=1')<0&&q.indexOf('crazygames_sandbox')<0)return;var sc=document.createElement('script');sc.src='https://sdk.crazygames.com/crazygames-sdk-v3.js';
+  sc.onload=function(){var S0=window.CrazyGames&&window.CrazyGames.SDK;if(!S0)return;Promise.resolve(S0.init()).then(function(){CG=S0;cgOn=null;}).catch(function(){});};document.head.appendChild(sc);})();
+function cgSync(){var on=state==='play'||state==='done';if(!CG||on===cgOn)return;cgOn=on;try{on?CG.game.gameplayStart():CG.game.gameplayStop();}catch(e){}}
+function cgAd(kind,done,fail){if(!CG){if(fail)fail();return;}var st0=state,end=function(ok){MUTED=false;try{if(AC)AC.resume();}catch(e){}if(state==='ad')state=st0;if(ok){if(done)done();}else if(fail)fail();};
+  try{CG.ad.requestAd(kind,{adStarted:function(){MUTED=true;try{if(AC)AC.suspend();}catch(e){}state='ad';},adFinished:function(){end(true);},adError:function(){end(false);}});}catch(e){end(false);}}
+// draw
+function drawUnit(c,u,x,y,s){var k=u.k,B=U[k],col=u.hit>0?'#fff':B.col,team=u.side===0?'#3a8aff':'#ff4a4a',bob=Math.sin(u.walk||0)*1.5,sz=(u.r||10)/10*s;c.save();c.translate(x,y+bob);c.scale(sz,sz);if(u.lunge>0)c.translate(0,(u.side===0?-1:1)*4);
+  c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(0,9,8,3,0,0,7);c.fill();
+  if(k==='fireball'){c.fillStyle='#ff6a2a';c.beginPath();c.arc(0,0,9,0,7);c.fill();c.fillStyle='#ffd24a';c.beginPath();c.arc(-1,-1,5,0,7);c.fill();c.restore();return;}
+  if(k==='giant'){c.fillStyle=col;c.fillRect(-8,-6,16,14);c.fillStyle='#ffd0a0';c.beginPath();c.arc(0,-9,6,0,7);c.fill();c.fillStyle=team;c.fillRect(-8,0,16,3);c.fillStyle='#6a4a2a';c.fillRect(7,-8,4,14);}
+  else{c.fillStyle=team;c.fillRect(-5,-1,10,9);c.fillStyle='#ffd0a0';c.beginPath();c.arc(0,-6,5,0,7);c.fill();c.fillStyle=col;
+    if(k==='soldier'){c.fillRect(-5,-11,10,4);c.fillStyle='#e8eef8';c.fillRect(6,-6,2,12);}
+    else if(k==='archer'){c.beginPath();c.moveTo(-5,-8);c.lineTo(0,-14);c.lineTo(5,-8);c.fill();c.strokeStyle='#8a5a2a';c.lineWidth=1.5;c.beginPath();c.arc(7,0,6,-1.2,1.2);c.stroke();}
+    else if(k==='knight'){c.fillRect(-6,-12,12,7);c.fillStyle='#ffd24a';c.fillRect(-1,-15,2,4);c.fillStyle='#8a9ab0';c.fillRect(-9,-2,4,10);}
+    else if(k==='healer'){c.fillRect(-6,-12,12,5);c.fillStyle='#ff5a8a';c.fillRect(-1,-1,2,7);c.fillRect(-3,1,6,2);}
+    else if(k==='wizard'){c.beginPath();c.moveTo(-6,-8);c.lineTo(0,-18);c.lineTo(6,-8);c.fill();c.fillStyle='#ffd24a';c.beginPath();c.arc(8,-4,2,0,7);c.fill();}}
+  c.restore();if(u.star>1){c.font="900 "+Math.round(9*s)+"px Rubik";c.textAlign='center';c.fillStyle='#ffd24a';c.fillText('★'+u.star,x,y-sz*16);}}
+function X(x){return OX+x*SC;}function Y(y){return OY+y*SC;}
+function render(){g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#2a4a2a';g.fillRect(0,0,W,H);if(state==='title'||state==='shop'||!castles){drawTitle();return;}
+  var sx=shake>0?(Math.random()-0.5)*14*shake:0,sy=shake>0?(Math.random()-0.5)*14*shake:0;g.translate(sx,sy);
+  g.fillStyle='#6ab85a';g.fillRect(X(0),Y(0),FW*SC,FH*SC);g.fillStyle='#78c468';for(var i=0;i<30;i++){g.beginPath();g.arc(X((i*97)%FW),Y((i*53)%FH),4*SC,0,7);g.fill();}
+  g.fillStyle='rgba(58,138,255,.08)';g.fillRect(X(0),Y(FH*0.55),FW*SC,FH*0.45*SC);g.strokeStyle='rgba(255,255,255,.35)';g.setLineDash([8,8]);g.beginPath();g.moveTo(X(0),Y(FH*0.55));g.lineTo(X(FW),Y(FH*0.55));g.stroke();g.setLineDash([]);
+  g.fillStyle='#c8b080';g.fillRect(X(FW/2-24),Y(0),48*SC,FH*SC);
+  castles.forEach(function(c){var cx=X(FW/2),cy=Y(c.y),s=SC,ox=c.hit>0?(Math.random()-0.5)*6:0;g.save();g.translate(cx+ox,cy);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(-58*s,-26*s+6,116*s,56*s);g.fillStyle=c.side?'#b05a4a':'#5a7ab0';g.fillRect(-58*s,-26*s,116*s,52*s);g.fillStyle=c.side?'#d07a6a':'#7a9ad0';for(var k=-3;k<=3;k++)g.fillRect((k*16-6)*s,-34*s,12*s,10*s);g.fillStyle='#3a2a2a';g.fillRect(-10*s,(c.side?-26:2)*s,20*s,24*s);g.fillStyle='#ffd24a';g.beginPath();g.moveTo(0,(c.side?14:-14)*s-12*s);g.lineTo(14*s,(c.side?14:-14)*s);g.lineTo(0,(c.side?14:-14)*s);g.fill();g.restore();
+    var bw=110*SC,by=c.side?cy+30*SC:cy-44*SC;g.fillStyle='rgba(0,0,0,.5)';g.fillRect(cx-bw/2,by,bw,7);g.fillStyle=c.side?'#ff5a5a':'#5ab0ff';g.fillRect(cx-bw/2,by,bw*Math.max(0,c.hp)/c.max,7);g.font="800 10px Rubik";g.textAlign='center';g.fillStyle='#fff';g.fillText(Math.max(0,Math.round(c.hp)),cx,by+(c.side?18:-3));});
+  units.slice().sort(function(a,b){return a.y-b.y;}).forEach(function(u){u.lunge=Math.max(0,(u.lunge||0)-0.016);drawUnit(g,u,X(u.x),Y(u.y),SC);if(u.hp<u.max){var w=18*SC;g.fillStyle='rgba(0,0,0,.5)';g.fillRect(X(u.x)-w/2,Y(u.y)-u.r*SC-6,w,3);g.fillStyle=u.side?'#ff5a5a':'#5ab0ff';g.fillRect(X(u.x)-w/2,Y(u.y)-u.r*SC-6,w*u.hp/u.max,3);}});
+  shots.forEach(function(s){g.fillStyle=s.c;g.beginPath();g.arc(X(s.x),Y(s.y),(s.splash?4:2.5)*SC,0,7);g.fill();});
+  FX.forEach(function(f){g.globalAlpha=Math.min(1,f.l*2.5);if(f.ring){g.strokeStyle=f.c;g.lineWidth=4;g.beginPath();g.arc(X(f.x),Y(f.y),f.r*SC,0,7);g.stroke();}else{g.fillStyle=f.c;g.fillRect(X(f.x)-f.s/2,Y(f.y)-f.s/2,f.s,f.s);}g.globalAlpha=1;});
+  POPS.forEach(function(p){g.globalAlpha=Math.min(1,p.l*2);g.font="900 "+Math.round(15*p.s*SC+4)+"px Rubik,'M PLUS Rounded 1c'";g.textAlign='center';g.lineWidth=3;g.strokeStyle='#1a2a1a';g.strokeText(p.txt,X(p.x),Y(p.y));g.fillStyle=p.c;g.fillText(p.txt,X(p.x),Y(p.y));g.globalAlpha=1;});
+  g.setTransform(DPR,0,0,DPR,0,0);if(flash>0){g.fillStyle='rgba(255,240,200,'+flash*0.4+')';g.fillRect(0,0,W,H);}
+  g.textAlign='left';g.font="900 16px Rubik,'M PLUS Rounded 1c'";g.fillStyle='#ffd24a';g.fillText(TX.stage+' '+stage,10,26);g.textAlign='right';g.fillStyle=timeLeft<60?'#ff8a6a':'#fff';g.fillText('⏱ '+Math.floor(timeLeft/60)+':'+('0'+Math.floor(timeLeft%60)).slice(-2),W-10,26);
+  // mana
+  var mw=W-24,my=CARDY+2;g.fillStyle='rgba(0,0,0,.4)';g.fillRect(12,my,mw,12);for(var m=0;m<10;m++){if(m<Math.floor(mana)){g.fillStyle='#c86aff';g.fillRect(12+m*mw/10+1,my+1,mw/10-2,10);}else if(m===Math.floor(mana)){g.fillStyle='rgba(200,106,255,.5)';g.fillRect(12+m*mw/10+1,my+1,(mw/10-2)*(mana%1),10);}}g.font="900 11px Rubik";g.textAlign='center';g.fillStyle='#fff';g.fillText('💧 '+Math.floor(mana)+'/10',W/2,my+10);
+  // cards
+  var n=Math.min(4,hand.length),cw=Math.min(84,(W-12)/n),ch=H-my-24,cx0=(W-cw*n)/2;for(var c2=0;c2<n;c2++){var k=hand[(cardOff+c2)%hand.length],x=cx0+c2*cw,y=my+18,isS=(cardOff+c2)%hand.length===sel,ok=mana>=U[k].c;g.fillStyle=isS?'#ffd24a':'rgba(255,255,255,.12)';g.fillRect(x+3,y,cw-6,ch);g.fillStyle=ok?'#2a3a5a':'#3a3a3a';g.fillRect(x+6,y+3,cw-12,ch-6);
+    drawUnit(g,{k:k,side:0,star:1,walk:t*3,r:12,hit:0},x+cw/2,y+ch*0.42,Math.min(1.8,ch/40));g.font="900 12px Rubik,'M PLUS Rounded 1c'";g.fillStyle='#c86aff';g.fillText('💧'+U[k].c,x+cw/2,y+ch-8);if(!ok){g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x+6,y+3,cw-12,ch-6);}}
+  if(hand.length>4){g.fillStyle='#fff';g.font="900 18px Rubik";g.fillText('›',W-14,my+18+ch/2);}
+  if(bannerT>0){g.globalAlpha=Math.min(1,bannerT*2);var s2=1+Math.max(0,bannerT-1)*1.2;g.save();g.translate(W/2,Y(FH*0.45));g.scale(s2,s2);g.font="900 34px Rubik,'M PLUS Rounded 1c'";g.textAlign='center';g.lineWidth=7;g.strokeStyle='#1a2a1a';g.strokeText(banner,0,10);g.fillStyle='#ffd24a';g.fillText(banner,0,10);g.restore();g.globalAlpha=1;}}
+function drawTitle(){var ks=['soldier','archer','knight','wizard','giant'];for(var i=0;i<5;i++){drawUnit(g,{k:ks[i],side:i%2,star:1,walk:t*6+i,r:12,hit:0},W*(0.12+i*0.19),H*0.1,2);}}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-last)/1000));last=now;requestAnimationFrame(frame);update(dt);render();cgSync();}
+fit();requestAnimationFrame(frame);
+</script>
+</body>
+</html>

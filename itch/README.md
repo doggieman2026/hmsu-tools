@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 83本）
+# itch.io アップロードのしかた（hmsu Games 86本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -100,5 +100,8 @@
 | rune-wizard.zip | Rune Wizard | Trace the symbols on monsters' bubbles to pop them — every front bubble with that symbol pops at once! Pop 5+ for a meteor. Level up between waves and defend the castle for 20 waves. | RPG / gesture, drawing, defense | 480×800 |
 | turbo-karts.zip | Turbo Karts | Hold left or right to steer. Drift through curves for boosts and bump rivals to steal their coins — more coins, more speed! 6 tracks with items. | Action / kart racing, drift | 480×800 |
 | tangle-pop.zip | Tangle Pop | Drag the knots so no rubber bands cross — but stretch a band too far and it snaps! Pinned knots and boss stages. 40 levels. | Puzzle / untangle, planarity | 480×800 |
+| tiny-legions.zip | Tiny Legions | Deploy unit cards and smash the enemy castle. 3 identical units touching merge into a ★2! Earn gold, upgrade your troops in the barracks. 15 stages with bosses. | RPG / lane battle, strategy, merge | 480×800 |
+| bomb-brawl.zip | Bomb Brawl | Blast crates and your 3 rivals with bombs. When a blast hits another bomb it chain-explodes — and each link grows the fire! 12 stages. | Action / bomberman, arena | 480×800 |
+| living-jigsaw.zip | Living Jigsaw | A jigsaw where every placed piece comes alive. 8 animated scenes — sunset sea, night city, aquarium and more. Finished puzzles become living postcards. 24 puzzles. | Puzzle / jigsaw, relaxing | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
