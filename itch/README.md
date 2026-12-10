@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 86本）
+# itch.io アップロードのしかた（hmsu Games 89本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -103,5 +103,8 @@
 | tiny-legions.zip | Tiny Legions | Deploy unit cards and smash the enemy castle. 3 identical units touching merge into a ★2! Earn gold, upgrade your troops in the barracks. 15 stages with bosses. | RPG / lane battle, strategy, merge | 480×800 |
 | bomb-brawl.zip | Bomb Brawl | Blast crates and your 3 rivals with bombs. When a blast hits another bomb it chain-explodes — and each link grows the fire! 12 stages. | Action / bomberman, arena | 480×800 |
 | living-jigsaw.zip | Living Jigsaw | A jigsaw where every placed piece comes alive. 8 animated scenes — sunset sea, night city, aquarium and more. Finished puzzles become living postcards. 24 puzzles. | Puzzle / jigsaw, relaxing | 480×800 |
+| swipe-farm.zip | Swipe Farm | Farming RPG: swipe across the field to plant and harvest. The more you harvest in one swipe, the higher the price! Fill orders, reach daily goals, upgrade your farm. Watch out for crows. | RPG / farming, idle, swipe | 480×800 |
+| brick-blitz.zip | Brick Blitz | Neon brick breaker. Fill POWER by breaking bricks, catch the ball on your paddle and release a pierce shot that blasts through everything. 24 stages with bosses. | Action / breakout, arcade | 480×800 |
+| pair-link.zip | Pair Link | Shisen-sho / Onet: connect matching tiles with a line of at most 2 turns. After each match, tiles slide with gravity — the direction changes every stage! 30 levels. | Puzzle / onet, mahjong connect | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
