@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 89本）
+# itch.io アップロードのしかた（hmsu Games 92本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -106,5 +106,8 @@
 | swipe-farm.zip | Swipe Farm | Farming RPG: swipe across the field to plant and harvest. The more you harvest in one swipe, the higher the price! Fill orders, reach daily goals, upgrade your farm. Watch out for crows. | RPG / farming, idle, swipe | 480×800 |
 | brick-blitz.zip | Brick Blitz | Neon brick breaker. Fill POWER by breaking bricks, catch the ball on your paddle and release a pierce shot that blasts through everything. 24 stages with bosses. | Action / breakout, arcade | 480×800 |
 | pair-link.zip | Pair Link | Shisen-sho / Onet: connect matching tiles with a line of at most 2 turns. After each match, tiles slide with gravity — the direction changes every stage! 30 levels. | Puzzle / onet, mahjong connect | 480×800 |
+| pirate-volley.zip | Pirate Volley | Pull back and fire cannons in pirate ship duels. Read the wind — hull, sails or flag: where you hit changes the effect! Shoot down the flag for double gold. Upgrade in port and face the Kraken. 15 seas. | RPG / pirate, artillery, upgrade | 480×800 |
+| moon-rescue.zip | Moon Rescue | Hold to thrust, slide to tilt: land softly on pads to rescue stranded astronauts, then lift off to the next. Moon, Mars, ice worlds, wind and meteors. 15 stages. | Action / lunar lander, physics | 480×800 |
+| candy-swing.zip | Candy Swing | Cut the ropes to drop the candy into the monster's mouth! Color rings repaint the candy — and the monster only eats its own color. Bubbles, spikes, moving monsters. 16 levels. | Puzzle / rope, physics | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。

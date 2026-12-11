@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Pirate Volley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;900&family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#5ab8e8;color:#3a2a14;font-family:"Rubik","M PLUS Rounded 1c",system-ui,sans-serif;overflow:hidden;touch-action:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.over{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;background:rgba(248,236,208,.95);text-align:center;padding:20px;overflow-y:auto}
+.over[hidden]{display:none}
+.over h1{margin:0;font-size:clamp(54px,15vw,88px);line-height:.88;font-weight:900;color:#c83a2a;text-shadow:0 5px 0 #6a1a10,0 10px 18px rgba(106,26,16,.3)}
+.over h1 small{display:block;font-size:.85em;color:#2a6aa8;text-shadow:0 5px 0 #143a6a,0 10px 18px rgba(20,58,106,.3)}
+.over h2{margin:0;font-size:26px;color:#c83a2a}
+.over p{margin:0;max-width:350px;line-height:1.55;font-size:15px}
+.btn{font:inherit;font-weight:900;font-size:21px;letter-spacing:1px;border:3px solid #fff;border-radius:18px;padding:11px 28px;background:linear-gradient(#e85a3a,#a82a1a);color:#fff;text-shadow:0 2px 0 #5a1008;box-shadow:0 6px 0 #5a1008;cursor:pointer;min-width:230px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #5a1008}
+.btn.sub{font-size:16px;background:linear-gradient(#5aa8e8,#2a6aa8);text-shadow:0 2px 0 #143a6a;box-shadow:0 5px 0 #143a6a}
+.btn:disabled{opacity:.5}
+.ups{display:flex;flex-direction:column;gap:7px;width:min(340px,92vw)}
+.ups button{font:inherit;display:flex;align-items:center;gap:10px;border:2px solid #c8903a;border-radius:13px;padding:8px 12px;background:#fffaf0;color:#3a2a14;cursor:pointer;text-align:left}
+.ups button:disabled{opacity:.4}
+.ups i{font-style:normal;font-size:24px;width:30px;text-align:center}.ups span{flex:1;font-weight:800;font-size:15px;line-height:1.25}.ups small{display:block;font-size:11px;opacity:.75;font-weight:700}.ups b{color:#b0701a;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="over" id="title"><h1>PIRATE<small>VOLLEY</small></h1><p id="howto"></p><p id="rec" style="font-size:13px;opacity:.8"></p><button class="btn" id="play" type="button"></button></div>
+<div class="over" id="shopO" hidden><h2 id="shT"></h2><p id="shP"></p><div class="ups" id="ups"></div><button class="btn" id="go" type="button"></button></div>
+<div class="over" id="end" hidden><h1 id="endT" style="font-size:clamp(38px,10vw,58px)"></h1><p id="endP"></p><button class="btn sub" id="cont" type="button" hidden></button><button class="btn" id="again" type="button"></button></div>
+<script>
+"use strict";
+var JA=(navigator.language||'').slice(0,2)==='ja';
+var TX=JA?{how:'画面を押して<b>後ろに引っぱり、はなすと大砲発射</b>。風に注意！<br><b>当てる場所で効果が変わる：</b>船体＝ダメージ、帆＝敵の砲撃が遅くなる、旗を撃ち落とすと<b>大ダメージ＆金貨2倍</b>。',play:'出航！',port:'港の酒場',portP:'金貨で船を強化しよう',sail:'▶ 次の海へ',win:'勝利！',lose:'沈没…',again:'港へ',retry:'もういちど',cont:'▶ 広告を見て 船を修理',na:'広告を読み込めませんでした',sea:'海域',boss:'ボス',wind:'風',hull:'船体',sailHit:'帆に命中！砲撃がおそくなる',flag:'旗を撃ち落とした！',kraken:'クラーケン！目をねらえ！',chest:'宝箱！',reload:'装てん中',ups:[['💣','大砲','ダメージアップ'],['🪵','船体','HPアップ'],['⏱','砲手','装てんが速くなる'],['🔭','望遠鏡','弾道ガイドが長くなる']],best:'最高'}
+ :{how:'Press, <b>pull back and release</b> to fire the cannon. Watch the wind!<br><b>Where you hit matters:</b> hull = damage, sails = slower enemy fire, shoot down the flag for <b>big damage & double gold</b>.',play:'SET SAIL',port:'Harbor Tavern',portP:'Upgrade your ship with gold',sail:'▶ NEXT SEA',win:'Victory!',lose:'Sunk…',again:'TO PORT',retry:'RETRY',cont:'▶ Watch ad: repair ship',na:'Ad not available',sea:'Sea',boss:'BOSS',wind:'Wind',hull:'Hull',sailHit:'Sails hit! Slower fire',flag:'Flag shot down!',kraken:'KRAKEN! Aim for the eye!',chest:'Treasure!',reload:'Reloading',ups:[['💣','Cannons','More damage'],['🪵','Hull','More HP'],['⏱','Gunners','Faster reload'],['🔭','Spyglass','Longer aim guide']],best:'Best'};
+var $=function(i){return document.getElementById(i);};
+$('howto').innerHTML=TX.how;$('play').textContent=TX.play;
+var store={get:function(k,f){try{var v=localStorage.getItem('pv-'+k);return v==null?f:JSON.parse(v);}catch(e){return f;}},set:function(k,v){try{localStorage.setItem('pv-'+k,JSON.stringify(v));}catch(e){}}};
+var S=store.get('save',{sea:1,gold:0,up:[0,0,0,0],best:0,stars:[]});
+var FW=640,FH=400,SEA=300,GRAV=260,NSEA=15;
+var cv=$('cv'),g=cv.getContext('2d'),W,H,DPR,SC,OX,OY;
+function fit(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;SC=Math.min(W/FW*1.0,H/FH);if(W<H)SC=Math.min(W/FW*1.2,H*0.7/FH);OX=(W-FW*SC)/2;OY=(H-FH*SC)/2;}
+addEventListener('resize',fit);
+var state='title',t=0,sea=1,me,en,balls=[],FX=[],POPS=[],aim=null,wind=0,windT=0,shake=0,flash=0,banner='',bannerT=0,plays=0,used=false,chest=null,goldRun=0,flagged=false,kraken=null;
+function rnd(a,b){return a+Math.random()*(b-a);}
+function maxHP(){return 100+S.up[1]*30;}function dmgMul(){return 1+S.up[0]*0.25;}function reloadT(){return Math.max(0.9,2.2-S.up[2]*0.3);}
+function startSea(){sea=S.sea;var boss=sea%5===0;me={x:135,hp:maxHP(),max:maxHP(),cd:0.5,bob:0,hit:0};en={x:480,hp:Math.round((70+sea*22)*(boss?1.8:1)),max:0,cd:2.5,rate:Math.max(1.6,3.4-sea*0.08),acc:Math.min(0.95,0.55+sea*0.03),dmg:9+sea*1.6,bob:1.5,hit:0,sailT:0,flag:true,vx:sea>=4?18:0,big:boss,kind:(sea-1)%4};en.max=en.hp;
+  kraken=null;if(sea===15||sea===10){kraken={eye:1,hp:en.hp,t:3};en.kraken=true;}
+  balls=[];FX=[];POPS=[];aim=null;wind=0;windT=1;chest=null;goldRun=0;flagged=false;used=false;state='play';['title','shopO','end'].forEach(function(i){$(i).hidden=true;});
+  banner=(boss?TX.boss+'! ':'')+TX.sea+' '+sea;bannerT=1.6;if(en.kraken){banner=TX.kraken;}tone(330,0.3,'triangle',0.05,1.5);}
+// enemy parts relative to en.x, sea level
+function parts(){var bx=en.x,by=SEA+Math.sin(t*1.3+en.bob)*4,k=en.big?1.35:1;if(en.kraken)return {eye:[bx-24*k,by-90*k,48*k,40*k],hull:[bx-55*k,by-60*k,110*k,60*k]};return {hull:[bx-55*k,by-32*k,110*k,32*k],sail:[bx-30*k,by-110*k,60*k,70*k],flag:en.flag?[bx-6*k,by-150*k,26*k,18*k]:null};}
+function inR(x,y,r){return r&&x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3];}
+function fire(from,vx,vy,mine){var x=from==='me'?me.x+40:en.x-40,y=SEA-30;balls.push({x:x,y:y,vx:vx,vy:vy,mine:mine,trail:[]});tone(mine?120:100,0.25,'sawtooth',0.06,0.5);shake=Math.max(shake,0.1);for(var i=0;i<10;i++)FX.push({x:x,y:y,vx:rnd(-40,40)+(mine?60:-60),vy:rnd(-50,0),l:0.6,c:'#ddd',s:rnd(4,8),smoke:1});}
+// input
+function toW(x,y){return {x:(x-OX)/SC,y:(y-OY)/SC};}
+cv.addEventListener('pointerdown',function(e){e.preventDefault();if(state!=='play')return;var w=toW(e.clientX,e.clientY);aim={sx:w.x,sy:w.y,x:w.x,y:w.y,id:e.pointerId};});
+addEventListener('pointermove',function(e){if(aim&&e.pointerId===aim.id){var w=toW(e.clientX,e.clientY);aim.x=w.x;aim.y=w.y;}});
+addEventListener('pointerup',function(e){if(!aim||e.pointerId!==aim.id)return;var v=aimVel();aim=null;if(!v)return;if(me.cd>0){POPS.push({x:me.x,y:SEA-80,txt:TX.reload,c:'#fff',l:0.6,s:0.8});return;}me.cd=reloadT();fire('me',v[0],v[1],true);});
+function aimVel(){if(!aim)return null;var dx=aim.sx-aim.x,dy=aim.sy-aim.y,l=Math.hypot(dx,dy);if(l<12)return null;var p=Math.min(1,l/150),sp=170+p*330,a=Math.atan2(dy,dx);a=Math.max(-1.45,Math.min(-0.05,a));return [Math.cos(a)*sp,Math.sin(a)*sp];}
+var BOT=null;
+function hitEnemy(b){var P=parts();var dm=dmgMul();
+  if(en.kraken&&inR(b.x,b.y,P.eye)){var d=Math.round(30*dm);en.hp-=d;en.hit=0.25;POPS.push({x:b.x,y:b.y-20,txt:'👁 -'+d,c:'#ff4a4a',l:1,s:1.3});shake=0.35;tone(90,0.4,'sawtooth',0.07,0.5);boom(b.x,b.y,2);return true;}
+  if(!en.kraken&&inR(b.x,b.y,P.flag)){en.flag=false;flagged=true;var d2=Math.round(35*dm);en.hp-=d2;POPS.push({x:b.x,y:b.y-20,txt:TX.flag,c:'#ffd24a',l:1.4,s:1.1});flash=0.25;shake=0.3;tone(880,0.2,'triangle',0.06,1.4);for(var i=0;i<20;i++)FX.push({x:b.x,y:b.y,vx:rnd(-120,120),vy:rnd(-120,40),l:0.8,c:i%2?'#222':'#fff',s:4,gr:1});return true;}
+  if(!en.kraken&&inR(b.x,b.y,P.sail)){en.sailT=6;var d3=Math.round(6*dm);en.hp-=d3;POPS.push({x:b.x,y:b.y-20,txt:TX.sailHit,c:'#fff',l:1.2,s:0.85});tone(300,0.15,'square',0.05,0.7);for(var k=0;k<10;k++)FX.push({x:b.x,y:b.y,vx:rnd(-80,80),vy:rnd(-60,60),l:0.6,c:'#f8f0e0',s:5});return true;}
+  if(inR(b.x,b.y,P.hull)){var d4=Math.round(rnd(14,18)*dm*(en.kraken?0.4:1));en.hp-=d4;en.hit=0.2;POPS.push({x:b.x,y:b.y-20,txt:'-'+d4,c:'#fff',l:0.8,s:1.1});boom(b.x,b.y,1);return true;}
+  return false;}
+function boom(x,y,k){shake=Math.max(shake,0.2*k);tone(70,0.35,'sawtooth',0.07,0.5);for(var i=0;i<20*k;i++){var a=Math.random()*7,v=rnd(40,200)*k;FX.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,l:rnd(0.4,0.9),c:['#ffd24a','#ff6a2a','#8a5a2a'][i%3],s:rnd(3,6),gr:1});}}
+function hitMe(b){var bx=me.x,by=SEA+Math.sin(t*1.3)*4;if(b.x>bx-55&&b.x<bx+55&&b.y>by-110&&b.y<by){var d=Math.round(en.dmg*rnd(0.85,1.15));me.hp-=d;me.hit=0.25;shake=0.4;flash=0.2;POPS.push({x:b.x,y:b.y-20,txt:'-'+d,c:'#ff4a4a',l:0.9,s:1.2});boom(b.x,b.y,1);return true;}return false;}
+function enemyFire(){// solve for velocity toward me with error
+  var tx=me.x+rnd(-30,30)*(1-en.acc)*3,ty=SEA-30,sx=en.x-40,sy=SEA-30,a=-Math.PI+rnd(0.5,0.9),best=null;for(var sp=200;sp<520;sp+=6){var vx=Math.cos(a)*sp,vy=Math.sin(a)*sp,x=sx,y=sy,vvx=vx,vvy=vy;for(var k=0;k<400;k++){vvx+=wind*0.016;vvy+=GRAV*0.016;x+=vvx*0.016;y+=vvy*0.016;if(y>ty&&vvy>0)break;}if(Math.abs(x-tx)<10){best=[vx,vy];break;}}
+  if(!best)best=[Math.cos(a)*360,Math.sin(a)*360];var err=(1-en.acc);best[0]*=1+rnd(-err,err)*0.3;best[1]*=1+rnd(-err,err)*0.2;fire('en',best[0],best[1],false);}
+function endSea(won){state='over';plays++;var gold=0,st=0;if(won){st=me.hp/me.max>0.6?3:me.hp/me.max>0.3?2:1;gold=Math.round((40+sea*15)*(flagged?2:1))+goldRun;S.gold+=gold;S.stars[sea-1]=Math.max(S.stars[sea-1]||0,st);S.best=Math.max(S.best,sea);if(sea<NSEA)S.sea=sea+1;}else{gold=goldRun+15+sea*5;S.gold+=gold;}store.set('save',S);
+  var show=function(){$('endT').textContent=won?(sea===NSEA?(JA?'七つの海を制覇！':'Ruler of the Seas!'):TX.win):TX.lose;$('endP').innerHTML=TX.sea+' '+sea+(won?'<br><span style="font-size:38px;color:#f0a020">'+'★'.repeat(st)+'☆'.repeat(3-st)+'</span>':'')+'<br>🪙 +'+gold+(flagged?' (×2)':'');
+    $('cont').hidden=won||!(CG&&!used);$('cont').disabled=false;$('cont').textContent=TX.cont;$('again').textContent=won?TX.again:TX.retry;$('again').onclick=function(){if(won)openPort();else startSea();};$('end').hidden=false;};
+  if(plays%2===0)cgAd('midgame',show,show);else show();}
+$('cont').onclick=function(){var b=this;b.disabled=true;cgAd('rewarded',function(){used=true;me.hp=Math.round(me.max*0.6);balls=[];state='play';$('end').hidden=true;},function(){b.textContent=TX.na;});};
+function upCost(i){return Math.round([60,50,80,40][i]*Math.pow(1.7,S.up[i]));}
+function openPort(){state='shop';$('end').hidden=true;$('title').hidden=true;$('shT').textContent=TX.port;$('shP').innerHTML=TX.portP+'<br>🪙 <b>'+S.gold+'</b>';var box=$('ups');box.innerHTML='';
+  TX.ups.forEach(function(u,i){var b=document.createElement('button');b.type='button';var c=upCost(i),mx=S.up[i]>=8;b.innerHTML='<i>'+u[0]+'</i><span>'+u[1]+' Lv'+(S.up[i]+1)+'<small>'+u[2]+'</small></span><b>'+(mx?'MAX':'🪙'+c)+'</b>';b.disabled=mx||S.gold<c;b.onclick=function(){S.gold-=c;S.up[i]++;store.set('save',S);tone(880,0.12,'triangle',0.05,1.4);openPort();};box.appendChild(b);});
+  $('go').textContent=TX.sail+' ('+TX.sea+' '+S.sea+')';$('go').onclick=startSea;$('shopO').hidden=false;}
+$('play').onclick=function(){if(S.sea>1)openPort();else startSea();};
+$('rec').textContent=TX.best+' '+TX.sea+' '+S.best+'　🪙 '+S.gold;
+// ---- audio ----
+var AC=null,MUTED=false;function tone(f,d,type,vol,slide){if(MUTED)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),v=AC.createGain(),s=AC.currentTime;o.type=type||'square';o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(Math.max(20,f*(slide||1.4)),s+d);v.gain.setValueAtTime(vol||0.04,s);v.gain.exponentialRampToValueAtTime(0.0001,s+d);o.connect(v);v.connect(AC.destination);o.start(s);o.stop(s+d);}catch(e){}}
+// ---- CrazyGames SDK ----
+var CG=null,cgOn=null;
+(function(){var h=location.hostname,q=location.search;if(!/crazygames/.test(h)&&q.indexOf('cg=1')<0&&q.indexOf('crazygames_sandbox')<0)return;var sc=document.createElement('script');sc.src='https://sdk.crazygames.com/crazygames-sdk-v3.js';
+  sc.onload=function(){var S0=window.CrazyGames&&window.CrazyGames.SDK;if(!S0)return;Promise.resolve(S0.init()).then(function(){CG=S0;cgOn=null;}).catch(function(){});};document.head.appendChild(sc);})();
+function cgSync(){var on=state==='play'||state==='done';if(!CG||on===cgOn)return;cgOn=on;try{on?CG.game.gameplayStart():CG.game.gameplayStop();}catch(e){}}
+function cgAd(kind,done,fail){if(!CG){if(fail)fail();return;}var st0=state,end=function(ok){MUTED=false;try{if(AC)AC.resume();}catch(e){}if(state==='ad')state=st0;if(ok){if(done)done();}else if(fail)fail();};
+  try{CG.ad.requestAd(kind,{adStarted:function(){MUTED=true;try{if(AC)AC.suspend();}catch(e){}state='ad';},adFinished:function(){end(true);},adError:function(){end(false);}});}catch(e){end(false);}}
+function update(dt){t+=dt;shake=Math.max(0,shake-dt);flash=Math.max(0,flash-dt);bannerT=Math.max(0,bannerT-dt);
+  FX.forEach(function(f){f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.gr)f.vy+=300*dt;if(f.smoke){f.vy-=10*dt;f.s+=dt*6;}f.vx*=0.97;});FX=FX.filter(function(f){return f.l>0;});POPS.forEach(function(p){p.l-=dt;p.y-=25*dt;});POPS=POPS.filter(function(p){return p.l>0;});
+  if(state!=='play'||!me)return;if(BOT)BOT(dt);me.cd=Math.max(0,me.cd-dt);me.hit=Math.max(0,me.hit-dt);en.hit=Math.max(0,en.hit-dt);en.sailT=Math.max(0,en.sailT-dt);
+  windT-=dt;if(windT<=0){windT=rnd(5,9);wind=sea<3?0:rnd(-1,1)*Math.min(70,20+sea*4);}
+  if(en.vx&&!en.kraken){en.x+=en.vx*dt*(en.sailT>0?0.3:1);if(en.x<430||en.x>520)en.vx=-en.vx;}
+  en.cd-=dt*(en.sailT>0?0.45:1);if(en.cd<=0){en.cd=en.rate*rnd(0.85,1.15);if(en.kraken&&Math.random()<0.4){var d=Math.round(en.dmg*1.2);me.hp-=d;me.hit=0.3;shake=0.5;POPS.push({x:me.x,y:SEA-60,txt:'🐙 -'+d,c:'#ff4a4a',l:1,s:1.2});for(var i=0;i<16;i++)FX.push({x:me.x,y:SEA,vx:rnd(-100,100),vy:rnd(-200,-60),l:0.7,c:'#bfe8ff',s:4,gr:1});tone(60,0.5,'sawtooth',0.07,0.5);}else enemyFire();}
+  if(!chest&&Math.random()<dt/14)chest={x:rnd(220,400),y:SEA+6,t:7};if(chest){chest.t-=dt;if(chest.t<=0)chest=null;}
+  balls.forEach(function(b){b.vx+=wind*dt;b.vy+=GRAV*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.trail.push([b.x,b.y]);if(b.trail.length>10)b.trail.shift();
+    if(b.mine){if(hitEnemy(b)){b.dead=1;return;}if(chest&&Math.hypot(b.x-chest.x,b.y-chest.y)<20){var gd=20+sea*4;goldRun+=gd;POPS.push({x:chest.x,y:chest.y-20,txt:TX.chest+' +'+gd,c:'#ffd24a',l:1.2,s:1});tone(990,0.15,'triangle',0.05,1.4);chest=null;b.dead=1;return;}}else if(hitMe(b)){b.dead=1;return;}
+    if(b.y>SEA+10){b.dead=1;for(var i=0;i<12;i++)FX.push({x:b.x,y:SEA+4,vx:rnd(-60,60),vy:rnd(-200,-80),l:0.6,c:'#e8f8ff',s:rnd(3,5),gr:1});tone(400,0.1,'sine',0.03,0.5);}if(b.x<-50||b.x>FW+50)b.dead=1;});balls=balls.filter(function(b){return !b.dead;});
+  if(en.hp<=0&&state==='play'){state='done';en.hp=0;boom(en.x,SEA-40,3);banner=TX.win;bannerT=1.6;[523,659,784,1046].forEach(function(f,i){setTimeout(function(){tone(f,0.2,'triangle',0.06,1.1);},300+i*110);});setTimeout(function(){endSea(true);},1700);}
+  if(me.hp<=0&&state==='play'){state='done';me.hp=0;boom(me.x,SEA-40,3);setTimeout(function(){endSea(false);},1500);}}
+// draw
+function X(x){return OX+x*SC;}function Y(y){return OY+y*SC;}
+function drawShip(x,mine,hit,sailHurt,flag,k,kind){var by=SEA+Math.sin(t*1.3+(mine?0:1.5))*4,rk=Math.sin(t*1.1+(mine?0:2))*0.04,s=SC*k;g.save();g.translate(X(x),Y(by));g.rotate(rk);if(!mine)g.scale(-1,1);
+  var hc=hit>0?'#fff':mine?'#8a5a2a':['#5a3a2a','#3a3a4a','#6a2a2a','#2a4a3a'][kind||0];g.fillStyle='#d8c8a0';g.fillRect(-2*s,-112*s,4*s,90*s);g.fillStyle=sailHurt?'#c8b898':'#f8f0e0';g.beginPath();g.moveTo(-28*s,-104*s);g.quadraticCurveTo(-36*s,-70*s,-28*s,-40*s);g.lineTo(28*s,-40*s);g.quadraticCurveTo(36*s,-72*s,28*s,-104*s);g.closePath();g.fill();if(sailHurt){g.fillStyle='#3a2a1a';g.beginPath();g.arc(8*s,-70*s,6*s,0,7);g.arc(-12*s,-60*s,4*s,0,7);g.fill();}
+  g.fillStyle=mine?'#c83a2a':'#222';if(!mine){g.font="900 "+Math.round(20*s)+"px Rubik";g.textAlign='center';g.fillStyle='#fff';g.fillText('☠',0,-64*s);}else{g.beginPath();g.arc(0,-72*s,9*s,0,7);g.fill();}
+  if(flag){g.fillStyle=mine?'#2a6aa8':'#111';g.fillRect(2*s,-150*s,24*s,16*s);g.fillStyle='#fff';g.beginPath();g.arc(14*s,-142*s,4*s,0,7);g.fill();g.fillStyle='#d8c8a0';g.fillRect(-1*s,-152*s,3*s,42*s);}
+  g.fillStyle=hc;g.beginPath();g.moveTo(-58*s,-32*s);g.lineTo(58*s,-32*s);g.lineTo(46*s,0);g.lineTo(-46*s,0);g.closePath();g.fill();g.fillStyle='rgba(0,0,0,.25)';g.fillRect(-52*s,-22*s,104*s,4*s);g.fillStyle='#222';for(var i=-2;i<=2;i++){g.beginPath();g.arc(i*18*s,-14*s,3.5*s,0,7);g.fill();}
+  g.fillStyle='#3a3a3a';g.fillRect(38*s,-40*s,18*s,8*s);g.restore();}
+function drawKraken(){var bx=en.x,by=SEA,s=SC*1.35,hit=en.hit>0;g.save();g.translate(X(bx),Y(by+Math.sin(t*1.3)*6));g.fillStyle=hit?'#fff':'#a03a8a';g.beginPath();g.ellipse(0,-60*s,50*s,62*s,0,Math.PI,0);g.fill();g.fillRect(-50*s,-62*s,100*s,62*s);
+  for(var i=0;i<4;i++){g.strokeStyle='#a03a8a';g.lineWidth=10*s;g.lineCap='round';g.beginPath();var x0=-40*s+i*27*s;g.moveTo(x0,0);g.quadraticCurveTo(x0+Math.sin(t*2+i)*30*s,-50*s,x0-30*s+Math.sin(t*3+i)*20*s,-80*s);g.stroke();}
+  g.fillStyle='#fff';g.beginPath();g.ellipse(0,-70*s,20*s,16*s,0,0,7);g.fill();g.fillStyle='#ffd24a';g.beginPath();g.arc(-4*s,-70*s,9*s,0,7);g.fill();g.fillStyle='#111';g.fillRect(-6*s,-78*s,4*s,16*s);g.restore();}
+function render(){g.setTransform(DPR,0,0,DPR,0,0);var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#7ac8f0');gr.addColorStop(1,'#d8f0ff');g.fillStyle=gr;g.fillRect(0,0,W,H);if(state==='title'||state==='shop'||!me){g.fillStyle='#2a7ab8';g.fillRect(0,H*0.75,W,H);return;}
+  var sx=shake>0?(Math.random()-0.5)*14*shake:0,sy=shake>0?(Math.random()-0.5)*14*shake:0;g.translate(sx,sy);
+  g.fillStyle='rgba(255,255,255,.85)';[[0.15,50],[0.6,30],[0.85,70]].forEach(function(c,i){var cx=((c[0]*FW+t*(6+i*3)+wind*t*0.1)%(FW+120))-60;g.beginPath();g.arc(X(cx),Y(c[1]),20*SC,0,7);g.arc(X(cx+24),Y(c[1]-6),26*SC,0,7);g.arc(X(cx+50),Y(c[1]),18*SC,0,7);g.fill();});
+  if(chest){g.fillStyle='#8a5a2a';g.fillRect(X(chest.x-12),Y(chest.y-14+Math.sin(t*3)*2),24*SC,16*SC);g.fillStyle='#ffd24a';g.fillRect(X(chest.x-12),Y(chest.y-10+Math.sin(t*3)*2),24*SC,3*SC);}
+  drawShip(me.x,true,me.hit,false,true,1,0);if(en.kraken)drawKraken();else drawShip(en.x,false,en.hit,en.sailT>0,en.flag,en.big?1.35:1,en.kind);
+  // sea
+  g.fillStyle='rgba(42,122,184,.92)';g.beginPath();g.moveTo(0,H);for(var x=0;x<=W+12;x+=12){g.lineTo(x,Y(SEA+4+Math.sin(x*0.03+t*2)*4));}g.lineTo(W,H);g.fill();g.fillStyle='rgba(255,255,255,.4)';for(x=0;x<W;x+=40){g.fillRect(x+((t*20)%40),Y(SEA+8+Math.sin(x*0.03+t*2)*4),14,2);}
+  balls.forEach(function(b){b.trail.forEach(function(p,i){g.fillStyle='rgba(80,80,80,'+(i/b.trail.length*0.3)+')';g.beginPath();g.arc(X(p[0]),Y(p[1]),3*SC,0,7);g.fill();});g.fillStyle='#222';g.beginPath();g.arc(X(b.x),Y(b.y),6*SC,0,7);g.fill();});
+  // aim
+  var v=aimVel();if(v&&state==='play'){var x0=me.x+40,y0=SEA-30,vx=v[0],vy=v[1],len=0.35+S.up[3]*0.15;g.fillStyle='rgba(255,255,255,.85)';for(var k=0;k<40*len;k++){var tt=k*0.04;var px=x0+vx*tt+0.5*wind*tt*tt,py=y0+vy*tt+0.5*GRAV*tt*tt;g.beginPath();g.arc(X(px),Y(py),Math.max(1,3-k*0.05)*SC,0,7);g.fill();}
+    g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=2;g.beginPath();g.moveTo(X(aim.sx),Y(aim.sy));g.lineTo(X(aim.x),Y(aim.y));g.stroke();}
+  FX.forEach(function(f){g.globalAlpha=Math.min(1,f.l*2)*(f.smoke?0.6:1);g.fillStyle=f.c;g.beginPath();g.arc(X(f.x),Y(f.y),f.s*SC*0.6,0,7);g.fill();g.globalAlpha=1;});
+  POPS.forEach(function(p){g.globalAlpha=Math.min(1,p.l*2);g.font="900 "+Math.round(18*p.s*SC+4)+"px Rubik,'M PLUS Rounded 1c'";g.textAlign='center';g.lineWidth=4;g.strokeStyle='#3a2a14';g.strokeText(p.txt,X(p.x),Y(p.y));g.fillStyle=p.c;g.fillText(p.txt,X(p.x),Y(p.y));g.globalAlpha=1;});
+  g.setTransform(DPR,0,0,DPR,0,0);if(flash>0){g.fillStyle='rgba(255,240,200,'+flash*0.5+')';g.fillRect(0,0,W,H);}
+  // HUD
+  var bw=Math.min(150,W*0.38);function bar(x,y,f,c,lab){g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x,y,bw,12);g.fillStyle=c;g.fillRect(x,y,bw*Math.max(0,f),12);g.font="800 11px Rubik,'M PLUS Rounded 1c'";g.fillStyle='#fff';g.textAlign='left';g.fillText(lab,x+4,y+10);}
+  bar(10,14,me.hp/me.max,'#5ad05a',Math.max(0,me.hp)+'/'+me.max);bar(W-bw-10,14,en.hp/en.max,'#e84a3a',Math.max(0,en.hp)+'/'+en.max);
+  g.fillStyle='rgba(0,0,0,.35)';g.fillRect(10,30,bw,6);g.fillStyle='#ffd24a';g.fillRect(10,30,bw*(1-me.cd/reloadT()),6);
+  g.textAlign='center';g.font="900 15px Rubik,'M PLUS Rounded 1c'";g.fillStyle='#3a2a14';g.fillText(TX.sea+' '+sea,W/2,24);var wa=Math.round(Math.abs(wind)/15);g.font="800 13px Rubik,'M PLUS Rounded 1c'";g.fillText(TX.wind+' '+(wind===0?'—':(wind>0?'→':'←').repeat(Math.max(1,wa))),W/2,44);
+  if(sea<=2&&me.cd<=0&&!aim&&en.hp===en.max){g.textAlign='center';g.font="900 16px Rubik,'M PLUS Rounded 1c'";g.fillStyle='rgba(255,255,255,'+(0.6+Math.sin(t*4)*0.4)+')';g.fillText(JA?'👆 押して後ろに引っぱり、はなして発射！':'👆 Press, pull back, release to fire!',W/2,H-50);}
+  if(goldRun){g.textAlign='left';g.fillStyle='#b0701a';g.fillText('🪙 +'+goldRun,10,56);}
+  if(bannerT>0){g.globalAlpha=Math.min(1,bannerT*2);var s2=1+Math.max(0,bannerT-1)*1.2;g.save();g.translate(W/2,H*0.3);g.scale(s2,s2);g.font="900 32px Rubik,'M PLUS Rounded 1c'";g.textAlign='center';g.lineWidth=7;g.strokeStyle='#fff';g.strokeText(banner,0,10);g.fillStyle='#c83a2a';g.fillText(banner,0,10);g.restore();g.globalAlpha=1;}}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-last)/1000));last=now;requestAnimationFrame(frame);update(dt);render();cgSync();}
+fit();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
