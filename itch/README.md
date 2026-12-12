@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 92本）
+# itch.io アップロードのしかた（hmsu Games 95本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -109,5 +109,8 @@
 | pirate-volley.zip | Pirate Volley | Pull back and fire cannons in pirate ship duels. Read the wind — hull, sails or flag: where you hit changes the effect! Shoot down the flag for double gold. Upgrade in port and face the Kraken. 15 seas. | RPG / pirate, artillery, upgrade | 480×800 |
 | moon-rescue.zip | Moon Rescue | Hold to thrust, slide to tilt: land softly on pads to rescue stranded astronauts, then lift off to the next. Moon, Mars, ice worlds, wind and meteors. 15 stages. | Action / lunar lander, physics | 480×800 |
 | candy-swing.zip | Candy Swing | Cut the ropes to drop the candy into the monster's mouth! Color rings repaint the candy — and the monster only eats its own color. Bubbles, spikes, moving monsters. 16 levels. | Puzzle / rope, physics | 480×800 |
+| conga-knights.zip | Conga Knights | Steer an unstoppable conga line of heroes! They attack nearby enemies on their own. Rescued heroes join the end of the line — three of the same in a row merge into a ★ upgrade. Dodge boss charges, spend coins on permanent upgrades. | RPG / snake, auto-battle, roguelite | 480×800 |
+| sky-guard.zip | Sky Guard | Tap the sky to launch interceptors and protect the towns. Destroyed enemies explode too — chain reactions grow bigger and multiply your score! Splitters, bombers, UFOs, bosses and an upgrade pick after every wave. | Action / missile defense, arcade | 480×800 |
+| paint-push.zip | Paint Push | Sokoban with paint: push crates over paint to color them — and colors mix! Red + blue = purple. Each mark only takes its own color. Water washes color off. 30 levels, 3 stars for par. | Puzzle / sokoban, colors | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
