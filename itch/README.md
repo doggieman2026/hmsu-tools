@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 95本）
+# itch.io アップロードのしかた（hmsu Games 98本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -112,5 +112,8 @@
 | conga-knights.zip | Conga Knights | Steer an unstoppable conga line of heroes! They attack nearby enemies on their own. Rescued heroes join the end of the line — three of the same in a row merge into a ★ upgrade. Dodge boss charges, spend coins on permanent upgrades. | RPG / snake, auto-battle, roguelite | 480×800 |
 | sky-guard.zip | Sky Guard | Tap the sky to launch interceptors and protect the towns. Destroyed enemies explode too — chain reactions grow bigger and multiply your score! Splitters, bombers, UFOs, bosses and an upgrade pick after every wave. | Action / missile defense, arcade | 480×800 |
 | paint-push.zip | Paint Push | Sokoban with paint: push crates over paint to color them — and colors mix! Red + blue = purple. Each mark only takes its own color. Water washes color off. 30 levels, 3 stars for par. | Puzzle / sokoban, colors | 480×800 |
+| hero-nine.zip | Hero Nine | Card-crawler RPG on a 3×3 grid: step onto a neighboring card and the cards behind slide in. Weapons keep you safe, bare hands cost HP. Bombs blow up after 3 moves and wipe out neighboring monsters. Pick a perk every level up; bosses every 25 steps. | RPG / card crawler, roguelike | 480×800 |
+| echo-maze.zip | Echo Maze | Collect every coin in the maze — but every few seconds an echo of your past self starts at the entrance and follows your exact path! Crystals let you eat echoes. Boots, clocks and warps. 15 stages. | Action / maze chase | 480×800 |
+| cascade-blocks.zip | Cascade Blocks | Falling-block puzzle with sticky gravity: after a clear, the pieces above fall as whole chunks and can complete new rows for CHAINS. Bomb blocks, rising garbage, 6 missions. | Puzzle / falling blocks | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
