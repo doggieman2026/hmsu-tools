@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 98本）
+# itch.io アップロードのしかた（hmsu Games 101本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -115,5 +115,8 @@
 | hero-nine.zip | Hero Nine | Card-crawler RPG on a 3×3 grid: step onto a neighboring card and the cards behind slide in. Weapons keep you safe, bare hands cost HP. Bombs blow up after 3 moves and wipe out neighboring monsters. Pick a perk every level up; bosses every 25 steps. | RPG / card crawler, roguelike | 480×800 |
 | echo-maze.zip | Echo Maze | Collect every coin in the maze — but every few seconds an echo of your past self starts at the entrance and follows your exact path! Crystals let you eat echoes. Boots, clocks and warps. 15 stages. | Action / maze chase | 480×800 |
 | cascade-blocks.zip | Cascade Blocks | Falling-block puzzle with sticky gravity: after a clear, the pieces above fall as whole chunks and can complete new rows for CHAINS. Bomb blocks, rising garbage, 6 missions. | Puzzle / falling blocks | 480×800 |
+| parry-hero.zip | Parry Hero | One-tap timing battle RPG: stop the cursor on gold to strike, tap as the enemy's ring meets you to PARRY and counter. Perfect streaks build combo power and a 5-combo burst. Pick a reward after every floor. | RPG / timing battle | 480×800 |
+| recoil-rocket.zip | Recoil Rocket | Your rocket has no engine — it only moves by the recoil of its gun! Blast rocks, grab gems, avoid overheating. UFOs, exploding rocks, homing mines, bosses and an upgrade pick each wave. | Action / recoil shooter | 480×800 |
+| double-exit.zip | Double Exit | Slide cars to clear the way for the red car — and from stage 4 the blue car must escape through the bottom exit too. 30 stages, par-based stars, hints. | Puzzle / unblock | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
