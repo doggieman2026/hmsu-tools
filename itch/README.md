@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 101本）
+# itch.io アップロードのしかた（hmsu Games 104本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -118,5 +118,8 @@
 | parry-hero.zip | Parry Hero | One-tap timing battle RPG: stop the cursor on gold to strike, tap as the enemy's ring meets you to PARRY and counter. Perfect streaks build combo power and a 5-combo burst. Pick a reward after every floor. | RPG / timing battle | 480×800 |
 | recoil-rocket.zip | Recoil Rocket | Your rocket has no engine — it only moves by the recoil of its gun! Blast rocks, grab gems, avoid overheating. UFOs, exploding rocks, homing mines, bosses and an upgrade pick each wave. | Action / recoil shooter | 480×800 |
 | double-exit.zip | Double Exit | Slide cars to clear the way for the red car — and from stage 4 the blue car must escape through the bottom exit too. 30 stages, par-based stars, hints. | Puzzle / unblock | 480×800 |
+| soul-graze.zip | Soul Graze | Bullet-dodging RPG: steer your heart through enemy patterns and skim past bullets (GRAZE) to build power, then spend it on your turn — full power unleashes a special. 4 areas, rewards after each fight. | RPG / bullet-dodge battle | 480×800 |
+| still-blade.zip | Still Blade | Time only moves when you move. Stand still and bullets freeze; get close to slash automatically and slash bullets to reflect them. Shield guards, snipers, chargers — 20 rooms. | Action / time-stop | 480×800 |
+| trick-lanes.zip | Trick Lanes | Swipe to bowl and curve your swipe to hook the ball. 18 trick-lane challenges with bumpers, moving blocks, gold pins and oil, plus a classic 10-frame mode. | Sports / bowling | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
