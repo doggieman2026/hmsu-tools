@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 104本）
+# itch.io アップロードのしかた（hmsu Games 107本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -121,5 +121,8 @@
 | soul-graze.zip | Soul Graze | Bullet-dodging RPG: steer your heart through enemy patterns and skim past bullets (GRAZE) to build power, then spend it on your turn — full power unleashes a special. 4 areas, rewards after each fight. | RPG / bullet-dodge battle | 480×800 |
 | still-blade.zip | Still Blade | Time only moves when you move. Stand still and bullets freeze; get close to slash automatically and slash bullets to reflect them. Shield guards, snipers, chargers — 20 rooms. | Action / time-stop | 480×800 |
 | trick-lanes.zip | Trick Lanes | Swipe to bowl and curve your swipe to hook the ball. 18 trick-lane challenges with bumpers, moving blocks, gold pins and oil, plus a classic 10-frame mode. | Sports / bowling | 480×800 |
+| pack-hero.zip | Pack Hero | Backpack auto-battler: buy items, rotate and pack them into your bag, then watch the fight. Fill a whole row of the bag for the ROW BONUS (faster items). 12 rounds to become champion. | RPG / backpack auto-battler | 480×800 |
+| boomerang-hero.zip | Boomerang Hero | Your boomerang auto-throws at the nearest enemy and always comes back — hit on the way out AND back for a DOUBLE HIT. Archers, shields, bomb goblins, bosses and upgrades each wave. | Action / boomerang | 480×800 |
+| hue-hop.zip | Hue Hop | Tap to jump and pass only through your own color. Grab stars in a row for FEVER: pass any color for double points. Rings, crosses, sliding lines, double rings. | Action / color switch | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
