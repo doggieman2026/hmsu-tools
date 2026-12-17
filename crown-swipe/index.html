@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Crown Swipe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;900&family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#2a1a3a;color:#fff;font-family:"Rubik","M PLUS Rounded 1c",system-ui,sans-serif;overflow:hidden;touch-action:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.over{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(42,20,58,.93);text-align:center;padding:22px;overflow-y:auto}
+.over[hidden]{display:none}
+.over h1{margin:0;font-size:clamp(54px,15vw,86px);line-height:.88;font-weight:900;color:#ffd23a;text-shadow:0 5px 0 #a8501a,0 10px 18px rgba(0,0,0,.2)}
+.over h1 small{display:block;font-size:.85em;color:#ff5ac8;text-shadow:0 5px 0 #a82a7a,0 10px 18px rgba(0,0,0,.2)}
+.over p{margin:0;max-width:350px;line-height:1.6;font-size:15px}
+.btn{font:inherit;font-weight:900;font-size:22px;letter-spacing:1px;border:3px solid #fff;border-radius:18px;padding:12px 30px;background:linear-gradient(#ffd23a,#ff9a2a);color:#fff;text-shadow:0 2px 0 #a8501a;box-shadow:0 6px 0 #a8501a;cursor:pointer;min-width:230px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a8501a}
+.btn.sub{font-size:17px;background:linear-gradient(#7ab8ff,#4a8aff);text-shadow:0 2px 0 #1a4aa8;box-shadow:0 5px 0 #1a4aa8}
+.lv button{font:inherit;font-weight:900;font-size:15px;border:2px solid #ff9a2a;border-radius:11px;padding:6px 0 3px;background:#fff;color:#4a2a1a;cursor:pointer;line-height:1.1}
+.lv button:disabled{opacity:.3}
+.lv small{display:block;font-size:9px;color:#ff9a2a;min-height:11px;letter-spacing:-1px}
+.mixc{display:flex;gap:10px;font-size:13px;font-weight:900;justify-content:center;flex-wrap:wrap}
+.mixc span{white-space:nowrap}
+.ups{display:flex;flex-direction:column;gap:10px;width:min(340px,92vw)}
+.ups button{font:inherit;font-weight:900;font-size:16px;border:3px solid #5ae0ff;border-radius:16px;padding:10px 12px;background:rgba(90,224,255,.12);color:#fff;cursor:pointer;text-align:left;display:flex;gap:12px;align-items:center}
+.ups button b{font-size:30px}
+.ups button small{display:block;font-size:12px;opacity:.8;font-weight:800}
+.mis{font-size:13px;line-height:1.7;text-align:left;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 14px}
+</style>
+</head>
+<body>
+<style>.mis{font-size:13px;line-height:1.7;text-align:left;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 14px}</style><canvas id="cv"></canvas>
+<div class="over" id="title"><h1>CROWN<small>SWIPE</small></h1><p id="howto"></p><div class="mis" id="ends"></div><p id="best" style="font-size:14px;color:#ffd23a"></p><button class="btn" id="play" type="button"></button></div>
+<div class="over" id="end" hidden><h1 id="endT" style="font-size:clamp(34px,9vw,52px)"></h1><p id="endP"></p><button class="btn sub" id="cont" type="button" hidden></button><button class="btn" id="again" type="button"></button></div>
+<script>
+"use strict";
+var JA=(navigator.language||'').slice(0,2)==='ja';
+var TX=JA?{how:'王様になって国をおさめよう。カードを<b>左右にスワイプ</b>して答えを選ぶ。<br>民・兵・金・神の4つのゲージが<b>0になっても満タンになっても</b>王位を失う！ピンチには<b>🃏道化の切り札</b>で全部のゲージを真ん中へ。',play:'即位する',years:'在位',year:'年',again:'もういちど',best:'最長',endings:'エンディング',cont:'▶ 広告を見て 切り札+1で続ける',na:'広告を読み込めませんでした',joker:'切り札',swipe:'カードを左右にスワイプ',unlock:'新しい人物が登場！',over:'王位を失った',G:['民','兵','金','神'],
+ END:[['民の反乱','民が城に押し寄せ、王は追放された。'],['民の王','民に愛されすぎた王は、民の代表に王座をゆずった。'],['国の滅亡','兵がいない国は、たちまち攻め落とされた。'],['将軍の反逆','強くなりすぎた軍が、王を退けた。'],['空っぽの国庫','金がつき、王冠まで売られてしまった。'],['黄金の王','金におぼれた王は、商人たちに国を売りわたした。'],['破門','神に見放された王は、教会に追い出された。'],['神官の国','神官たちが国を治めることになった。']],
+ W:{farmer:'農夫',general:'将軍',priest:'司祭',merchant:'商人',wizard:'魔法使い',queen:'王妃',jester:'道化',dragon:'ドラゴン',child:'子ども'}}
+ :{how:'Rule the kingdom. <b>Swipe each card left or right</b> to decide.<br>If People, Army, Gold or Faith hits <b>zero OR full</b>, you lose the crown! In a pinch, play a <b>🃏 jester card</b> to pull every gauge back to the middle.',play:'TAKE THE CROWN',years:'Reign',year:'yrs',again:'RETRY',best:'Longest',endings:'Endings',cont:'▶ Watch ad: +1 jester card',na:'Ad not available',joker:'Jester',swipe:'Swipe the card left or right',unlock:'A new face at court!',over:'You lost the crown',G:['People','Army','Gold','Faith'],
+ END:[['Revolt','The people stormed the castle and exiled their king.'],['People’s King','Too beloved, the king handed the throne to the people.'],['Fallen Kingdom','With no army, the kingdom fell overnight.'],['General’s Coup','The mighty army overthrew its king.'],['Empty Treasury','The gold ran out — even the crown was sold.'],['Golden King','Drowning in gold, the king sold the realm to merchants.'],['Excommunicated','Abandoned by the gods, the king was cast out by the church.'],['Holy Rule','The priests took over the kingdom.']],
+ W:{farmer:'Farmer',general:'General',priest:'Priest',merchant:'Merchant',wizard:'Wizard',queen:'Queen',jester:'Jester',dragon:'Dragon',child:'Child'}};
+// [who, ja, en, jaL, enL, effL, jaR, enR, effR, minYear]
+var CARDS=[
+['farmer','今年は不作です。税を下げてください。','The harvest failed. Please lower taxes.','だめだ','No',[-15,0,10,0],'下げよう','Lower them',[15,0,-15,0],0],
+['general','隣国が国境に兵を集めています。','The neighbors are massing troops at the border.','様子を見る','Wait and see',[0,-10,0,0],'兵を送れ','Send troops',[-5,15,-10,0],0],
+['priest','新しい大聖堂を建てましょう。','Let us build a new cathedral.','無駄だ','Wasteful',[0,0,0,-15],'建てよ','Build it',[5,0,-20,20],0],
+['merchant','港を開けば大もうけです。','Open the port and we will be rich.','閉じたまま','Keep it shut',[0,0,-5,5],'開こう','Open it',[5,-5,20,-10],0],
+['wizard','禁じられた魔法を研究させてください。','Let me study forbidden magic.','ならぬ','Forbidden',[0,0,0,10],'許可する','Allowed',[0,10,0,-20],0],
+['queen','舞踏会を開きましょうよ。','Let us hold a grand ball.','贅沢だ','Too lavish',[-5,0,5,0],'開こう','Let us dance',[10,0,-15,0],0],
+['jester','王様、ひとつ笑い話を…','Sire, may I tell a joke…','黙れ','Silence',[-5,0,0,0],'聞こう','Go on',[5,0,0,-5],0],
+['farmer','若者を兵隊にとらないで。','Please do not draft our young men.','国のためだ','For the realm',[-15,15,0,0],'わかった','Very well',[10,-15,0,0],0],
+['general','新しい鎧が必要です。','We need new armor.','今ある物で','Make do',[0,-10,0,0],'買え','Buy it',[0,15,-15,0],0],
+['priest','異端者を罰すべきです。','The heretics must be punished.','寛容に','Be merciful',[10,0,0,-15],'罰せよ','Punish them',[-15,0,0,15],0],
+['merchant','金貨をお貸ししましょう。利子付きで。','I can lend you gold… with interest.','いらぬ','No thanks',[0,0,-5,5],'借りる','Borrow',[0,0,25,-5],0],
+['child','お城の庭で遊んでいい？','Can I play in the castle garden?','だめ','No',[-10,0,0,0],'いいよ','Sure',[10,0,0,-5],0],
+['wizard','星が凶兆を示しています。','The stars show an ill omen.','迷信だ','Superstition',[0,0,0,-10],'祈りを捧げよ','Pray',[0,0,-10,15],0],
+['queen','病が流行っています。薬を配りましょう。','A plague spreads. Let us hand out medicine.','余裕がない','We can’t afford it',[-20,0,5,0],'配ろう','Hand it out',[15,0,-15,5],0],
+['general','盗賊団を討伐しましょう。','Let us hunt down the bandits.','放っておけ','Leave them',[-10,0,-5,0],'討て','Attack',[10,-10,5,0],0],
+['merchant','新しい税で国庫が潤います。','A new tax would fill the treasury.','重税はならぬ','Too harsh',[5,0,-10,0],'課税せよ','Tax them',[-15,0,20,0],0],
+['priest','祭りを開いて神に感謝を。','Hold a festival to thank the gods.','仕事に戻れ','Back to work',[-10,0,5,-5],'祭りだ','Festival!',[10,0,-10,10],0],
+['farmer','城の兵が畑を荒らします。','Your soldiers trample our fields.','兵を守る','Side with soldiers',[-15,10,0,0],'兵を罰する','Punish them',[15,-15,0,0],0],
+['farmer','豊作です！祝いましょう。','A great harvest! Let us celebrate.','蓄えよ','Store it',[-5,0,15,0],'祝え','Celebrate',[15,0,-5,5],5],
+['dragon','ガオー！村を焼いてやる！','ROAR! I shall burn your villages!','逃げろ','Flee',[-20,0,0,0],'戦え','Fight',[5,-25,0,5],10],
+['jester','王様、そろそろ休暇はいかが？','Sire, how about a holiday?','働くぞ','Back to work',[-5,0,5,0],'休む','Take a break',[5,-5,-5,0],10],
+['wizard','不死の薬を作れます…魂と引き換えに。','I can brew immortality… for a soul.','断る','Refuse',[0,0,0,10],'作れ','Brew it',[0,10,0,-25],15],
+['child','ドラゴンのたまごを拾ったよ！','I found a dragon egg!','捨てなさい','Throw it away',[-5,0,0,5],'育てよう','Raise it',[5,10,-10,-5],15],
+['general','隣国に攻め込む好機です。','Now is the time to invade.','平和を','Keep the peace',[5,-10,0,5],'進軍！','March!',[-10,5,20,-10],20],
+['merchant','香辛料の交易路を買えます。','We can buy the spice route.','見送る','Pass',[0,0,-5,0],'買おう','Buy it',[0,-5,15,-5],20],
+['dragon','宝をやろう。条件は…姫だ。','I will give treasure… for the princess.','断る','Never',[0,-15,0,5],'受け入れる','Accept',[-20,0,30,-10],25],
+['priest','奇跡の泉が見つかりました。','A miraculous spring was found.','封鎖せよ','Seal it',[-10,0,0,-10],'巡礼を許可','Allow pilgrims',[10,-5,5,10],30],
+['queen','王子が騎士になりたいそうです。','The prince wants to be a knight.','学問をさせよ','Books first',[0,-5,0,10],'騎士に','Knight him',[0,15,-5,-5],30],
+['general','反乱の噂があります。','There are rumors of rebellion.','ただの噂だ','Just rumors',[-10,-5,0,0],'取り締まれ','Crack down',[-15,10,0,0],40],
+['wizard','時の魔法で歴史を変えられます。','Time magic could rewrite history.','やめておけ','Don’t',[0,0,0,5],'変えろ','Do it',[10,-10,10,-15],40]];
+var $=function(i){return document.getElementById(i);};
+$('howto').innerHTML=TX.how;$('play').textContent=TX.play;$('again').textContent=TX.again;
+var store={get:function(k,f){try{var v=localStorage.getItem('cs-'+k);return v==null?f:JSON.parse(v);}catch(e){return f;}},set:function(k,v){try{localStorage.setItem('cs-'+k,JSON.stringify(v));}catch(e){}}};
+var best=store.get('best',0),ends=store.get('ends',[0,0,0,0,0,0,0,0]);
+function titleInfo(){$('ends').innerHTML='<b>'+TX.endings+' '+ends.filter(function(x){return x;}).length+'/8</b><br>'+TX.END.map(function(e,i){return (ends[i]?'👑 '+e[0]:'🔒 ???');}).join('<br>');$('best').textContent=best?TX.best+': '+best+TX.year:'';}
+titleInfo();
+var cv=$('cv'),g=cv.getContext('2d'),W,H,DPR,U;
+function fit(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;U=Math.min(W/390,H/760);}
+addEventListener('resize',fit);
+var state='title',t=0,gs=[50,50,50,50],year=0,card=null,last=-1,dx=0,drag=null,jokers=3,FX=[],POPS=[],flash=0,shake=0,toast='',toastT=0,used=false,plays=0,BOT=null,flyCard=null,gAnim=[0,0,0,0],endI=-1,recent=[];
+function rnd(a,b){return a+Math.random()*(b-a);}
+function newGame(){fit();gs=[50,50,50,50];year=0;jokers=3;used=false;recent=[];nextCard();state='play';['title','end'].forEach(function(i){$(i).hidden=true;});toast=TX.swipe;toastT=4;}
+function nextCard(){var pool=CARDS.map(function(c,i){return i;}).filter(function(i){return CARDS[i][9]<=year&&recent.indexOf(i)<0;});var i=pool[Math.floor(Math.random()*pool.length)];recent.push(i);if(recent.length>8)recent.shift();card={i:i,c:CARDS[i],a:0};dx=0;
+  if(CARDS.some(function(c){return c[9]===year&&year>0;})){toast=TX.unlock;toastT=2.5;}}
+function choose(right){if(state!=='play'||!card)return;var c=card.c,eff=right?c[8]:c[5];flyCard={c:c,x:dx,dir:right?1:-1,l:0.5};
+  var mul=1+year/60;eff.forEach(function(v,k){if(!v)return;v=Math.round(v*mul);gs[k]=Math.max(0,Math.min(100,gs[k]+v));gAnim[k]=0.6*(v>0?1:-1);});year++;tone(right?620:480,0.1,'triangle',0.05,1.3);
+  if(year%10===0){POPS.push({x:W/2,y:H*0.32,txt:year+TX.year+'!',c:'#ffd23a',l:1.2,s:1.4});[523,659,784].forEach(function(f,k){setTimeout(function(){tone(f,0.12,'triangle',0.05,1.2);},k*80);});}
+  var e=-1;gs.forEach(function(v,k){if(e<0&&v<=0)e=k*2;if(e<0&&v>=100)e=k*2+1;});if(e>=0){endReign(e);return;}nextCard();}
+function useJoker(){if(state!=='play'||jokers<=0)return;jokers--;gs=gs.map(function(v){return v+(50-v)*0.5;});gAnim=[0.6,0.6,0.6,0.6];flash=0.25;POPS.push({x:W/2,y:H*0.2,txt:'🃏 '+TX.joker+'!',c:'#ff5ac8',l:1.2,s:1.3});[880,660,990].forEach(function(f,k){setTimeout(function(){tone(f,0.1,'square',0.04,1.2);},k*70);});}
+function endReign(e){state='done';endI=e;card=null;shake=0.5;flash=0.4;tone(110,0.7,'sawtooth',0.06,0.4);var newE=!ends[e];ends[e]=1;store.set('ends',ends);if(year>best){best=year;store.set('best',best);}
+  setTimeout(function(){state='over';plays++;var show=function(){$('endT').textContent=TX.END[e][0];$('endP').innerHTML=TX.END[e][1]+'<br><br>'+TX.years+' <b style="font-size:34px;color:#ffd23a">'+year+'</b>'+TX.year+(newE?'<br>👑 NEW!':'')+'<br><span style="opacity:.7">'+TX.endings+' '+ends.filter(function(x){return x;}).length+'/8 · '+TX.best+' '+best+TX.year+'</span>';$('cont').hidden=!(CG&&!used);$('cont').disabled=false;$('cont').textContent=TX.cont;$('end').hidden=false;};if(plays%2===0)cgAd('midgame',show,show);else show();},1300);}
+cv.addEventListener('pointerdown',function(e){e.preventDefault();if(state!=='play')return;var jb=jokerBtn();if(e.clientX>jb.x&&e.clientX<jb.x+jb.w&&e.clientY>jb.y&&e.clientY<jb.y+jb.h){useJoker();return;}drag={x:e.clientX,id:e.pointerId};});
+addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;dx=e.clientX-drag.x;});
+addEventListener('pointerup',function(e){if(!drag||e.pointerId!==drag.id)return;drag=null;if(Math.abs(dx)>W*0.22)choose(dx>0);else dx=dx;});
+addEventListener('keydown',function(e){if(e.key==='ArrowLeft')choose(false);if(e.key==='ArrowRight')choose(true);if(e.key==='j')useJoker();});
+$('play').onclick=newGame;$('again').onclick=newGame;
+$('cont').onclick=function(){var b=this;b.disabled=true;cgAd('rewarded',function(){used=true;jokers=0;gs=gs.map(function(v){return v<=0?20:v>=100?80:v;});state='play';nextCard();$('end').hidden=true;},function(){b.textContent=TX.na;});};
+// ---- audio ----
+var AC=null,MUTED=false;function tone(f,d,type,vol,slide){if(MUTED)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),v=AC.createGain(),s=AC.currentTime;o.type=type||'square';o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(Math.max(20,f*(slide||1.4)),s+d);v.gain.setValueAtTime(vol||0.04,s);v.gain.exponentialRampToValueAtTime(0.0001,s+d);o.connect(v);v.connect(AC.destination);o.start(s);o.stop(s+d);}catch(e){}}
+// ---- CrazyGames SDK ----
+var CG=null,cgOn=null;
+(function(){var h=location.hostname,q=location.search;if(!/crazygames/.test(h)&&q.indexOf('cg=1')<0&&q.indexOf('crazygames_sandbox')<0)return;var sc=document.createElement('script');sc.src='https://sdk.crazygames.com/crazygames-sdk-v3.js';
+  sc.onload=function(){var S0=window.CrazyGames&&window.CrazyGames.SDK;if(!S0)return;Promise.resolve(S0.init()).then(function(){CG=S0;cgOn=null;}).catch(function(){});};document.head.appendChild(sc);})();
+function cgSync(){var on=state==='play'||state==='done';if(!CG||on===cgOn)return;cgOn=on;try{on?CG.game.gameplayStart():CG.game.gameplayStop();}catch(e){}}
+function cgAd(kind,done,fail){if(!CG){if(fail)fail();return;}var st0=state,end=function(ok){MUTED=false;try{if(AC)AC.resume();}catch(e){}if(state==='ad')state=st0;if(ok){if(done)done();}else if(fail)fail();};
+  try{CG.ad.requestAd(kind,{adStarted:function(){MUTED=true;try{if(AC)AC.suspend();}catch(e){}state='ad';},adFinished:function(){end(true);},adError:function(){end(false);}});}catch(e){end(false);}}
+
+function update(dt){t+=dt;flash=Math.max(0,flash-dt);shake=Math.max(0,shake-dt);toastT=Math.max(0,toastT-dt);gAnim=gAnim.map(function(a){return a>0?Math.max(0,a-dt):Math.min(0,a+dt);});POPS.forEach(function(p){p.l-=dt;p.y-=30*dt;});POPS=POPS.filter(function(p){return p.l>0;});
+  if(!drag&&card)dx*=Math.pow(0.001,dt);if(flyCard){flyCard.l-=dt;flyCard.x+=flyCard.dir*1400*dt;if(flyCard.l<=0)flyCard=null;}if(state==='play'&&BOT)BOT();}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function jokerBtn(){return {x:W/2-70*U,y:H-74*U,w:140*U,h:52*U};}
+function gaugeIcon(k,x,y,s,fill){g.save();g.translate(x,y);g.fillStyle='rgba(255,255,255,.15)';var path=function(){g.beginPath();if(k===0){g.arc(-s*0.3,-s*0.1,s*0.25,0,7);g.arc(s*0.3,-s*0.1,s*0.25,0,7);g.rect(-s*0.6,s*0.15,s*1.2,s*0.45);}else if(k===1){g.moveTo(0,-s*0.7);g.lineTo(s*0.12,s*0.3);g.lineTo(s*0.45,s*0.3);g.lineTo(s*0.45,s*0.45);g.lineTo(s*0.1,s*0.45);g.lineTo(s*0.1,s*0.7);g.lineTo(-s*0.1,s*0.7);g.lineTo(-s*0.1,s*0.45);g.lineTo(-s*0.45,s*0.45);g.lineTo(-s*0.45,s*0.3);g.lineTo(-s*0.12,s*0.3);g.closePath();}else if(k===2){g.arc(0,0,s*0.6,0,7);}else{g.rect(-s*0.1,-s*0.7,s*0.2,s*1.4);g.rect(-s*0.5,-s*0.35,s*1,s*0.2);}};
+  path();g.fill();g.save();path();g.clip();g.fillStyle=fill<0.2||fill>0.8?'#ff5a5a':'#ffe8b0';g.fillRect(-s,s*0.7-s*1.4*fill,s*2,s*1.4*fill+2);g.restore();if(k===2){g.fillStyle='rgba(0,0,0,.25)';g.font="900 "+Math.round(s*0.7)+"px Rubik";g.textAlign='center';g.fillText('$',0,s*0.25);}g.restore();}
+function portrait(who,x,y,s){g.save();g.translate(x,y);var skin='#ffe0c0';
+  if(who==='dragon'){g.fillStyle='#4ab04a';g.beginPath();g.ellipse(0,s*0.1,s*0.6,s*0.5,0,0,7);g.fill();g.beginPath();g.moveTo(-s*0.4,-s*0.25);g.lineTo(-s*0.55,-s*0.75);g.lineTo(-s*0.15,-s*0.35);g.moveTo(s*0.4,-s*0.25);g.lineTo(s*0.55,-s*0.75);g.lineTo(s*0.15,-s*0.35);g.fill();g.fillStyle='#ffd23a';g.beginPath();g.ellipse(-s*0.2,-s*0.05,s*0.12,s*0.08,0,0,7);g.ellipse(s*0.2,-s*0.05,s*0.12,s*0.08,0,0,7);g.fill();g.fillStyle='#1a1a1a';g.fillRect(-s*0.21,-s*0.12,s*0.03,s*0.14);g.fillRect(s*0.19,-s*0.12,s*0.03,s*0.14);g.fillStyle='#ff7a3a';g.beginPath();g.moveTo(-s*0.15,s*0.35);g.lineTo(0,s*0.75+Math.sin(t*8)*s*0.05);g.lineTo(s*0.15,s*0.35);g.fill();g.restore();return;}
+  var body={farmer:'#8a6a3a',general:'#a83a3a',priest:'#f0f0f0',merchant:'#3a8a6a',wizard:'#5a3aa8',queen:'#d83a8a',jester:'#ffb03a',child:'#5ab0e0'}[who];
+  g.fillStyle=body;g.beginPath();g.ellipse(0,s*0.75,s*0.6,s*0.45,0,3.14,0);g.fill();g.fillStyle=skin;g.beginPath();g.arc(0,0,s*0.42,0,7);g.fill();
+  g.fillStyle='#1a1a2a';g.beginPath();g.arc(-s*0.14,0,s*0.05,0,7);g.arc(s*0.14,0,s*0.05,0,7);g.fill();g.strokeStyle='#8a4a3a';g.lineWidth=2;g.beginPath();g.arc(0,s*0.15,s*0.12,0.2,2.9);g.stroke();
+  if(who==='farmer'){g.fillStyle='#e8c870';g.beginPath();g.ellipse(0,-s*0.32,s*0.7,s*0.14,0,0,7);g.fill();g.beginPath();g.arc(0,-s*0.35,s*0.35,3.14,0);g.fill();}
+  if(who==='general'){g.fillStyle='#8a8a9a';g.beginPath();g.arc(0,-s*0.15,s*0.46,3.14,0);g.fill();g.fillStyle='#ff3a3a';g.fillRect(-s*0.05,-s*0.85,s*0.1,s*0.3);g.fillStyle='#5a3a2a';g.fillRect(-s*0.25,s*0.2,s*0.5,s*0.08);}
+  if(who==='priest'){g.fillStyle='#f0f0f0';g.beginPath();g.moveTo(-s*0.3,-s*0.3);g.lineTo(0,-s*0.9);g.lineTo(s*0.3,-s*0.3);g.fill();g.fillStyle='#ffd23a';g.fillRect(-s*0.04,-s*0.75,s*0.08,s*0.3);g.fillRect(-s*0.12,-s*0.65,s*0.24,s*0.07);}
+  if(who==='merchant'){g.fillStyle='#3a8a6a';g.beginPath();g.ellipse(0,-s*0.3,s*0.5,s*0.25,0,3.14,0);g.fill();g.fillStyle='#8a5a2a';g.beginPath();g.moveTo(-s*0.15,s*0.25);g.quadraticCurveTo(0,s*0.45,s*0.15,s*0.25);g.fill();}
+  if(who==='wizard'){g.fillStyle='#5a3aa8';g.beginPath();g.moveTo(-s*0.5,-s*0.25);g.lineTo(s*0.1,-s*1.1);g.lineTo(s*0.5,-s*0.25);g.fill();g.fillStyle='#ffd23a';g.beginPath();g.arc(0,-s*0.55,s*0.07,0,7);g.fill();g.fillStyle='#e8e8f0';g.beginPath();g.moveTo(-s*0.3,s*0.15);g.lineTo(0,s*0.75);g.lineTo(s*0.3,s*0.15);g.fill();}
+  if(who==='queen'){g.fillStyle='#8a4a1a';g.beginPath();g.arc(0,-s*0.1,s*0.48,3.0,6.4);g.fill();g.fillStyle='#ffd23a';g.beginPath();g.moveTo(-s*0.3,-s*0.4);g.lineTo(-s*0.2,-s*0.65);g.lineTo(-s*0.07,-s*0.45);g.lineTo(0,-s*0.7);g.lineTo(s*0.07,-s*0.45);g.lineTo(s*0.2,-s*0.65);g.lineTo(s*0.3,-s*0.4);g.fill();}
+  if(who==='jester'){['#ff5a5a','#5a8aff','#ffd23a'].forEach(function(c,k){g.fillStyle=c;g.beginPath();g.moveTo(-s*0.3+k*s*0.3,-s*0.3);g.lineTo(-s*0.55+k*s*0.55,-s*0.85);g.lineTo(-s*0.1+k*s*0.3,-s*0.3);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(-s*0.55+k*s*0.55,-s*0.85,s*0.06,0,7);g.fill();});}
+  if(who==='child'){g.fillStyle='#5a3a2a';g.beginPath();g.arc(0,-s*0.15,s*0.43,3.3,6.1);g.fill();g.fillStyle='#ff9aa8';g.beginPath();g.arc(-s*0.25,s*0.08,s*0.06,0,7);g.arc(s*0.25,s*0.08,s*0.06,0,7);g.fill();}
+  g.restore();}
+function wrap(text,maxW){var out=[],line='';var words=JA?text.split(''):text.split(' ');words.forEach(function(w){var test=line+(JA||!line?'':' ')+w;if(g.measureText(test).width>maxW&&line){out.push(line);line=w;}else line=test;});if(line)out.push(line);return out;}
+function render(){g.setTransform(DPR,0,0,DPR,0,0);var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#3a1a4a');gr.addColorStop(1,'#1a0a2a');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.fillStyle='rgba(255,210,58,.06)';for(var i=0;i<8;i++){g.beginPath();g.arc(W/2,H*0.55,60+i*60,0,7);g.fill();}if(state==='title')return;var sx=shake>0?(Math.random()-0.5)*16*shake:0;g.save();g.translate(sx,0);
+  // gauges
+  var gw=W/4;var pv=card&&Math.abs(dx)>20?(dx>0?card.c[8]:card.c[5]):null;for(var k=0;k<4;k++){var gx=gw*(k+0.5),gy=50*U;g.save();var sc=1+Math.abs(gAnim[k])*0.4;g.translate(gx,gy);g.scale(sc,sc);gaugeIcon(k,0,0,26*U,gs[k]/100);g.restore();g.fillStyle='rgba(255,255,255,.7)';g.font="800 "+Math.round(11*U)+"px Rubik,'M PLUS Rounded 1c'";g.textAlign='center';g.fillText(TX.G[k],gx,gy+36*U);
+    if(pv&&pv[k]){var r=Math.abs(pv[k])>=15?7:4;g.fillStyle='#fff';g.beginPath();g.arc(gx,gy-30*U,r*U,0,7);g.fill();}
+    if(gAnim[k]){g.fillStyle=gAnim[k]>0?'#7aff8a':'#ff5a5a';g.font="900 "+Math.round(16*U)+"px Rubik";g.fillText(gAnim[k]>0?'▲':'▼',gx+22*U,gy-10*U);}}
+  // card
+  var cw=Math.min(W*0.78,320),ch=cw*1.15,cx=W/2,cy=H*0.56;
+  if(flyCard){g.save();g.translate(cx+flyCard.x,cy+Math.abs(flyCard.x)*0.15);g.rotate(flyCard.x*0.0015);g.globalAlpha=flyCard.l*2;g.fillStyle='#f4e8d0';rr(-cw/2,-ch/2,cw,ch,18);g.fill();g.restore();g.globalAlpha=1;}
+  if(card){var c=card.c,ang=dx*0.0012;
+    // question text
+    g.fillStyle='#fff';g.font="800 "+Math.round(17*U)+"px Rubik,'M PLUS Rounded 1c'";g.textAlign='center';var lines=wrap(JA?c[1]:c[2],W-40);lines.forEach(function(l,i){g.fillText(l,W/2,H*0.2+i*24*U);});
+    g.save();g.translate(cx+dx,cy+Math.abs(dx)*0.1);g.rotate(ang);g.fillStyle='rgba(0,0,0,.3)';rr(-cw/2+6,-ch/2+8,cw,ch,18);g.fill();g.fillStyle='#f4e8d0';rr(-cw/2,-ch/2,cw,ch,18);g.fill();g.strokeStyle='#c8a868';g.lineWidth=6;rr(-cw/2+8,-ch/2+8,cw-16,ch-16,12);g.stroke();
+    g.fillStyle={farmer:'#b8d8a0',general:'#e8b0a0',priest:'#d8d8f0',merchant:'#b0e0d0',wizard:'#c8b8f0',queen:'#f0c0d8',jester:'#f8e0a0',dragon:'#a8d8a8',child:'#b8e0f8'}[c[0]];rr(-cw/2+16,-ch/2+16,cw-32,ch-70,10);g.fill();
+    portrait(c[0],0,-ch*0.05,cw*0.42);g.fillStyle='#3a2a1a';g.font="900 "+Math.round(16*U)+"px Rubik,'M PLUS Rounded 1c'";g.fillText(TX.W[c[0]],0,ch/2-22);
+    if(Math.abs(dx)>10){var lab=dx>0?(JA?c[6]:c[7]):(JA?c[3]:c[4]);g.globalAlpha=Math.min(1,Math.abs(dx)/80);g.fillStyle='rgba(30,10,40,.85)';rr(-cw/2+10,-ch/2+10,cw-20,48,10);g.fill();g.fillStyle='#ffd23a';g.font="900 "+Math.round(19*U)+"px Rubik,'M PLUS Rounded 1c'";g.textAlign='center';g.fillText(lab,0,-ch/2+42);g.globalAlpha=1;}
+    g.restore();
+    if(year<2&&!drag){var a=(t*0.8)%1;g.globalAlpha=1-a;g.fillStyle='#fff';g.font="900 30px Rubik";g.textAlign='center';g.fillText('◀  ▶',W/2,cy+ch/2+30);g.globalAlpha=1;}}
+  POPS.forEach(function(p){g.globalAlpha=Math.min(1,p.l*2);g.font="900 "+Math.round(22*p.s*U)+"px Rubik,'M PLUS Rounded 1c'";g.textAlign='center';g.lineWidth=5;g.strokeStyle='#1a0a2a';g.strokeText(p.txt,p.x,p.y);g.fillStyle=p.c;g.fillText(p.txt,p.x,p.y);g.globalAlpha=1;});
+  g.restore();if(flash>0){g.fillStyle='rgba(255,220,240,'+flash+')';g.fillRect(0,0,W,H);}
+  // footer
+  g.textAlign='left';g.fillStyle='#ffd23a';g.font="900 "+Math.round(18*U)+"px Rubik,'M PLUS Rounded 1c'";g.fillText('👑 '+year+TX.year,14,H-24*U);var jb=jokerBtn();g.fillStyle=jokers>0?'#ff5ac8':'#4a3a5a';rr(jb.x,jb.y,jb.w,jb.h,14);g.fill();g.fillStyle='#fff';g.textAlign='center';g.font="900 "+Math.round(16*U)+"px Rubik,'M PLUS Rounded 1c'";g.fillText('🃏 '+TX.joker+' ×'+jokers,jb.x+jb.w/2,jb.y+jb.h/2+6);
+  if(toastT>0){g.globalAlpha=Math.min(1,toastT*2);g.font="800 13px Rubik,'M PLUS Rounded 1c'";var tw=Math.min(W-16,g.measureText(toast).width+26);g.fillStyle='#ffd23a';rr(W/2-tw/2,H*0.13-20,tw,28,10);g.fill();g.fillStyle='#2a1a00';g.textAlign='center';g.fillText(toast,W/2,H*0.13-1);g.globalAlpha=1;}
+  if(state==='done'&&endI>=0){g.fillStyle='rgba(0,0,0,.4)';g.fillRect(0,0,W,H);g.font="900 "+Math.round(30*U)+"px Rubik,'M PLUS Rounded 1c'";g.textAlign='center';g.fillStyle='#ff5a5a';g.fillText(TX.over,W/2,H*0.5);}}
+var lastT=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-lastT)/1000));lastT=now;requestAnimationFrame(frame);update(dt);render();cgSync();}
+fit();requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>

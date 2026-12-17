@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 107本）
+# itch.io アップロードのしかた（hmsu Games 110本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -124,5 +124,8 @@
 | pack-hero.zip | Pack Hero | Backpack auto-battler: buy items, rotate and pack them into your bag, then watch the fight. Fill a whole row of the bag for the ROW BONUS (faster items). 12 rounds to become champion. | RPG / backpack auto-battler | 480×800 |
 | boomerang-hero.zip | Boomerang Hero | Your boomerang auto-throws at the nearest enemy and always comes back — hit on the way out AND back for a DOUBLE HIT. Archers, shields, bomb goblins, bosses and upgrades each wave. | Action / boomerang | 480×800 |
 | hue-hop.zip | Hue Hop | Tap to jump and pass only through your own color. Grab stars in a row for FEVER: pass any color for double points. Rings, crosses, sliding lines, double rings. | Action / color switch | 480×800 |
+| crown-swipe.zip | Crown Swipe | Rule the kingdom by swiping cards left or right. If People, Army, Gold or Faith hits zero OR full, you lose the crown! Jester cards pull every gauge back to the middle. Collect 8 endings. | RPG / swipe reign | 480×800 |
+| catch-clash.zip | Catch Clash | Dodgeball: grab a ball and tap the other court to throw. Tap as an incoming ball enters your ring to CATCH it — the thrower is out. Three catches charge a fire shot. | Sports / dodgeball | 480×800 |
+| chop-champ.zip | Chop Champ | Tap left or right to chop the tree — don't get hit by falling branches! Chop 3 golden logs for FEVER. Beehives, ice logs, four seasons. | Action / timber chop | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
