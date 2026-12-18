@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 110本）
+# itch.io アップロードのしかた（hmsu Games 113本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -127,5 +127,8 @@
 | crown-swipe.zip | Crown Swipe | Rule the kingdom by swiping cards left or right. If People, Army, Gold or Faith hits zero OR full, you lose the crown! Jester cards pull every gauge back to the middle. Collect 8 endings. | RPG / swipe reign | 480×800 |
 | catch-clash.zip | Catch Clash | Dodgeball: grab a ball and tap the other court to throw. Tap as an incoming ball enters your ring to CATCH it — the thrower is out. Three catches charge a fire shot. | Sports / dodgeball | 480×800 |
 | chop-champ.zip | Chop Champ | Tap left or right to chop the tree — don't get hit by falling branches! Chop 3 golden logs for FEVER. Beehives, ice logs, four seasons. | Action / timber chop | 480×800 |
+| spell-mix.zip | Spell Mix | Combine two elements from your hand to cast one of 10 spells (🔥+🔥 Inferno, 🔥+💧 Steam…). Chain different spells for a combo boost and exploit enemy weaknesses. 3 acts × 4 fights. | RPG / element combo battle | 480×800 |
+| shadow-step.zip | Shadow Step | Sneak past guards' vision cones, grab every gem and reach the exit. Shadows hide you; approach from behind for a takedown. Head-turning guards, patrol pairs, cameras — 15 missions. | Action / stealth | 480×800 |
+| drop-four.zip | Drop Four | Connect four against 10 rivals — and each side gets one bomb disc that blasts the 3×3 around it! | Board game / connect four | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
