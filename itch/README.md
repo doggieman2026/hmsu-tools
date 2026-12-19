@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 113本）
+# itch.io アップロードのしかた（hmsu Games 116本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -130,5 +130,8 @@
 | spell-mix.zip | Spell Mix | Combine two elements from your hand to cast one of 10 spells (🔥+🔥 Inferno, 🔥+💧 Steam…). Chain different spells for a combo boost and exploit enemy weaknesses. 3 acts × 4 fights. | RPG / element combo battle | 480×800 |
 | shadow-step.zip | Shadow Step | Sneak past guards' vision cones, grab every gem and reach the exit. Shadows hide you; approach from behind for a takedown. Head-turning guards, patrol pairs, cameras — 15 missions. | Action / stealth | 480×800 |
 | drop-four.zip | Drop Four | Connect four against 10 rivals — and each side gets one bomb disc that blasts the 3×3 around it! | Board game / connect four | 480×800 |
+| dice-road.zip | Dice Road | Board-game RPG: roll two dice and choose which one to move by — the unused die becomes POWER for your first strike, loot and healing. A boss every 3 laps; beat 3 to win. Knight, Mage and Thief. | RPG / dice board | 480×800 |
+| wall-kick.zip | Wall Kick | Tap to leap between tower walls. Kick bats in mid-air for an extra jump — 3 kicks in a row push the rising lava down. Spikes, saws, shuriken, ice walls, missions and ninja skins. | Action / wall jump | 480×800 |
+| spin-pong.zip | Spin Pong | Table tennis with your finger: swing sideways to curve, flick up to smash. Bounce shots on the ⭐ target to earn stars — 3 stars unlock a FIRE SMASH. Beat 8 rivals. | Sports / table tennis | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
