@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 116本）
+# itch.io アップロードのしかた（hmsu Games 119本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -133,5 +133,8 @@
 | dice-road.zip | Dice Road | Board-game RPG: roll two dice and choose which one to move by — the unused die becomes POWER for your first strike, loot and healing. A boss every 3 laps; beat 3 to win. Knight, Mage and Thief. | RPG / dice board | 480×800 |
 | wall-kick.zip | Wall Kick | Tap to leap between tower walls. Kick bats in mid-air for an extra jump — 3 kicks in a row push the rising lava down. Spikes, saws, shuriken, ice walls, missions and ninja skins. | Action / wall jump | 480×800 |
 | spin-pong.zip | Spin Pong | Table tennis with your finger: swing sideways to curve, flick up to smash. Bounce shots on the ⭐ target to earn stars — 3 stars unlock a FIRE SMASH. Beat 8 rivals. | Sports / table tennis | 480×800 |
+| blackjack-quest.zip | Blackjack Quest | A blackjack RPG: beat the enemy’s total and the difference is your damage. Stop exactly on each enemy’s lucky number for a ×2 crit. Add swords, shields and bombs to your deck and climb 3 floors. | RPG / blackjack battler | 480×800 |
+| rodeo-rush.zip | Rodeo Rush | Ride wild animals: swipe to steer, tap to leap onto another animal before you get bucked. Animals of the same kind join your herd and take hits for you. | Action / animal rodeo | 480×800 |
+| slalom-rush.zip | Slalom Rush | Carve between slalom gates to build speed. Shave past trees to fill the rocket gauge for an invincible ROCKET run. Ski jumps, ice and a chasing yeti. | Action / skiing | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
