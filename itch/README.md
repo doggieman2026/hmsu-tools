@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 119本）
+# itch.io アップロードのしかた（hmsu Games 122本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -136,5 +136,8 @@
 | blackjack-quest.zip | Blackjack Quest | A blackjack RPG: beat the enemy’s total and the difference is your damage. Stop exactly on each enemy’s lucky number for a ×2 crit. Add swords, shields and bombs to your deck and climb 3 floors. | RPG / blackjack battler | 480×800 |
 | rodeo-rush.zip | Rodeo Rush | Ride wild animals: swipe to steer, tap to leap onto another animal before you get bucked. Animals of the same kind join your herd and take hits for you. | Action / animal rodeo | 480×800 |
 | slalom-rush.zip | Slalom Rush | Carve between slalom gates to build speed. Shave past trees to fill the rocket gauge for an invincible ROCKET run. Ski jumps, ice and a chasing yeti. | Action / skiing | 480×800 |
+| king-rogue.zip | King Rogue | A chess roguelike: move your King one square at a time and capture enemy pieces. Red squares are under attack. Every piece you capture gives you one use of its move. 10 floors, Black King boss. | RPG / chess roguelike | 480×800 |
+| deep-diver.zip | Deep Diver | Swim toward your touch, grab treasure and surface to cash in. The more you carry, the heavier you get. Watch your air; sharks, eels and the dark deep. Upgrade your tank and fins. | Action / diving | 480×800 |
+| balloon-guard.zip | Balloon Guard | Protect a rising balloon with a shield you drag around. Knock objects off-screen to charge a double-tap shockwave. Ball walls, rain, boulders and spike balls. | Action / balloon defense | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
