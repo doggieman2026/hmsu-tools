@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 125本）
+# itch.io アップロードのしかた（hmsu Games 128本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -142,5 +142,8 @@
 | block-quest.zip | Block Quest | Block-puzzle RPG: place blocks and clear lines — the marks on cleared squares fire (⚔ attack, 🛡 block, ❤ heal). Multi-line clears multiply. Golems, wizards, an Ice Queen and a Dragon boss. | RPG / block battler | 480×800 |
 | flip-jump.zip | Flip Jump | Trampoline flips: hold right for front flips, left for back flips, and land upright to bounce higher. Mix both directions in one jump for a MIX multiplier. Birds, thunder clouds and wind. | Action / trampoline | 480×800 |
 | neon-slope.zip | Neon Slope | Roll down a neon slope dodging gaps and red blocks. Green gates raise your multiplier and your speed; purple gates reset both. Moving blocks, ramps and narrow roads. | Action / slope runner | 480×800 |
+| poker-knight.zip | Poker Knight | A poker-hand RPG: play up to 5 cards to attack, discard to redraw. Each hand type is a move (Straight stuns, Flush heals, Three of a Kind shields). Enemies have weak and resisted hands. 8 stages. | RPG / poker battler | 480×800 |
+| santa-drop.zip | Santa Drop | Tap to drop presents from Santa’s sleigh into chimneys — but only at houses with dark windows where the kids are asleep. Lit houses catch you. Rudolph power, snowstorms and gift-stealing crows. | Action / gift delivery | 480×800 |
+| touchdown-toss.zip | Touchdown Toss | Play quarterback: hold where you want to throw and release. Release in the green for a bullet pass that can’t be intercepted. After the catch, slide to dodge tacklers and score. | Sports / American football | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
