@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 128本）
+# itch.io アップロードのしかた（hmsu Games 131本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -145,5 +145,8 @@
 | poker-knight.zip | Poker Knight | A poker-hand RPG: play up to 5 cards to attack, discard to redraw. Each hand type is a move (Straight stuns, Flush heals, Three of a Kind shields). Enemies have weak and resisted hands. 8 stages. | RPG / poker battler | 480×800 |
 | santa-drop.zip | Santa Drop | Tap to drop presents from Santa’s sleigh into chimneys — but only at houses with dark windows where the kids are asleep. Lit houses catch you. Rudolph power, snowstorms and gift-stealing crows. | Action / gift delivery | 480×800 |
 | touchdown-toss.zip | Touchdown Toss | Play quarterback: hold where you want to throw and release. Release in the green for a bullet pass that can’t be intercepted. After the catch, slide to dodge tacklers and score. | Sports / American football | 480×800 |
+| charge-archer.zip | Charge Archer | Drag to move, stop to auto-shoot. Moving charges power — the moment you stop, you fire a charged volley. Level-up skills (multishot, ricochet, pierce). 10 rooms, 2 bosses. | RPG / archer roguelite | 480×800 |
+| rock-blaster.zip | Rock Blaster | Fly toward your drag with automatic fire. Big asteroids split; the tiniest fragments become a shield orbiting your ship. UFOs, chasing red rocks and gold rocks. | Action / asteroids | 480×800 |
+| tower-clash.zip | Tower Clash | Real-time card battler: spend elixir to deploy units and destroy enemy towers. Deploy a card on the same unit to MERGE it into a ★ upgrade. 8 rivals, 3-minute matches. | Strategy / mini clash | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
