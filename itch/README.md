@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 131本）
+# itch.io アップロードのしかた（hmsu Games 134本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -148,5 +148,8 @@
 | charge-archer.zip | Charge Archer | Drag to move, stop to auto-shoot. Moving charges power — the moment you stop, you fire a charged volley. Level-up skills (multishot, ricochet, pierce). 10 rooms, 2 bosses. | RPG / archer roguelite | 480×800 |
 | rock-blaster.zip | Rock Blaster | Fly toward your drag with automatic fire. Big asteroids split; the tiniest fragments become a shield orbiting your ship. UFOs, chasing red rocks and gold rocks. | Action / asteroids | 480×800 |
 | tower-clash.zip | Tower Clash | Real-time card battler: spend elixir to deploy units and destroy enemy towers. Deploy a card on the same unit to MERGE it into a ★ upgrade. 8 rivals, 3-minute matches. | Strategy / mini clash | 480×800 |
+| janken-quest.zip | Janken Quest | A rock-paper-scissors RPG: win and your card’s number is the damage; ties go to the bigger number. Every enemy has a habit (loves Rock, beats your last hand, plays in order) — read it for win streaks. 8 stages. | RPG / RPS battler | 480×800 |
+| hanetsuki.zip | Hanetsuki | New Year battledore: move under your finger, release to swing, hit high for a smash. Lose a point and ink goes on your face — your ink covers the screen, the rival’s ink slows them. Smash winners wipe ink off. 8 rivals. | Sports / battledore | 480×800 |
+| kite-fight.zip | Kite Fight | New Year kite flying: hold to rise, release to sink. Touch rival kites’ strings to cut them — but don’t let them cross yours. Hold too long and your string snaps. | Action / kite fighting | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
