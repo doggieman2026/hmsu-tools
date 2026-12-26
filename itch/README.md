@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 134本）
+# itch.io アップロードのしかた（hmsu Games 137本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -151,5 +151,8 @@
 | janken-quest.zip | Janken Quest | A rock-paper-scissors RPG: win and your card’s number is the damage; ties go to the bigger number. Every enemy has a habit (loves Rock, beats your last hand, plays in order) — read it for win streaks. 8 stages. | RPG / RPS battler | 480×800 |
 | hanetsuki.zip | Hanetsuki | New Year battledore: move under your finger, release to swing, hit high for a smash. Lose a point and ink goes on your face — your ink covers the screen, the rival’s ink slows them. Smash winners wipe ink off. 8 rivals. | Sports / battledore | 480×800 |
 | kite-fight.zip | Kite Fight | New Year kite flying: hold to rise, release to sink. Touch rival kites’ strings to cut them — but don’t let them cross yours. Hold too long and your string snaps. | Action / kite fighting | 480×800 |
+| domino-quest.zip | Domino Quest | A domino RPG: play a tile that matches an open end and its pips are your damage. If both ends match after your play, you go again! Doubles hit ×2. 8 stages. | RPG / Domino battler | 480×800 |
+| mochi-pon.zip | Mochi Pon! | Hold to lift the mallet, release to pound the mochi while the rabbit’s hand is out. Lift higher for more points — but it falls slower, so predict the timing. Fake-outs and golden mochi. | Action / Rhythm | 480×800 |
+| sumo-clash.zip | Sumo Clash | Hold to move, tap to shove. Push rivals out of the ring — and when you’re on the edge, tap for an UTCHARI pivot throw. 9 bouts from Jonokuchi to Yokozuna. | Sports / Sumo | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。

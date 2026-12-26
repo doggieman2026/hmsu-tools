@@ -1,11 +1,20 @@
 // 自動生成（tools/build-offline.py）。手で書きかえない。
-const CACHE = 'hmsu-4ceda61838';
+const CACHE = 'hmsu-80a6d1d6b7';
 const FILES = [
 "./games/",
 "./games/index.html",
 "./games/manifest.webmanifest",
 "./games/icon-192.png",
 "./games/icon-512.png",
+"./games/img/domino-quest.jpg",
+"./domino-quest/",
+"./domino-quest/index.html",
+"./games/img/mochi-pon.jpg",
+"./mochi-pon/",
+"./mochi-pon/index.html",
+"./games/img/sumo-clash.jpg",
+"./sumo-clash/",
+"./sumo-clash/index.html",
 "./games/img/janken-quest.jpg",
 "./janken-quest/",
 "./janken-quest/index.html",
