@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 137本）
+# itch.io アップロードのしかた（hmsu Games 140本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -154,5 +154,8 @@
 | domino-quest.zip | Domino Quest | A domino RPG: play a tile that matches an open end and its pips are your damage. If both ends match after your play, you go again! Doubles hit ×2. 8 stages. | RPG / Domino battler | 480×800 |
 | mochi-pon.zip | Mochi Pon! | Hold to lift the mallet, release to pound the mochi while the rabbit’s hand is out. Lift higher for more points — but it falls slower, so predict the timing. Fake-outs and golden mochi. | Action / Rhythm | 480×800 |
 | sumo-clash.zip | Sumo Clash | Hold to move, tap to shove. Push rivals out of the ring — and when you’re on the edge, tap for an UTCHARI pivot throw. 9 bouts from Jonokuchi to Yokozuna. | Sports / Sumo | 480×800 |
+| memory-quest.zip | Memory Quest | A memory-match RPG: flip a matching pair to fire its move (sword, fire, shield, heal) and flip again. Miss and the enemy attacks — then swaps face-down cards, so follow them with your eyes. 8 stages. | RPG / Memory battler | 480×800 |
+| daruma-drop.zip | Daruma Drop | Tap when the needle hits the zone matching the bottom block’s color to knock out just that block. The purple zone next to it knocks out two (×3 points) but shakes the tower hard. Gold PERFECTs paint the daruma’s eyes. | Action / Timing | 480×800 |
+| maze-muncher.zip | Maze Muncher | Swipe to guide a hamster through the maze and eat every seed while cats give chase. Tap to drop a block right behind you — cats that bump into it get dizzy. | Arcade / Maze chase | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
