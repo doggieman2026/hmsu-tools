@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 140本）
+# itch.io アップロードのしかた（hmsu Games 143本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -157,5 +157,8 @@
 | memory-quest.zip | Memory Quest | A memory-match RPG: flip a matching pair to fire its move (sword, fire, shield, heal) and flip again. Miss and the enemy attacks — then swaps face-down cards, so follow them with your eyes. 8 stages. | RPG / Memory battler | 480×800 |
 | daruma-drop.zip | Daruma Drop | Tap when the needle hits the zone matching the bottom block’s color to knock out just that block. The purple zone next to it knocks out two (×3 points) but shakes the tower hard. Gold PERFECTs paint the daruma’s eyes. | Action / Timing | 480×800 |
 | maze-muncher.zip | Maze Muncher | Swipe to guide a hamster through the maze and eat every seed while cats give chase. Tap to drop a block right behind you — cats that bump into it get dizzy. | Arcade / Maze chase | 480×800 |
+| dart-quest.zip | Dart Quest | A darts RPG: watch the swaying aim and tap to throw — the points you hit are your damage. The glowing weak number deals ×2, and its double/triple or the bull stuns the enemy. 8 stages. | RPG / Darts battler | 480×800 |
+| kendama-pro.zip | Kendama Pro | Tap to toss the ball and drag the kendama to catch it on the glowing cup. The ball always swings like a pendulum, so your tap timing decides where it flies. Small cup, spike and wind later. | Action / Skill toy | 480×800 |
+| homerun-derby.zip | Homerun Derby | Tap to swing as the ball reaches the plate — early pulls left, late goes right. Hit the gold billboard for ×3! Beat change-ups, curves and ghost balls across 5 rounds. | Sports / Baseball | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
