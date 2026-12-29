@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 143本）
+# itch.io アップロードのしかた（hmsu Games 146本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -160,5 +160,8 @@
 | dart-quest.zip | Dart Quest | A darts RPG: watch the swaying aim and tap to throw — the points you hit are your damage. The glowing weak number deals ×2, and its double/triple or the bull stuns the enemy. 8 stages. | RPG / Darts battler | 480×800 |
 | kendama-pro.zip | Kendama Pro | Tap to toss the ball and drag the kendama to catch it on the glowing cup. The ball always swings like a pendulum, so your tap timing decides where it flies. Small cup, spike and wind later. | Action / Skill toy | 480×800 |
 | homerun-derby.zip | Homerun Derby | Tap to swing as the ball reaches the plate — early pulls left, late goes right. Hit the gold billboard for ×3! Beat change-ups, curves and ghost balls across 5 rounds. | Sports / Baseball | 480×800 |
+| roulette-quest.zip | Roulette Quest | A roulette RPG: tap to stop the needle and fire that slot's move. The enemy writes its attack on a red slot — stop there to PARRY and hit back ×2. Upgrade your wheel after each win. | RPG / Roulette battler | 480×800 |
+| cork-shooter.zip | Cork Shooter | A festival shooting gallery: tap to fire corks and knock prizes off the shelf — aim high to tip them. Hit the gong to shake the whole shelf and drop wobbling prizes in a chain! | Action / Shooting gallery | 480×800 |
+| curling-cup.zip | Curling Cup | Pull back to throw, rub to sweep, and score stones closest to the button. Swept ice stays slick for the whole end — build your own fast lane. Beat 5 rivals. | Sports / Curling | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
