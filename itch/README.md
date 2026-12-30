@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 146本）
+# itch.io アップロードのしかた（hmsu Games 149本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -163,5 +163,8 @@
 | roulette-quest.zip | Roulette Quest | A roulette RPG: tap to stop the needle and fire that slot's move. The enemy writes its attack on a red slot — stop there to PARRY and hit back ×2. Upgrade your wheel after each win. | RPG / Roulette battler | 480×800 |
 | cork-shooter.zip | Cork Shooter | A festival shooting gallery: tap to fire corks and knock prizes off the shelf — aim high to tip them. Hit the gong to shake the whole shelf and drop wobbling prizes in a chain! | Action / Shooting gallery | 480×800 |
 | curling-cup.zip | Curling Cup | Pull back to throw, rub to sweep, and score stones closest to the button. Swept ice stays slick for the whole end — build your own fast lane. Beat 5 rivals. | Sports / Curling | 480×800 |
+| amida-quest.zip | Amida Quest | A ladder-lottery RPG: add a gold rung, pick a start, and your hero slides down to the move it lands on. The enemy adds red rungs each turn — bend the path to reach the slot you want! 8 stages. | RPG / Ladder lottery | 480×800 |
+| joya-bell.zip | Joya Bell | Hold to pull the log and release to ring the temple bell. Release in gold for a deep GONG, and strike as the sound wave touches the gold ring for RESONANCE. Ring all 108 times! | Action / Timing | 480×800 |
+| arrow-hit.zip | Arrow Hit | Tap to throw arrows into the spinning target without hitting stuck ones. Land right next to another arrow for a NEAR-MISS bonus that multiplies. Boss every 5 stages. | Action / Arcade | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
