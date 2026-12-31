@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 149本）
+# itch.io アップロードのしかた（hmsu Games 152本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -166,5 +166,8 @@
 | amida-quest.zip | Amida Quest | A ladder-lottery RPG: add a gold rung, pick a start, and your hero slides down to the move it lands on. The enemy adds red rungs each turn — bend the path to reach the slot you want! 8 stages. | RPG / Ladder lottery | 480×800 |
 | joya-bell.zip | Joya Bell | Hold to pull the log and release to ring the temple bell. Release in gold for a deep GONG, and strike as the sound wave touches the gold ring for RESONANCE. Ring all 108 times! | Action / Timing | 480×800 |
 | arrow-hit.zip | Arrow Hit | Tap to throw arrows into the spinning target without hitting stuck ones. Land right next to another arrow for a NEAR-MISS bonus that multiplies. Boss every 5 stages. | Action / Arcade | 480×800 |
+| karuta-quest.zip | Karuta Quest | A karuta RPG: the reader reveals the clue bit by bit — grab the matching card before the enemy. Take it the moment only one card can match for double damage! 8 stages. | RPG / Card snatch | 480×800 |
+| fuku-warai.zip | Fuku Warai | Drop sliding face parts and stop them where the guide shows — but from the 2nd part on you're blindfolded! Place by memory, then reveal the (funny) face. 8 faces. | Action / Party | 480×800 |
+| spin-tops.zip | Spin Tops | Pull back to launch your top and drag to steer. Knock the rival out or outlast its spin. Ride the gold rail to regain spin and charge a RUSH. Beat 7 rivals. | Action / Battle | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
