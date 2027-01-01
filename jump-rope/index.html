@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Jump Rope</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;900&family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#8ad0ff;color:#fff;font-family:"Rubik","M PLUS Rounded 1c",system-ui,sans-serif;overflow:hidden;touch-action:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.over{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(26,58,90,.94);text-align:center;padding:22px;overflow-y:auto}
+.over[hidden]{display:none}
+.over h1{margin:0;font-size:clamp(54px,15vw,86px);line-height:.88;font-weight:900;color:#ffd23a;text-shadow:0 5px 0 #a8501a,0 10px 18px rgba(0,0,0,.2)}
+.over h1 small{display:block;font-size:.85em;color:#ff7a5a;text-shadow:0 5px 0 #a83a1a,0 10px 18px rgba(0,0,0,.2)}
+.over p{margin:0;max-width:350px;line-height:1.6;font-size:15px}
+.btn{font:inherit;font-weight:900;font-size:22px;letter-spacing:1px;border:3px solid #fff;border-radius:18px;padding:12px 30px;background:linear-gradient(#ffd23a,#ff9a2a);color:#fff;text-shadow:0 2px 0 #a8501a;box-shadow:0 6px 0 #a8501a;cursor:pointer;min-width:230px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a8501a}
+.btn.sub{font-size:17px;background:linear-gradient(#7ab8ff,#4a8aff);text-shadow:0 2px 0 #1a4aa8;box-shadow:0 5px 0 #1a4aa8}
+.lv button{font:inherit;font-weight:900;font-size:15px;border:2px solid #ff9a2a;border-radius:11px;padding:6px 0 3px;background:#fff;color:#4a2a1a;cursor:pointer;line-height:1.1}
+.lv button:disabled{opacity:.3}
+.lv small{display:block;font-size:9px;color:#ff9a2a;min-height:11px;letter-spacing:-1px}
+.mixc{display:flex;gap:10px;font-size:13px;font-weight:900;justify-content:center;flex-wrap:wrap}
+.mixc span{white-space:nowrap}
+.ups{display:flex;flex-direction:column;gap:10px;width:min(340px,92vw)}
+.ups button{font:inherit;font-weight:900;font-size:16px;border:3px solid #5ae0ff;border-radius:16px;padding:10px 12px;background:rgba(90,224,255,.12);color:#fff;cursor:pointer;text-align:left;display:flex;gap:12px;align-items:center}
+.ups button b{font-size:30px}
+.ups button small{display:block;font-size:12px;opacity:.8;font-weight:800}
+.mis{font-size:13px;line-height:1.7;text-align:left;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 14px}
+</style>
+</head>
+<body>
+<style>.ups{display:flex;flex-direction:column;gap:10px;width:min(340px,92vw)}.ups button{font:inherit;font-weight:900;font-size:17px;border:3px solid #ffd23a;border-radius:16px;padding:10px 14px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;text-align:left;display:flex;gap:12px;align-items:center}.ups b{font-size:28px;min-width:34px;text-align:center}.ups small{display:block;font-size:12px;opacity:.85;font-weight:800}</style><canvas id="cv"></canvas>
+<div class="over" id="title"><h1>JUMP<small>ROPE</small></h1><p id="howto"></p><p id="tot" style="font-size:13px;opacity:.8"></p><button class="btn" id="play" type="button"></button></div>
+<div class="over" id="pick" hidden><h1 id="pickT" style="font-size:clamp(26px,7vw,40px)"></h1><div class="ups" id="pickL"></div></div>
+<div class="over" id="end" hidden><h1 id="endT" style="font-size:clamp(32px,9vw,52px)"></h1><p id="endP"></p><button class="btn sub" id="cont" type="button" hidden></button><button class="btn" id="again" type="button"></button><button class="btn sub" id="menu" type="button"></button></div>
+<script>
+"use strict";
+var JA=(navigator.language||'').slice(0,2)==='ja';
+var TX=JA?{how:'なわが足もとに来る瞬間に<b>タップ</b>でジャンプ！ ひっかかると1ミス（3回まで）。<br>ひとひねり：<b>長押しして離す</b>と高く跳んで<b>二重跳び</b>！ 空中でなわが2回まわって<b>得点3倍</b>。ただし着地がずれやすい！',play:'スタート',again:'もういちど',cont:'▶ 広告を見て続ける',na:'広告を用意できませんでした',menu:'メニュー',best:'ベスト',score:'スコア',count:'回',miss:'ひっかかった！',dbl:'二重跳び！',nice:'ナイス！',over:'おしまい',tip:'なわが足もとに来たらタップ',
+ newL:{15:'NEW! テンポアップ',35:'NEW! 大なわ：テンポが変わる',60:'NEW! フェイント（急にゆっくり）',90:'NEW! 二人とび：相方も跳ぶ'}}
+ :{how:'<b>Tap</b> to jump just as the rope reaches your feet! Trip and it’s a miss (3 allowed).<br>Twist: <b>hold and release</b> for a high jump — a <b>DOUBLE UNDER</b>! The rope spins twice while you’re airborne for <b>×3 points</b>. But the landing is trickier!',play:'START',again:'RETRY',cont:'▶ Watch ad: continue',na:'Ad not available',menu:'MENU',best:'Best',score:'Score',count:'jumps',miss:'TRIPPED!',dbl:'DOUBLE UNDER!',nice:'Nice!',over:'Finished',tip:'Tap when the rope reaches your feet',
+ newL:{15:'NEW! Faster tempo',35:'NEW! Long rope: tempo changes',60:'NEW! Fake-outs (sudden slow-down)',90:'NEW! Buddy jump: your partner jumps too'}};
+var $=function(i){return document.getElementById(i);};
+var store={get:function(k,f){try{var v=localStorage.getItem('jr-'+k);return v==null?f:JSON.parse(v);}catch(e){return f;}},set:function(k,v){try{localStorage.setItem('jr-'+k,JSON.stringify(v));}catch(e){}}};
+var best=store.get('best',0),bestC=store.get('bc',0);
+$('howto').innerHTML=TX.how;$('play').textContent=TX.play;$('again').textContent=TX.again;$('menu').textContent=TX.menu;
+function tot(){$('tot').textContent=TX.best+': '+best+(bestC?' · '+bestC+TX.count:'');}tot();
+var cv=$('cv'),g=cv.getContext('2d'),W,H,DPR,GX,GYg,RW;
+function fit(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;GX=W/2;GYg=H*0.72;RW=Math.min(W*0.42,170);}
+addEventListener('resize',fit);
+var state='title',t=0,score,count,lives,combo,phi,spd,baseSpd,jump,holdT,holding,lastPass,FX=[],POPS=[],shake=0,flash=0,banner='',bannerT=0,toast='',toastT=0,plays=0,used=false,BOT=null,mode,fakeT=0,boost=1,buddy,tripT=0;
+function rnd(a,b){return a+Math.random()*(b-a);}
+function newRun(){fit();score=0;count=0;lives=3;combo=0;phi=0.5;baseSpd=0.85;spd=baseSpd;jump=null;holding=false;holdT=0;used=false;FX=[];POPS=[];mode=0;buddy=null;tripT=0;$('title').hidden=true;$('end').hidden=true;state='play';toast=TX.tip;toastT=3;}
+function press(){if(state!=='play'||jump||tripT>0)return;holding=true;holdT=0;}
+function release(){if(!holding)return;holding=false;if(state!=='play'||jump)return;var dbl=holdT>0.22;jump={t:0,T:dbl?0.82:0.42,dbl:dbl,passes:0};tone(dbl?400:520,0.08,'triangle',0.04,1.5);}
+function rope(){return Math.sin(phi*Math.PI*2-Math.PI/2);}// -1 top? we use cos
+function pass(){// rope at feet
+  var h=jump?heightAt():0;var safe=h>10;if(buddy&&!(buddy.j>0.06&&buddy.j<buddy.T-0.06))safe=safe;if(safe){jump.passes++;count++;combo++;var pts=jump.dbl?3:1;var m=Math.min(5,1+Math.floor(combo/10));score+=pts*m*10;if(jump.dbl&&jump.passes===2){POPS.push({x:GX,y:GYg-150,txt:TX.dbl+' +'+pts*m*10,c:'#ff9aff',l:1,s:1.3});flash=0.1;[784,988,1175].forEach(function(f,i){setTimeout(function(){tone(f,0.07,'triangle',0.05,1.2);},i*50);});burst(GX,GYg,'#ff9aff',16);}else if(!jump.dbl){POPS.push({x:GX+rnd(-30,30),y:GYg-120,txt:'+'+pts*m*10,c:'#fff',l:0.6,s:0.9});tone(880+Math.min(400,combo*8),0.04,'square',0.03,1.1);}burst(GX,GYg+4,'#fff',4);shake=0.04;if(combo%25===0){banner=combo+'!';bannerT=0.8;}
+    bestC=Math.max(bestC,count);var nl=TX.newL[count];if(nl){toast=nl;toastT=3;}}
+  else{lives--;combo=0;tripT=0.8;shake=0.4;flash=0.25;POPS.push({x:GX,y:GYg-130,txt:TX.miss,c:'#ff6a6a',l:1,s:1.2});tone(150,0.3,'sawtooth',0.05,0.6);burst(GX,GYg,'#ffd23a',14);spd=Math.max(0.6,spd*0.85);if(lives<=0)end();}}
+function heightAt(){var k=jump.t/jump.T;return Math.sin(Math.min(1,Math.max(0,k))*Math.PI)*(jump.dbl?95:55);}
+function end(){if(state!=='play')return;state='dead';setTimeout(function(){state='over';plays++;best=Math.max(best,score);store.set('best',best);store.set('bc',bestC);var st=count>=100?3:count>=50?2:count>=20?1:0;var sh=function(){$('endT').textContent=TX.over;$('endP').innerHTML='<span style="font-size:40px;color:#ffd23a">'+'★'.repeat(st)+'<span style="opacity:.3">'+'★'.repeat(3-st)+'</span></span><br>'+TX.score+' '+score+' · '+count+TX.count+'<br>'+TX.best+' '+best;$('cont').hidden=!(CG&&!used);$('cont').disabled=false;$('cont').textContent=TX.cont;$('end').hidden=false;};if(plays%2===0)cgAd('midgame',sh,sh);else sh();},800);}
+function revive(){used=true;lives=3;state='play';$('end').hidden=true;tripT=0.8;spd=Math.max(0.7,spd*0.8);}
+$('play').onclick=newRun;$('again').onclick=newRun;$('menu').onclick=function(){$('end').hidden=true;$('title').hidden=false;state='title';tot();};
+$('cont').onclick=function(){var b=this;b.disabled=true;cgAd('rewarded',revive,function(){b.textContent=TX.na;});};
+cv.addEventListener('pointerdown',function(e){e.preventDefault();press();});addEventListener('pointerup',release);addEventListener('pointercancel',release);
+addEventListener('keydown',function(e){if(e.code==='Space'&&!e.repeat){e.preventDefault();press();}});addEventListener('keyup',function(e){if(e.code==='Space')release();});
+// ---- audio ----
+var AC=null,MUTED=false;function tone(f,d,type,vol,slide){if(MUTED)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),v=AC.createGain(),s=AC.currentTime;o.type=type||'square';o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(Math.max(20,f*(slide||1.4)),s+d);v.gain.setValueAtTime(vol||0.04,s);v.gain.exponentialRampToValueAtTime(0.0001,s+d);o.connect(v);v.connect(AC.destination);o.start(s);o.stop(s+d);}catch(e){}}
+// ---- CrazyGames SDK ----
+var CG=null,cgOn=null;
+(function(){var h=location.hostname,q=location.search;if(!/crazygames/.test(h)&&q.indexOf('cg=1')<0&&q.indexOf('crazygames_sandbox')<0)return;var sc=document.createElement('script');sc.src='https://sdk.crazygames.com/crazygames-sdk-v3.js';
+  sc.onload=function(){var S0=window.CrazyGames&&window.CrazyGames.SDK;if(!S0)return;Promise.resolve(S0.init()).then(function(){CG=S0;cgOn=null;}).catch(function(){});};document.head.appendChild(sc);})();
+function cgSync(){var on=state==='play'||state==='done';if(!CG||on===cgOn)return;cgOn=on;try{on?CG.game.gameplayStart():CG.game.gameplayStop();}catch(e){}}
+function cgAd(kind,done,fail){if(!CG){if(fail)fail();return;}var st0=state,end=function(ok){MUTED=false;try{if(AC)AC.resume();}catch(e){}if(state==='ad')state=st0;if(ok){if(done)done();}else if(fail)fail();};
+  try{CG.ad.requestAd(kind,{adStarted:function(){MUTED=true;try{if(AC)AC.suspend();}catch(e){}state='ad';},adFinished:function(){end(true);},adError:function(){end(false);}});}catch(e){end(false);}}
+
+function burst(x,y,c,n){for(var i=0;i<n;i++)FX.push({x:x,y:y,vx:rnd(-200,200),vy:rnd(-240,-40),l:rnd(0.3,0.6),c:c,s:rnd(3,6)});}
+function update(dt){t+=dt;shake=Math.max(0,shake-dt);flash=Math.max(0,flash-dt);bannerT=Math.max(0,bannerT-dt);toastT=Math.max(0,toastT-dt);FX.forEach(function(f){f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=600*dt;});FX=FX.filter(function(f){return f.l>0;});POPS.forEach(function(p){p.l-=dt;p.y-=30*dt;});POPS=POPS.filter(function(p){return p.l>0;});
+  if(state!=='play'||phi==null)return;if(BOT)BOT(dt);if(holding)holdT+=dt;if(tripT>0){tripT-=dt;return;}
+  // tempo
+  var target=0.85+Math.min(0.9,count*0.012);if(count>=35){target*=1+0.22*Math.sin(t*0.9);}if(count>=60){fakeT-=dt;if(fakeT<=0){fakeT=rnd(3,6);boost=0.55;}boost=Math.min(1,boost+dt*0.6);}else boost=1;spd+=(target*boost-spd)*Math.min(1,dt*2);
+  var mult=jump&&jump.dbl?2.3:1;var prev=phi;phi+=spd*mult*dt;if(Math.floor(prev)!==Math.floor(phi)){pass();}
+  if(jump){jump.t+=dt;if(jump.t>=jump.T)jump=null;}
+  if(count>=90){if(!buddy)buddy={j:0,T:0.42};var nextPass=1-(phi%1);if(buddy.j<=0&&nextPass/Math.max(0.3,spd)<0.2)buddy.j=0.0001;if(buddy.j>0){buddy.j+=dt;if(buddy.j>buddy.T)buddy.j=0;}}}
+function drawKid(x,y,h,col,hair,arm){var yy=y-h;g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(x,y+4,22*(1-h/200),6,0,0,7);g.fill();g.save();g.translate(x,yy);var tuck=h>20?Math.min(1,h/60):0;g.strokeStyle='#2a3a6a';g.lineWidth=8;g.lineCap='round';g.beginPath();g.moveTo(-6,-30);g.lineTo(-8-tuck*4,-4+tuck*-8);g.moveTo(6,-30);g.lineTo(8+tuck*4,-4+tuck*-8);g.stroke();g.fillStyle=col;g.fillRect(-14,-66,28,38);g.fillStyle='#ffd8b0';g.beginPath();g.arc(0,-80,15,0,7);g.fill();g.fillStyle=hair;g.beginPath();g.arc(0,-84,15,Math.PI*1.05,Math.PI*1.95);g.fill();g.fillStyle='#1a1a1a';g.beginPath();g.arc(-5,-80,2,0,7);g.arc(5,-80,2,0,7);g.fill();g.strokeStyle='#ffd8b0';g.lineWidth=6;g.beginPath();g.moveTo(-14,-60);g.lineTo(arm[0],arm[1]);g.moveTo(14,-60);g.lineTo(arm[2],arm[3]);g.stroke();g.restore();return yy;}
+function render(){g.setTransform(DPR,0,0,DPR,0,0);var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#8ad0ff');gr.addColorStop(1,'#d8f0ff');g.fillStyle=gr;g.fillRect(0,0,W,H);g.fillStyle='#fff';[[0.2,0.15],[0.7,0.1],[0.9,0.25]].forEach(function(c){g.beginPath();g.arc(W*c[0]+Math.sin(t*0.2)*10,H*c[1],26,0,7);g.arc(W*c[0]+24,H*c[1]+6,20,0,7);g.fill();});g.fillStyle='#c8a070';g.fillRect(0,GYg+6,W,H);g.fillStyle='#8ac85a';g.fillRect(0,GYg+6,W,10);
+  if(state==='title'||phi==null)return;var sx=shake>0?(Math.random()-0.5)*12*shake:0,sy=shake>0?(Math.random()-0.5)*12*shake:0;g.save();g.translate(sx,sy);
+  var h=jump?heightAt():0;var ang=phi*Math.PI*2;var ry=Math.cos(ang);// 1 at feet (phi integer)
+  var back=Math.sin(ang)<0;var handY=GYg-h-60,cy=handY+((GYg+4)-handY)/2,amp=((GYg+4)-handY)/2+30;
+  function ropePath(){var hx1=GX-RW*0.28,hx2=GX+RW*0.28;var yy=cy+ry*amp;g.strokeStyle='#e8303a';g.lineWidth=4;g.beginPath();g.moveTo(hx1,handY);g.quadraticCurveTo(GX,yy+ry*amp*0.35,hx2,handY);g.stroke();}
+  if(count<35){if(back)ropePath();}else{ // long rope turned by others
+    var ex1=GX-RW*0.92,ex2=GX+RW*0.92,ty=GYg-70,yy2=ty+Math.cos(ang)*100;if(Math.sin(ang)<0){g.strokeStyle='#e8303a';g.lineWidth=5;g.beginPath();g.moveTo(ex1,ty);g.quadraticCurveTo(GX,yy2+Math.cos(ang)*60,ex2,ty);g.stroke();}drawKid(ex1-12,GYg,0,'#5a8a3a','#3a2a1a',[10,-66+Math.cos(ang)*-10,14,-56]);drawKid(ex2+12,GYg,0,'#8a5aa8','#1a1a1a',[-14,-56,-10,-66+Math.cos(ang)*-10]);}
+  if(buddy){drawKid(GX+34,GYg,buddy.j>0?Math.sin(buddy.j/buddy.T*Math.PI)*55:0,'#ffb83a','#5a3a1a',[-6,-40,20,-40]);}
+  var hx=count<35?RW*0.28:20;drawKid(GX-(buddy?14:0),GYg,h,tripT>0?'#aaa':'#3a7ad8','#2a1a0a',[-hx,-60+ (count<35?0:16),hx,-60+(count<35?0:16)]);
+  if(count<35){if(!back)ropePath();}else if(Math.sin(ang)>=0){var ty2=GYg-70,yy3=ty2+Math.cos(ang)*100;g.strokeStyle='#e8303a';g.lineWidth=5;g.beginPath();g.moveTo(GX-RW*0.92,ty2);g.quadraticCurveTo(GX,yy3+Math.cos(ang)*60,GX+RW*0.92,ty2);g.stroke();}
+  if(holding){g.strokeStyle=holdT>0.22?'#ff9aff':'rgba(255,255,255,.7)';g.lineWidth=4;g.beginPath();g.arc(GX,GYg-100,40,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,holdT/0.22));g.stroke();}
+  FX.forEach(function(f){g.globalAlpha=Math.min(1,f.l*3);g.fillStyle=f.c;g.fillRect(f.x-f.s/2,f.y-f.s/2,f.s,f.s);g.globalAlpha=1;});
+  POPS.forEach(function(p){g.globalAlpha=Math.min(1,p.l*2.5);g.font="900 "+Math.round(20*p.s)+"px Rubik,'M PLUS Rounded 1c'";g.textAlign='center';g.lineWidth=5;g.strokeStyle='#1a3a5a';g.strokeText(p.txt,p.x,p.y);g.fillStyle=p.c;g.fillText(p.txt,p.x,p.y);g.globalAlpha=1;});
+  g.restore();
+  g.textAlign='center';g.font="900 54px Rubik,'M PLUS Rounded 1c'";g.fillStyle='rgba(26,58,90,.8)';g.fillText(count,W/2,H*0.2);g.font="800 13px Rubik,'M PLUS Rounded 1c'";g.fillText(TX.count+(combo>=10?'  ×'+Math.min(5,1+Math.floor(combo/10)):''),W/2,H*0.2+20);
+  g.textAlign='left';g.font="900 18px Rubik,'M PLUS Rounded 1c'";g.fillStyle='#1a3a5a';g.fillText(score,14,30);g.textAlign='right';g.fillStyle='#e8303a';g.font="900 18px Rubik";g.fillText('❤'.repeat(Math.max(0,lives)),W-14,30);
+  if(flash>0){g.fillStyle='rgba(255,200,240,'+flash+')';g.fillRect(0,0,W,H);}
+  if(toastT>0){g.globalAlpha=Math.min(1,toastT*2);g.font="800 13px Rubik,'M PLUS Rounded 1c'";var tw=Math.min(W-16,g.measureText(toast).width+24);g.fillStyle='#1a3a5a';g.fillRect(W/2-tw/2,H*0.84,tw,28);g.fillStyle='#fff';g.textAlign='center';g.fillText(toast,W/2,H*0.84+19);g.globalAlpha=1;}
+  if(bannerT>0){g.globalAlpha=Math.min(1,bannerT*2);g.font="900 34px Rubik,'M PLUS Rounded 1c'";g.textAlign='center';g.lineWidth=7;g.strokeStyle='#1a3a5a';g.strokeText(banner,W/2,H*0.34);g.fillStyle='#ffd23a';g.fillText(banner,W/2,H*0.34);g.globalAlpha=1;}}
+var last=performance.now();function frame(now){var dt=Math.max(0,Math.min(0.033,(now-last)/1000));last=now;requestAnimationFrame(frame);update(dt);render();cgSync();}
+fit();requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>

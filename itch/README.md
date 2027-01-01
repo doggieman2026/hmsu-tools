@@ -1,4 +1,4 @@
-# itch.io アップロードのしかた（hmsu Games 152本）
+# itch.io アップロードのしかた（hmsu Games 155本）
 
 ## 最初の1回だけ
 1. https://itch.io/register で登録（メールとパスワード）。届いたメールのリンクを押して確認。
@@ -169,5 +169,8 @@
 | karuta-quest.zip | Karuta Quest | A karuta RPG: the reader reveals the clue bit by bit — grab the matching card before the enemy. Take it the moment only one card can match for double damage! 8 stages. | RPG / Card snatch | 480×800 |
 | fuku-warai.zip | Fuku Warai | Drop sliding face parts and stop them where the guide shows — but from the 2nd part on you're blindfolded! Place by memory, then reveal the (funny) face. 8 faces. | Action / Party | 480×800 |
 | spin-tops.zip | Spin Tops | Pull back to launch your top and drag to steer. Knock the rival out or outlast its spin. Ride the gold rail to regain spin and charge a RUSH. Beat 7 rivals. | Action / Battle | 480×800 |
+| shodo-quest.zip | Shodo Quest | A calligraphy RPG: trace the glowing brush line to cast — cleaner traces hit harder. Nail the stroke ending (stop, flick or sweep) for a critical ×2! 8 stages. | RPG / Trace battler | 480×800 |
+| jump-rope.zip | Jump Rope | Tap to jump as the rope reaches your feet. Hold and release for a DOUBLE UNDER worth ×3! Faster tempo, long rope and fake-outs later. | Action / Timing | 480×800 |
+| bean-sling.zip | Bean Sling | Pull back the slingshot to fire beans at oni and topple their towers. Beans bounce — every bounce doubles the multiplier for bank shots! 10 stages. | Action / Slingshot | 480×800 |
 
 ※ AIを使って作ったことを書く欄（AI generation disclosure）があれば「Yes」にする。
